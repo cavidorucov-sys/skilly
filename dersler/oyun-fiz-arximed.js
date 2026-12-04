@@ -164,6 +164,40 @@
         return R(v2, "m/s", { text: `Çayın dərinliyi eynidir. Düz hissədə çayın eni ${w1} m, su ${F(v1)} m/s sürətlə axır. Daralan yerdə çayın eni ${w2} m olur. Orada suyun sürəti nə qədərdir?`,
           solution: `Kəsiyin sahəsi S = en·dərinlik, dərinlik eynidir → sahə enə mütənasibdir. w₁v₁ = w₂v₂ → v₂ = ${w1}·${F(v1)}/${w2} = ${F(v2)} m/s.` });
       } },
+    // FRİTL, 4 Dec 2026: a body sinking (or rising) in a liquid, no drag
+    { id: "tecil", ad: "Mayedə təcil", izah: "Mayedə buraxılan cismə aşağı mg, yuxarı F_A təsir edir (mayenin müqaviməti nəzərə alınmır): ma = mg − F_A → a = g(1 − ρ_maye/ρ_cisim). Mayedə saxlanılan (dinamometrdən asılmış, sükunətdə olan) cismin çəkisi P = mg(1 − ρ_maye/ρ_cisim); sərbəst batan cisim isə çəkisizdir. ρ_cisim < ρ_maye olanda cisim yuxarı qalxır: a = g(ρ_maye/ρ_cisim − 1).",
+      gen() {
+        const kind = pick(["a", "a", "yuxari", "vaxt", "defe", "rho", "v"]);
+        const RC = [1250, 1500, 2000, 2500, 3000, 4000, 5000, 8000, 10000];
+        if (kind === "a") {
+          let nm, rm, rc, a; do { [nm, rm] = pick(LIQ.slice(0, 5)); rc = pick(RC); a = g * (1 - rm / rc); } while (!nice(a, 2) || a <= 0);
+          return R(a, "m/s²", { text: `Sıxlığı ${rc} kq/m³ olan kürə ${nm} (ρ = ${rm} kq/m³) içində sükunətdən buraxılır. Mayenin müqaviməti nəzərə alınmasa, kürə hansı təcillə batır?`,
+            solution: `Kürəyə aşağı mg, yuxarı F_A təsir edir: ma = mg − F_A. m = ρ_c·V, F_A = ρ_m·g·V → a = g(1 − ρ_m/ρ_c) = 10·(1 − ${rm}/${rc}) = ${F(a)} m/s². Cismin kütləsi və həcmi ixtisar olunur.` });
+        }
+        if (kind === "yuxari") {
+          const rc = pick([200, 250, 400, 500, 800]), a = g * (1000 / rc - 1);
+          return R(a, "m/s²", { text: `Sıxlığı ${rc} kq/m³ olan taxta kürə suyun dibində saxlanılır, sonra buraxılır. Suyun müqaviməti nəzərə alınmasa, kürə hansı təcillə yuxarı qalxır? (ρ_su = 1000 kq/m³)`,
+            solution: `İndi F_A > mg, cisim yuxarı qalxır: ma = F_A − mg → a = g(ρ_su/ρ_c − 1) = 10·(1000/${rc} − 1) = ${F(a)} m/s². (Real suda müqavimət bu təcili xeyli azaldır.)` });
+        }
+        if (kind === "vaxt") {
+          let rc, a, t, hh; do { rc = pick(RC); a = g * (1 - 1000 / rc); t = pick([0.5, 1, 1.5, 2]); hh = a * t * t / 2; } while (!nice(a, 2) || !nice(hh, 3));
+          return R(t, "s", { text: `Sıxlığı ${rc} kq/m³ olan kiçik kürə dərinliyi ${F(hh)} m olan hovuzda suyun səthinin düz altında sükunətdən buraxılır. Suyun müqaviməti nəzərə alınmasa, kürə neçə saniyəyə dibə çatır? (ρ_su = 1000 kq/m³)`,
+            solution: `Təcil: a = g(1 − ρ_su/ρ_c) = 10·(1 − 1000/${rc}) = ${F(a)} m/s². Sükunətdən bərabərtəcilli hərəkət: h = at²/2 → t = √(2h/a) = √(2·${F(hh)}/${F(a)}) = ${F(t)} s.` });
+        }
+        if (kind === "defe") {
+          let nm, rm, rc, n; do { [nm, rm] = pick(LIQ.slice(0, 5)); rc = pick(RC); n = rc / (rc - rm); } while (rc <= rm || !nice(n, 2));
+          return R(n, "dəfə", { text: `Sıxlığı ${rc} kq/m³ olan cisim dinamometrdən asılıb. Onu ${nm} (ρ = ${rm} kq/m³) içinə tam batırdılar. Dinamometrin göstərişi neçə dəfə azaldı?`,
+            solution: `Havada P₁ = mg, mayedə P₂ = mg − F_A = mg(1 − ρ_m/ρ_c). P₁/P₂ = 1/(1 − ${rm}/${rc}) = ${rc}/(${rc} − ${rm}) = ${F(n)} dəfə.` });
+        }
+        if (kind === "rho") {
+          const a = pick([2, 5, 6, 7.5, 8, 9]), rc = 1000 / (1 - a / g);
+          return R(rc, "kq/m³", { text: `Kürə suda sükunətdən buraxılır və ${F(a)} m/s² təcillə batır (suyun müqaviməti nəzərə alınmır). Kürənin materialının sıxlığı nə qədərdir? (ρ_su = 1000 kq/m³)`,
+            solution: `a = g(1 − ρ_su/ρ_c) → ρ_su/ρ_c = 1 − a/g = 1 − ${F(a)}/10 = ${F(1 - a / g)} → ρ_c = 1000/${F(1 - a / g)} = ${F(rc)} kq/m³.` });
+        }
+        let rc, a, v, hh; do { rc = pick(RC); a = g * (1 - 1000 / rc); v = pick([1, 2, 3, 4, 5, 6]); hh = v * v / (2 * a); } while (!nice(a, 2) || !nice(hh, 3) || hh > 10);
+        return R(v, "m/s", { text: `Sıxlığı ${rc} kq/m³ olan kürə suyun içində sükunətdən buraxılır. Suyun müqaviməti nəzərə alınmasa, ${F(hh)} m batandan sonra kürənin sürəti nə qədər olar? (ρ_su = 1000 kq/m³)`,
+          solution: `a = g(1 − ρ_su/ρ_c) = 10·(1 − 1000/${rc}) = ${F(a)} m/s². v² = 2ah = 2·${F(a)}·${F(hh)} = ${F(v * v)} → v = ${v} m/s.` });
+      } },
     { id: "sehv", ad: "Səhvi tap", izah: "Həll üç addımdır, birində səhv var. Birinci səhv addım hansıdır?",
       gen() {
         const bad = rnd(0, 2), names = ["1-ci addım", "2-ci addım", "3-cü addım"];
@@ -316,7 +350,99 @@
       + Tx(94, 128, "m = " + F(m) + " kq", "end", K_, 11) + Tx(94, 144, "V = " + V + " sm³", "end", K_, 11) + Tx(cx, 203, "tərəzi: " + F(M) + " kq (kürə batırılmamışdan əvvəl)", "middle", M_, 12);
     return S(300, 210, o, "Su dolu stəkan tərəzidədir; dinamometrdən asılmış kürə suya tam batırılır"); }
 
-  const IMT = { fenn: "fizika", vaxt: 60, suallar: [
+  // ---- FRİTL, 4 Dec 2026: Archimedes with torques, and connected bodies ----
+  // the new figures get a viewBox fitted to their content with the same 12-unit margin on every side
+  const SV = (vb, inner, aria) => { const d = document.createElement("div"); d.innerHTML = `<svg viewBox="${vb}" class="oy-svg" role="img" aria-label="${aria}">${inner}</svg>`; return d.firstChild; };
+  const Rod = (x1, y1, x2, y2) => Ln(x1, y1, x2, y2, K_, 8) + Ln(x1, y1, x2, y2, P_, 4.5);
+  const pin = (x, y) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="4.5" fill="${P_}" stroke="${K_}" stroke-width="2"/>`;
+  // thin rod, upper end on a hinge (or on a vertical thread), the lower part k of its length in water
+  function figRod(k, mode) { const px = 70, py = 34, Lp = 200, c = 0.848, s = 0.53, ex = px + Lp * c, ey = py + Lp * s, yW = r1(py + (1 - k) * Lp * s);
+    const mx = px + Lp / 2 * c, my = py + Lp / 2 * s, ax = px + Lp * (1 - k / 2) * c, ay = py + Lp * (1 - k / 2) * s;
+    const top = mode === "oynaq" ? hatch(46, 94, 12, true) + Ln(px, 12, px, py) + pin(px, py) : hatch(46, 94, 6, true) + Ln(px, 6, px, py, K_, 1.5) + Tx(px - 8, 24, "ip", "end", M_, 12);
+    const o = bk(30, 290, 44, 192, yW) + top + Rod(px, py, ex, ey) + Tx(px + 4, py - 8, "O", "start")
+      + Ar(mx, my, mx, my + 40) + Tx(mx + 6, my + 36, "mg", "start", A_, 12) + Ar(ax, ay, ax, ay - 40, V_) + Tx(ax + 6, ay - 30, "F_A", "start", V_, 12);
+    return SV("18 -13 284 217", o, mode === "oynaq" ? "Nazik çubuğun yuxarı ucu O oynaqla bərkidilib, aşağı hissəsi suya batıb; çubuq maili tarazlıqdadır" : "Nazik çubuğun yuxarı ucu şaquli ipdən asılıb, aşağı hissəsi suya batıb; çubuq maili tarazlıqdadır"); }
+  // L-shaped body: horizontal part 2a (hinge O on the wall, thread in the middle), vertical part a in water
+  function figL() { const ox = 40, oy = 64, cx = 240, by = 168;
+    let wall = Ln(30, 22, 30, 108); for (let y = 26; y < 106; y += 9) wall += Ln(30, y, 23, y + 7, M_, 1.2);
+    const o = bk(180, 300, 44, 192, 68) + wall + Ln(30, oy, ox, oy) + Rod(cx, oy + 4, cx, by) + Rod(ox, oy, cx, oy) + pin(ox, oy) + Tx(ox, oy + 22, "O")
+      + hatch(116, 164, 8, true) + Ln(140, 8, 140, oy, K_, 1.5) + Tx(146, 24, "ip", "start", M_, 12)
+      + Ln(ox, 46, cx, 46, M_, 1) + Ln(ox, 42, ox, 50, M_, 1) + Ln(cx, 42, cx, 50, M_, 1) + Tx(96, 41, "2a", "middle", M_, 12) + vdim(272, oy + 6, by, "a", false) + Tx(90, oy + 22, "üfüqi hissə: 2m", "start", M_, 11) + Tx(cx - 8, 124, "m", "end", K_, 13);
+    return SV("11 -11 301 215", o, "L-formalı cisim: üfüqi hissə 2a uzunluqdadır, sol ucu O divara oynaqla bərkidilib, ortası şaquli ipdən asılıb; şaquli hissə a uzunluqdadır və suyun içindədir"); }
+  // thin rod hinged to the bottom, inclined 30°, the upper part above the water
+  function figBottomRod(sq) { const hx = 60, hy = 186, Lp = 220, ex = hx + Lp * 0.866, ey = hy - Lp * 0.5, yW = r1(hy - Lp * sq * 0.5);
+    const o = bk(30, 290, 40, hy, yW) + Rod(hx, hy, ex, ey) + pin(hx, hy) + Tx(hx - 8, hy - 8, "O", "end") + Tx((hx + ex) / 2 - 6, (hy + ey) / 2 - 12, "L", "end")
+      + vdim(276, yW, hy, "H", true);
+    return SV("18 28 284 176", o, "Nazik çubuğun aşağı ucu qabın dibinə O oynaqla bərkidilib; çubuq maili tarazlıqdadır, yuxarı hissəsi suyun üstündədir; suyun hündürlüyü H"); }
+  // two glued cubes of equal size floating: the lower one under water, the upper one partly
+  function figStack(ra, rb, x) { const yW = 80, a = 56, yU = yW - a + a * x;
+    const o = bk(40, 280, 30, 190, yW) + Bx(86, yU, a, a) + Bx(86, yU + a, a, a, M_) + Tx(152, yU + 24, "ρ₁ = " + ra + " kq/m³", "start", K_, 11) + Tx(152, yU + a + 30, "ρ₂ = " + rb + " kq/m³", "start", K_, 11);
+    return SV("28 18 264 184", o, "Eyni ölçülü iki kub yapışdırılıb və suda üzür: aşağı kub tam suyun içindədir, yuxarı kub qismən batıb"); }
+  // two balls of equal volume on a thread: the upper one floats, the lower one hangs in the water
+  function figPair(ra, rb, x) { let lo = 0, hi = 2; for (let i = 0; i < 40; i++) { const t = (lo + hi) / 2; if (t * t * (3 - t) / 4 < x) lo = t; else hi = t; } // cap height (in radii) holding the volume fraction x
+    const yW = 64, r = 22, cy = yW - r + r * lo, cx = 130;
+    const o = bk(50, 290, 26, 196, yW) + `<circle cx="${cx}" cy="${r1(cy)}" r="${r}" fill="${P_}" stroke="${K_}" stroke-width="1.5"/>` + Ln(cx, cy + r, cx, 128, K_, 1.5)
+      + `<circle cx="${cx}" cy="150" r="${r}" fill="${M_}" stroke="${K_}" stroke-width="1.5"/>` + Tx(cx + 30, cy + 4, "ρ₁ = " + ra + " kq/m³", "start", K_, 11) + Tx(cx + 30, 154, "ρ₂ = " + rb + " kq/m³", "start", K_, 11);
+    return SV("38 14 264 194", o, "Həcmləri eyni olan iki kürə iplə bağlanıb: yuxarı kürə suda qismən batıb üzür, aşağı kürə tam suyun içində ipdən asılıb"); }
+  // block tied to the bottom, fully under water, with a stone lying on it
+  function figTieLoad(rb, V, ms) { const yW = 44;
+    const o = bk(40, 280, 26, 186, yW) + Ln(150, 136, 150, 186, K_, 1.5) + `<circle cx="150" cy="186" r="3" fill="${K_}"/>` + Bx(122, 96, 56, 40) + `<ellipse cx="150" cy="88" rx="16" ry="8" fill="${M_}" stroke="${K_}" stroke-width="1.5"/>`
+      + Tx(186, 114, "V = " + F(V) + " dm³", "start", K_, 11) + Tx(186, 130, "ρ = " + rb + " kq/m³", "start", K_, 11) + Tx(172, 82, "daş: " + F(ms) + " kq", "start", K_, 11);
+    return SV("28 14 264 187", o, "Taxta blok iplə qabın dibinə bağlanıb və tam suyun içindədir; blokun üstündə daş var"); }
+
+  const KF = [[1, 5], [3, 10], [2, 5], [1, 2], [3, 5], [7, 10], [4, 5]];
+  // rod with the upper end on a hinge or a thread: the density from the submerged part (moments about the upper end)
+  const qRodRho = () => again(() => {
+    const [p, q] = pick(KF), k = p / q, rc = 1000 * k * (2 - k), mode = pick(["oynaq", "ip"]), w = [1000 * k, 1000 * k * k, 500 * k * (2 - k), 2000 * k];
+    if (![rc, ...w].every(x => ok2(x, 0))) return null;
+    return mc(ae(rc, w, U_("kq/m³")), { svg: figRod(k, mode), text: `Nazik bircins çubuğun yuxarı ucu O ${mode === "oynaq" ? "suyun səthindən yuxarıda oynaqla bərkidilib (oynaq çubuğun fırlanmasına mane olmur)" : "şaquli nazik ipdən asılıb"}. Çubuğun aşağı hissəsi suya batıb; çubuq maili vəziyyətdə tarazlıqdadır və dibə toxunmur (şəkil). Çubuğun uzunluğunun ${fr(p, q)} hissəsi sudadır. Çubuğun materialının sıxlığı nə qədərdir? (ρ_su = 1000 kq/m³)`,
+      solution: `Çubuğun uzunluğu L, en kəsiyi S olsun; sudakı hissə x = ${fr(p, q)}·L. mg = ρ_c·g·S·L çubuğun ortasına (O-dan L/2 məsafədə), F_A = ρ_su·g·S·x sudakı hissənin ortasına (O-dan L − x/2 məsafədə) tətbiq olunur. O nöqtəsinə nisbətən momentlər (${mode === "oynaq" ? "oynağın reaksiya qüvvəsinin" : "ipin dartılma qüvvəsinin"} momenti sıfırdır; maillik bucağının kosinusu hər iki qolda eynidir və ixtisar olunur): ρ_c·L·L/2 = ρ_su·x·(L − x/2) → ρ_c = ρ_su·k(2 − k), k = x/L = ${fr(p, q)}. ρ_c = 1000·${fr(p, q)}·(2 − ${fr(p, q)}) = ${F(rc)} kq/m³. Tələlər: momentləri unudub üzmə şərtini yazmaq, ρ_c = ρ_su·k (${F(w[0])}), F_A-nın qolunu O-dan x/2 götürmək (${F(w[1])}), mg-nin qolunu L götürmək (${F(w[2])}), F_A-nı çubuğun aşağı ucuna tətbiq etmək (${F(w[3])} kq/m³).` });
+  });
+  // the same rod on a vertical thread: tension from the moments (the density is not given)
+  const qRodT = () => again(() => {
+    const [p, q] = pick(KF), k = p / q, m = pick([0.6, 0.8, 0.9, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.4, 2.6, 2.8, 3, 3.4, 3.6, 4.5, 5.4]), W = m * g, FA = W / (2 - k), T = W - FA;
+    const w = [FA, W / 2, W * (1 - k), W]; if (![T, ...w].every(x => ok2(x, 2))) return null;
+    return mc(ae(T, w, U_("N")), { svg: figRod(k, "ip"), text: `Kütləsi ${F(m)} kq olan nazik bircins çubuğun yuxarı ucu şaquli nazik ipdən asılıb, aşağı hissəsi suya batıb; çubuq maili vəziyyətdə tarazlıqdadır və dibə toxunmur (şəkil). Çubuğun uzunluğunun ${fr(p, q)} hissəsi sudadır. İpin dartılma qüvvəsi nə qədərdir? (g = 10 m/s²)`,
+      solution: `Çubuğa üç şaquli qüvvə təsir edir: T (yuxarı ucda), mg (ortada), F_A (sudakı hissənin ortasında). Yuxarı uca nisbətən momentlər: mg·L/2 = F_A·(L − x/2), x = ${fr(p, q)}·L → F_A = mg/(2 − k) = ${F(W)}/(2 − ${fr(p, q)}) = ${F(FA)} N. Qüvvələrin tarazlığı: T = mg − F_A = ${F(W)} − ${F(FA)} = ${F(T)} N. Tələlər: F_A-nı cavab yazmaq (${F(FA)} N), «ip çəkinin yarısını saxlayır» (${F(W / 2)} N), F_A-nı çəkinin k hissəsi saymaq (${F(W * (1 - k))} N), suyu unutmaq (${F(W)} N).` });
+  });
+  // L-shaped body on a hinge and a thread, the vertical part in water
+  const qL = () => again(() => {
+    const m = pick([0.5, 1, 1.5, 2, 2.5, 3]), rc = pick([2000, 2500, 4000, 5000, 8000]), W = m * g, FA = W * 1000 / rc, T = 4 * W - 2 * FA;
+    const w = [4 * W - FA, 3 * W - FA, 4 * W, 3 * W - 2 * FA]; if (![T, ...w].every(x => ok2(x, 2))) return null;
+    return mc(ae(T, w, U_("N")), { svg: figL(), text: `L-formalı cisim bircins nazik çubuqdan düz bucaq altında əyilib: üfüqi hissənin uzunluğu 2a, şaquli hissəninki a-dır (şəkil). Üfüqi hissənin sol ucu O divara oynaqla bərkidilib, ortası şaquli iplə yuxarıdan saxlanır; üfüqi hissə üfüqidir və suyun səthinin düz üstündədir (suya toxunmur), şaquli hissə isə bütövlükdə suyun içindədir (çubuğun qalınlığı nəzərə alınmır). Şaquli hissənin kütləsi ${F(m)} kq, çubuğun materialının sıxlığı ${rc} kq/m³-dir. İpin dartılma qüvvəsi nə qədərdir? (g = 10 m/s², ρ_su = 1000 kq/m³)`,
+      solution: `Üfüqi hissə iki dəfə uzundur, kütləsi 2m = ${F(2 * m)} kq, çəkisi ${F(2 * W)} N O-dan a məsafədə. Şaquli hissənin çəkisi mg = ${F(W)} N və ona təsir edən F_A eyni şaquli xətt üzrə, O-dan 2a məsafədədir. F_A = ρ_su·g·V = ρ_su·g·m/ρ = 1000·10·${F(m)}/${rc} = ${F(FA)} N. O-ya nisbətən momentlər (oynağın reaksiyasının momenti sıfırdır): T·a = 2mg·a + mg·2a − F_A·2a → T = 4mg − 2F_A = ${F(4 * W)} − ${F(2 * FA)} = ${F(T)} N. Tələlər: F_A-nın qolunu a götürmək (${F(w[0])} N), momentsiz yalnız qüvvələri toplamaq (${F(w[1])} N), suyu unutmaq (${F(w[2])} N), üfüqi hissənin kütləsini m götürmək (${F(w[3])} N).` });
+  });
+  // rod hinged to the bottom: the submerged length x = L·√(ρ_c/ρ_su)
+  const qBottomRod = () => again(() => {
+    const [rc, sq] = pick([[160, 0.4], [360, 0.6], [490, 0.7], [640, 0.8], [810, 0.9]]), L = pick([50, 60, 80, 100, 120, 150]), x = L * sq, H = x / 2, up = L - x;
+    const w = [L * rc / 1000, x, L - H, L * (1 - rc / 1000)]; if (![up, H, ...w].every(v => ok2(v, 1))) return null;
+    return mc(ae(up, w, U_("sm")), { svg: figBottomRod(sq), text: `Uzunluğu ${L} sm olan nazik bircins çubuğun aşağı ucu O qabın dibinə oynaqla bərkidilib. Qaba ${F(H)} sm hündürlüyündə su töküldü: çubuq maili vəziyyətdə tarazlıqdadır, yuxarı hissəsi suyun üstündədir (şəkil). Çubuğun materialının sıxlığı ${rc} kq/m³-dir. Çubuğun suyun üstündə qalan hissəsinin uzunluğu neçə sm-dir? (ρ_su = 1000 kq/m³)`,
+      solution: `Sudakı hissə x olsun. mg = ρ_c·g·S·L çubuğun ortasına (O-dan L/2), F_A = ρ_su·g·S·x sudakı hissənin ortasına (O-dan x/2) tətbiq olunur. O-ya nisbətən momentlər (bucağın kosinusu ixtisar olunur): ρ_c·L·L/2 = ρ_su·x·x/2 → x = L·√(ρ_c/ρ_su) = ${L}·√(${rc}/1000) = ${L}·${F(sq)} = ${F(x)} sm. Suyun üstündə: L − x = ${L} − ${F(x)} = ${F(up)} sm. (Çubuq maili qalır, çünki H = ${F(H)} sm < x; sin α = H/x = 1/2, α = 30°.) Tələlər: üstdəki hissəni ρ_c/ρ_su·L saymaq (${F(w[0])} sm), sudakı hissəni cavab yazmaq (${F(x)} sm), çubuğu şaquli saymaq, L − H (${F(L - H)} sm), momentsiz üzmə şərti x = (ρ_c/ρ_su)·L ilə üstdəki hissə L − x (${F(w[3])} sm).` });
+  });
+  // two glued cubes of equal volume: what part of the upper cube is above the water
+  const qStack = () => again(() => {
+    const ra = pick([200, 300, 400, 500, 600, 700, 800, 900]), rb = pick([1100, 1200, 1300, 1400, 1500, 1600, 1800]), s = ra + rb; if (s <= 1000 || s >= 2000) return null;
+    const x = s / 1000 - 1, up = 100 * (1 - x), w = [100 - ra / 10, 100 * x, up / 2, ra / 10]; if (![up, ...w].every(v => ok2(v, 1) && v < 100)) return null;
+    return mc(ae(up, w, U_("%")), { svg: figStack(ra, rb, x), text: `Eyni ölçülü iki kub bir-birinə yapışdırılıb: üstdəkinin sıxlığı ${ra} kq/m³, altdakının sıxlığı ${rb} kq/m³-dir. Bu cisim suda üzür: alt kub tam suyun içindədir, üst kub qismən batıb (şəkil). Üst kubun həcminin neçə faizi suyun səthindən yuxarıdadır? (ρ_su = 1000 kq/m³)`,
+      solution: `Kubların hər birinin həcmi V, üst kubun batan hissəsi xV olsun. Bütöv cisim üzür: (ρ₁ + ρ₂)·V·g = ρ_su·g·(V + xV) → x = (ρ₁ + ρ₂)/ρ_su − 1 = (${ra} + ${rb})/1000 − 1 = ${F(x)}. Üst kubun yuxarıda qalan hissəsi: 1 − x = ${F(1 - x)}, yəni ${F(up)}%. Tələlər: alt kubu unutmaq (${F(w[0])}%), batan hissəni cavab yazmaq (${F(w[1])}%), faizi bütöv cismin həcminə görə hesablamaq (${F(w[2])}%), ρ₁/ρ_su nisbətini yuxarıda qalan hissə saymaq (${F(w[3])}%).` });
+  });
+  // two balls of equal volume on a thread: tension of the thread
+  const qPair = () => again(() => {
+    const V = pick([0.5, 1, 1.5, 2, 2.5, 3, 4]), ra = pick([200, 300, 400, 500, 600, 700]), rb = pick([1100, 1200, 1300, 1400, 1500, 1600, 1700]), s = ra + rb; if (s <= 1000 || s >= 2000) return null;
+    const T = (rb - 1000) * g * V / 1000, w = [rb * g * V / 1000, g * V, (1000 - ra) * g * V / 1000, (s - 1000) * g * V / 1000]; if (![T, ...w].every(v => ok2(v, 2))) return null;
+    return mc(ae(T, w, U_("N")), { svg: figPair(ra, rb, s / 1000 - 1), text: `Həcmləri eyni, ${F(V)} dm³ olan iki kürə nazik çəkisiz iplə bağlanıb. Yuxarı kürənin sıxlığı ${ra} kq/m³, aşağı kürəninki ${rb} kq/m³-dir. Sistem suda tarazlıqdadır: yuxarı kürə qismən batıb üzür, aşağı kürə tam suyun içində ipdən asılıb və dibə toxunmur (şəkil). İpin dartılma qüvvəsi nə qədərdir? (g = 10 m/s², ρ_su = 1000 kq/m³)`,
+      solution: `Aşağı kürənin tarazlığı: T + F_A₂ = m₂g. m₂g = ${rb}·10·${F(V / 1000)} = ${F(rb * g * V / 1000)} N, F_A₂ = 1000·10·${F(V / 1000)} = ${F(g * V)} N (tam batıb). T = ${F(rb * g * V / 1000)} − ${F(g * V)} = ${F(T)} N. (Yoxlama: yuxarı kürənin batan hissəsi x = (${ra} + ${rb})/1000 − 1 = ${F(s / 1000 - 1)}; F_A₁ = m₁g + T = ${F(ra * g * V / 1000)} + ${F(T)} = ${F((s - 1000) * g * V / 1000)} N = 1000·10·${F(V / 1000)}·${F(s / 1000 - 1)} — uyğundur.) Tələlər: aşağı kürənin çəkisini cavab yazmaq (${F(w[0])} N), onun Arximed qüvvəsini cavab yazmaq (${F(w[1])} N), yuxarı kürəni tam batmış saymaq (${F(w[2])} N), yuxarı kürənin Arximed qüvvəsini cavab yazmaq (${F(w[3])} N).` });
+  });
+  // block tied to the bottom with a stone on it: tension of the thread
+  const qTieLoad = () => again(() => {
+    const V = pick([2, 3, 4, 5, 6, 8, 10]), rb = pick([300, 400, 500, 600, 700, 800]), ms = pick([0.25, 0.5, 0.75, 1, 1.25, 1.5]), mb = rb * V / 1000, Vs = ms / 2.5;
+    const T = g * (V + Vs - mb - ms), w = [g * (V - mb), g * (V - mb - ms), g * (V + Vs), g * (V - mb + ms - Vs)];
+    if (![T, ...w].every(v => ok2(v, 2))) return null;
+    return mc(ae(T, w, U_("N")), { svg: figTieLoad(rb, V, ms), text: `Sıxlığı ${rb} kq/m³, həcmi ${V} dm³ olan taxta blok qabın dibinə nazik iplə bağlanıb və tam suyun içindədir. Blokun üstünə kütləsi ${F(ms)} kq, sıxlığı 2500 kq/m³ olan daş qoyulub; daş da suyun içindədir və blokdan sürüşmür (şəkil). İpin dartılma qüvvəsi nə qədərdir? (g = 10 m/s², ρ_su = 1000 kq/m³; 1 dm³ suyun kütləsi 1 kq-dır.)`,
+      solution: `Blok və daşı bir sistem kimi götür. Aşağı: blokun çəkisi m_b·g = ${F(mb)}·10 = ${F(g * mb)} N, daşın çəkisi ${F(g * ms)} N, ipin dartılması T. Yuxarı: blokun F_A = 1000·10·${F(V / 1000)} = ${F(g * V)} N və daşın F_A: daşın həcmi ${F(ms)}/2500 = ${F(Vs / 1000)} m³ = ${F(Vs)} dm³, F_A = ${F(g * Vs)} N. T = ${F(g * V)} + ${F(g * Vs)} − ${F(g * mb)} − ${F(g * ms)} = ${F(T)} N. Tələlər: daşı unutmaq (${F(w[0])} N), daşın Arximed qüvvəsini unutmaq (${F(w[1])} N), çəkiləri unutmaq (${F(w[2])} N), daşın təsirini əks işarə ilə götürmək (${F(w[3])} N).` });
+  });
+
+  const OLD = [
     // 1. density of a metal from the spring-balance readings in air and in water
     { tip: "qapali", gen: () => again(() => {
       const rho = pick([2000, 2500, 2700, 3000, 4000, 5000, 7800, 8000, 8900]), V = pick([50, 100, 150, 200, 250, 400, 500]), P1 = +(rho * V * 1e-5).toFixed(4), P2 = +(P1 - V / 100).toFixed(4);
@@ -396,6 +522,20 @@
       return mc(ae(right, w, U_("kq")), { svg: figScale(M, +m.toFixed(4), V), text: `Su dolu stəkan tərəzidədir, tərəzi ${F(M)} kq göstərir. Dinamometrdən asılmış, kütləsi ${F(+m.toFixed(4))} kq, həcmi ${V} sm³ olan metal kürə suya tam batırıldı: kürə dibə və divara toxunmur, su daşmır (şəkil). Tərəzi indi neçə kq göstərir? (ρ_su = 1000 kq/m³)`,
         solution: `Su kürəyə yuxarı F_A qüvvəsi ilə təsir edir: F_A = ρ_su·g·V = 1000·10·${F(V / 1e6)} = ${F(10 * dm)} N. Nyutonun III qanununa görə kürə də suya aşağı eyni F_A qüvvəsi ilə təsir edir. Bu qüvvə stəkanın dibinə ötürülür və tərəzi əlavə ${F(10 * dm)} N, yəni ${F(dm)} kq göstərir: ${F(M)} + ${F(dm)} = ${F(right)} kq. Kürənin kütləsi (${F(+m.toFixed(4))} kq) cavaba daxil deyil: onu dinamometr saxlayır. Tələlər: kürəni stəkana qoyulmuş saymaq (${F(M + m)} kq), dinamometrin göstərişini əlavə etmək (${F(+(M + m - dm).toFixed(4))} kq), əlavəni çıxmaq (${F(M - dm)} kq), tərəzinin dəyişmədiyini düşünmək (${F(M)} kq).` });
     }) },
+  ];
+  // 10 exam questions; since 4 Dec 2026 some slots draw one problem from a pool (old ones + FRİTL types: moments, connected bodies)
+  const one = (...fs) => () => pick(fs)();
+  const IMT = { fenn: "fizika", vaxt: 60, suallar: [
+    OLD[0],
+    OLD[1],
+    { tip: "qapali", gen: one(OLD[2].gen, OLD[3].gen) },
+    { tip: "qapali", birlesik: "fiz-moment", gen: one(qRodRho, qRodT) },
+    { tip: "qapali", birlesik: "fiz-moment", gen: one(qL, qBottomRod) },
+    { tip: "qapali", gen: one(OLD[4].gen, qStack) },
+    { tip: "qapali", gen: one(OLD[5].gen, qPair, qTieLoad) },
+    { tip: "qapali", gen: one(OLD[6].gen, OLD[7].gen) },
+    OLD[8],
+    OLD[9],
   ] };
   levels.push(Oyun.imtLevel(IMT));
   window.__imtahan = IMT;

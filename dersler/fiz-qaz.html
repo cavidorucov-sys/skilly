@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="az" data-theme="light" data-kat="phys"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Qazların təzyiqi və qaz qanunu dərsi</title>
+<script src="../assets/tema.js"></script>
+<link rel="preload" href="../assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/onest-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/ders-base.css">
+<link rel="stylesheet" href="../assets/ders.css">
+<script src="../assets/ders.js"></script>
+<script src="../assets/jurnal.js"></script>
+<script src="../assets/oyun.js"></script>
+<script src="../assets/tabs.js" defer></script>
+<script src="oyun-fiz-qaz.js" defer></script>
+</head><body>
+<header class="sk-bar"><a class="sk-logo" href="../index.html">Skilly</a><span class="sk-sub">Fizika · Qazların təzyiqi, qaz qanunu</span><a class="sk-back" href="../index.html">← Ana səhifə</a></header>
+
+<div class="wrap">
+  <header class="intro">
+    <div class="eyebrow">Fizika olimpiadası · RFO: Hidrostatika və qazlar</div>
+    <h1>Qazların təzyiqi və qaz qanunu</h1>
+    <p>Şarı çox şişirtsən partlayır, günəşdə qalan top bərkiyir, göl dibindən qalxan qabarcıq səthə yaxınlaşdıqca böyüyür. Hamısının səbəbi qazın təzyiqidir. Burada mayenin içində tam təzyiqi (<span class="m">p = p₀ + ρgh</span>), ideal qazın hal tənliyini (<span class="m">pV = (m/M)·R·T</span>) və qaz qanunlarını öyrənirik. Sonda olimpiada tipli məsələlər: qalxan qabarcıq, civə sütunu ilə bağlanmış hava, porşenli silindr.</p>
+    <p><b>Necə keçmək:</b> əvvəl Giriş testi. Hamısı düz olsa — birbaşa Sınaq. Yoxsa dərsləri sıra ilə oxu, nümunələri kağızda özün təkrarla, sonra Oyun və Sınaq. Hər yerdə <span class="m">g = 10 m/s²</span>, <span class="m">ρ_su = 1000 kq/m³</span>, <span class="m">p₀ = 100 kPa</span> (civə sütunu ilə hesablananda <span class="m">p₀ = 760 mm Hg</span>), <span class="m">R = 8,31 C/(mol·K)</span>, <span class="m">T = t + 273</span>.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Mövzu">
+    <button class="tab" role="tab" id="tb-giris" aria-controls="giris" type="button"><small>Başlanğıc</small>Giriş testi</button>
+    <button class="tab" role="tab" id="tb-d1" aria-controls="d1" type="button"><small>Dərs 1</small>Qazın təzyiqi</button>
+    <button class="tab" role="tab" id="tb-d2" aria-controls="d2" type="button"><small>Dərs 2</small>Hal tənliyi</button>
+    <button class="tab" role="tab" id="tb-d3" aria-controls="d3" type="button"><small>Dərs 3</small>Qaz qanunları</button>
+    <button class="tab" role="tab" id="tb-d4" aria-controls="d4" type="button"><small>Dərs 4</small>Qabarcıq, civə, porşen</button>
+    <button class="tab" role="tab" id="tb-imt" aria-controls="imt" type="button"><small>İmtahan</small>Necə gəlir</button>
+    <button class="tab" role="tab" id="tb-oyun" aria-controls="oyun" type="button"><small>Mənimsəmə</small>Oyun</button>
+    <button class="tab" role="tab" id="tb-sinaq" aria-controls="sinaq" type="button"><small>🔒 Sınaq</small>10 sual</button>
+  </nav>
+
+  <section class="panel" role="tabpanel" id="giris" aria-labelledby="tb-giris" hidden><div id="giris-root"></div></section>
+
+  <!-- ===== DƏRS 1 ===== -->
+  <section class="panel" role="tabpanel" id="d1" aria-labelledby="tb-d1" hidden>
+    <h2>Dərs 1. Qazın təzyiqi; atmosfer və dərinlikdə təzyiq</h2>
+    <article class="lesson">
+      <h3><span class="st">1</span> Niyə lazımdır</h3>
+      <p>Velosiped təkərini nasosla vurursan, o bərkiyir. Dalğıc dərinə enəndə qulaqları ağrıyır. Göl dibindən qalxan qabarcıq yolda böyüyür. Bunları başa düşmək üçün iki şey lazımdır: qaz niyə basır və mayenin içində təzyiq necə hesablanır.</p>
+
+      <h3><span class="st">2</span> Qaz niyə basır</h3>
+      <p>Qazın molekulları durmadan, nizamsız hərəkət edir və qabın divarlarına dəyir. Hər zərbə divara kiçik qüvvə ilə təsir edir. Saysız zərbələrin orta qüvvəsinin divarın sahəsinə nisbəti qazın <b>təzyiqidir</b>: <span class="m">p = F/S</span>, vahidi paskal (Pa).</p>
+      <div class="fig">
+        <svg viewBox="28 8 204 174" role="img" aria-label="Qabda qaz molekulları divarlara dəyir; oxlar molekulların sürətini göstərir">
+          <rect x="40" y="20" width="180" height="130" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2.5"/>
+          <g fill="var(--muted)"><circle cx="70" cy="50" r="4"/><circle cx="120" cy="40" r="4"/><circle cx="180" cy="60" r="4"/><circle cx="95" cy="95" r="4"/><circle cx="150" cy="110" r="4"/><circle cx="200" cy="125" r="4"/><circle cx="60" cy="130" r="4"/><circle cx="135" cy="75" r="4"/></g>
+          <g stroke="var(--accent)" stroke-width="1.8"><line x1="70" y1="50" x2="52" y2="38"/><line x1="120" y1="40" x2="132" y2="25"/><line x1="180" y1="60" x2="212" y2="52"/><line x1="95" y1="95" x2="80" y2="112"/><line x1="150" y1="110" x2="172" y2="120"/><line x1="200" y1="125" x2="214" y2="142"/><line x1="60" y1="130" x2="46" y2="120"/><line x1="135" y1="75" x2="150" y2="62"/></g>
+          <text x="130" y="166" class="lbl" text-anchor="middle">zərbələr bütün divarlara düşür</text>
+        </svg>
+        <div class="cap"><p>Molekullar hər tərəfə eyni ehtimalla hərəkət edir, ona görə qazın təzyiqi bütün istiqamətlərdə eynidir (Paskal qanunu qazlar üçün də doğrudur).</p></div>
+      </div>
+      <p>Təzyiq nə vaxt artır? (Hər bənddə qalan iki kəmiyyət dəyişmir.)</p>
+      <ul>
+        <li>qabda molekul <b>çox</b> olanda (nasosla hava vururuq; həcm və temperatur sabit);</li>
+        <li>həcm <b>kiçiləndə</b> (molekul sayı və temperatur sabit): eyni molekullar divara daha tez-tez dəyir;</li>
+        <li>temperatur <b>artanda</b> (molekul sayı və həcm sabit): molekullar sürətlənir, zərbələr həm güclü, həm tez-tez olur.</li>
+      </ul>
+      <p>Bu üç fikir sonrakı dərslərdə düstura çevriləcək.</p>
+
+      <div class="pair">
+      <div class="pair-col usul">
+      <h3><span class="st">3</span> Atmosfer təzyiqi və mayedə tam təzyiq</h3>
+      <p>Yerin üstündəki hava da qazdır və çəkisi var. Hava qatı yer səthinə və orada olan hər şeyə təxminən <b>100 kPa</b> təzyiqlə basır. Torriçelli təcrübəsində bu təzyiq hündürlüyü ~760 mm olan civə sütununu saxlayır.</p>
+      <div class="fm">p₀ ≈ 100 kPa = 10⁵ Pa      (civə sütunu ilə: p₀ = 760 mm Hg)</div>
+      <p>Açıq gölün səthinə atmosfer basır. Dərinə getdikcə üstdəki su sütununun çəkisi əlavə olunur. Ona görə dərinlikdə <b>tam (mütləq) təzyiq</b>:</p>
+      <div class="fm">p = p₀ + ρgh
+h — səthdən şaquli dərinlik</div>
+      <p>Suda <span class="m">ρg = 10 000 Pa/m</span>: hər 10 m dərinlik təzyiqi 100 kPa artırır, yəni bir atmosfer qədər. Dərinlikdəki hava qabarcığındakı havanın təzyiqi də həmin <span class="m">p₀ + ρgh</span>-dir.</p>
+      <p>Diqqət: <span class="m">ρgh</span> paskalla çıxır, <span class="m">p₀</span> isə çox vaxt kPa ilə verilir. Toplamadan əvvəl eyni vahidə gətir.</p>
+      </div>
+      <div class="pair-col nums">
+      <h3><span class="st">4</span> Həll olunmuş nümunələr</h3>
+      <div class="ex">Nümunə 1. Dalğıc göldə 25 m dərinlikdədir. Tam təzyiq?
+  ρgh = 1000·10·25 = 250 000 Pa = 250 kPa
+  p = p₀ + ρgh = 100 + 250 = 350 kPa
+  Bu, atmosfer təzyiqindən 3,5 dəfə çoxdur.</div>
+      <div class="ex">Nümunə 2. Hansı dərinlikdə tam təzyiq atmosfer
+təzyiqindən 4 dəfə çoxdur?
+  p₀ + ρgh = 4p₀  →  ρgh = 3p₀ = 300 000 Pa
+  Suda:      h = 300 000/(1000·10) = 30 m
+  Kerosində (ρ = 800):  h = 300 000/8000 = 37,5 m
+  (4p₀ üçün 40 m yox: səthdə artıq bir p₀ var.)</div>
+      <div class="ex">Nümunə 3 (RFO tipli). Gölün 15 m dərinliyində hava
+qabarcığı var. İçindəki havanın təzyiqi? (Səthi gərilmə
+nəzərə alınmır.)
+  Qabarcığı su hər tərəfdən sıxır, havanın təzyiqi
+  ətraf suyun təzyiqinə bərabərdir:
+  p = 100 + 1000·10·15/1000 = 250 kPa
+  Səthdə qabarcığın təzyiqi 100 kPa olacaq: təzyiq
+  2,5 dəfə azalır. Həcmin necə dəyişdiyini Dərs 3–4-də
+  hesablayacağıq.</div>
+      </div>
+      </div>
+
+      <div class="life"><b>Həyatdan.</b> Dalğıc balonundakı reduktor havanı həmişə ətraf suyun təzyiqində verir: 30 m dərinlikdə 400 kPa-da. Ona görə dərində eyni balon tez boşalır: hər nəfəsdə səthdəkindən 4 dəfə çox hava molekulu gedir. Dərinlikdə qulağın ağrıması da təzyiq fərqindəndir: qulaq pərdəsinin bir tərəfində su təzyiqi, o biri tərəfində hələ az təzyiqli hava var.</div>
+
+      <div class="mist"><b>Tipik səhvlər</b><ul>
+        <li>Mayenin içində <b>tam</b> təzyiq soruşulanda <span class="m">p₀</span>-ı unutmaq. Qabarcıq və dalğıc məsələlərində <span class="m">p₀</span> həmişə var.</li>
+        <li>Vahidləri qarışdırmaq: <span class="m">100 + 1000·10·15</span> yazmaq olmaz, əvvəl <span class="m">ρgh = 150 000 Pa = 150 kPa</span>.</li>
+        <li>"Hər 10 m — bir atmosfer" qaydasını kerosin, civə üçün də işlətmək. Bu, yalnız su üçündür.</li>
+        <li>"4 dəfə çox" deyiləndə <span class="m">ρgh = 4p₀</span> yazmaq. Düzü: <span class="m">p₀ + ρgh = 4p₀</span>.</li>
+        <li>mm Hg ilə kPa-nı bir hesabda qarışdırmaq. Məsələ mm Hg-dədirsə, hamısını mm Hg ilə apar (<span class="m">p₀ = 760 mm Hg</span>).</li>
+      </ul></div>
+      <div class="sum"><b>Yadda saxla</b><div class="ex">Qazın təzyiqi — molekulların divara zərbələri
+p₀ ≈ 100 kPa = 10⁵ Pa = 760 mm Hg
+Mayenin içində:  p = p₀ + ρgh   (suda hər 10 m → +100 kPa)
+Qabarcıqdakı hava ətraf suyun təzyiqindədir</div></div>
+      <details class="check"><summary>Özünü yoxla: 3 sual</summary><ol>
+        <li>Suyun 40 m dərinliyində tam təzyiq? <span class="ans">100 + 400 = 500 kPa.</span></li>
+        <li>Göldə tam təzyiq 250 kPa olan dərinlik? <span class="ans">ρgh = 150 kPa → h = 150 000/10 000 = 15 m.</span></li>
+        <li>Qapalı qabdakı qaz qızdırıldı (həcm dəyişmir). Təzyiq necə dəyişir və niyə? <span class="ans">Artır: molekullar sürətlənir, divara daha tez-tez və güclü dəyir.</span></li>
+      </ol></details>
+    </article>
+    <button class="btn next" type="button" data-go="d2">Növbəti: Dərs 2 →</button>
+  </section>
+
+  <!-- ===== DƏRS 2 ===== -->
+  <section class="panel" role="tabpanel" id="d2" aria-labelledby="tb-d2" hidden>
+    <h2>Dərs 2. İdeal qazın hal tənliyi</h2>
+    <article class="lesson">
+      <h3><span class="st">1</span> Niyə lazımdır</h3>
+      <p>Balonda nə qədər oksigen qalıb? Helium şarı niyə qalxır? Qızmış təkərdə təzyiq nə qədər olacaq? Qazın halını üç kəmiyyət təsvir edir: təzyiq <span class="m">p</span>, həcm <span class="m">V</span>, temperatur <span class="m">T</span>. Onları bir tənlik bağlayır.</p>
+
+      <h3><span class="st">2</span> Mol və molyar kütlə</h3>
+      <p>Qazın maddə miqdarını <b>mol</b> ilə ölçürük: <span class="m">ν = m/M</span>. Burada <span class="m">m</span> qazın kütləsidir, <span class="m">M</span> isə <b>molyar kütlə</b>, yəni bir molun kütləsi. SI-də <span class="m">M</span> <b>kq/mol</b> ilə yazılır: kimyadakı q/mol ədədini 1000-ə böl.</p>
+      <div class="fm">ν = m/M        m — kütlə (kq),  M — molyar kütlə (kq/mol)
+
+Vodorod H₂    M = 0,002 kq/mol
+Helium He     M = 0,004 kq/mol
+Azot N₂       M = 0,028 kq/mol
+Oksigen O₂    M = 0,032 kq/mol
+Hava          M = 0,029 kq/mol
+Karbon qazı CO₂   M = 0,044 kq/mol</div>
+      <p><b>Kiçik m və böyük M fərqli şeylərdir.</b> Dəftərdə ikisini də kiçik hərflə yazsan, düsturda hansının kütlə, hansının molyar kütlə olduğu itir. Kütlə — <span class="m">m</span>, molyar kütlə — <span class="m">M</span>.</p>
+
+      <div class="pair">
+      <div class="pair-col usul">
+      <h3><span class="st">3</span> Hal tənliyi</h3>
+      <p><b>İdeal qaz</b> elə qazdır ki, onun molekulları yalnız toqquşanda bir-birinə təsir edir və öz həcmləri qabın həcmi yanında nəzərə alınmır. Adi təzyiq və temperaturda hava, oksigen, azot, helium belə qəbul edilir. İdeal qaz üçün:</p>
+      <div class="fm">pV = (m/M)·R·T = νRT
+R = 8,31 C/(mol·K)   (C — coul, enerji vahidi)
+T = t + 273   (kelvin; t — Selsi ilə)</div>
+      <p>Hamısı SI ilə: <span class="m">p</span> — Pa, <span class="m">V</span> — m³ (<span class="m">1 L = 10⁻³ m³</span>), <span class="m">T</span> — K, <span class="m">m</span> — kq, <span class="m">M</span> — kq/mol.</p>
+      <p>Tənliyi <span class="m">p</span>-yə görə həll etsək və <span class="m">m/V = ρ</span> olduğunu nəzərə alsaq:</p>
+      <div class="fm">p = (m/(V·M))·R·T = ρRT/M
+ρ = pM/(RT)</div>
+      <p>Buradan iki faydalı nəticə: <b>eyni p və T-də</b> qazın sıxlığı molyar kütləyə mütənasibdir (<span class="m">ρ ~ M</span>), və eyni həcmdə eyni maddə miqdarı, yəni eyni sayda molekul var (<span class="m">ν = pV/(RT)</span> qazın növündən asılı deyil).</p>
+      </div>
+      <div class="pair-col nums">
+      <h3><span class="st">4</span> Həll olunmuş nümunələr</h3>
+      <div class="ex">Nümunə 1. 64 q oksigen neçə moldur?
+  m = 64 q = 0,064 kq,  M = 0,032 kq/mol
+  ν = 0,064/0,032 = 2 mol
+  (64 q helium isə 0,064/0,004 = 16 mol olardı.)</div>
+      <div class="ex">Nümunə 2. 2 mol qaz həcmi 8,31 L olan qabdadır,
+temperatur 27 °C. Təzyiq?
+  T = 27 + 273 = 300 K,  V = 8,31 L = 0,00831 m³
+  p = νRT/V = 2·8,31·300/0,00831 = 600 000 Pa = 600 kPa
+  (Həcm 8,31-ə bölünəndə R ixtisar olunur.)</div>
+      <div class="ex">Nümunə 3 (RFO tipli). Həcmi 83,1 L olan balonda
+oksigen 300 kPa təzyiqdə və 27 °C-dədir. Kütləsi?
+  ν = pV/(RT) = 300 000·0,0831/(8,31·300) = 10 mol
+  m = νM = 10·0,032 = 0,32 kq = 320 q</div>
+      <div class="ex">Nümunə 4. Azot 27 °C-də, 249,3 kPa təzyiqdədir.
+Sıxlığı?
+  ρ = pM/(RT) = 249 300·0,028/(8,31·300)
+    = 100·0,028 = 2,8 kq/m³</div>
+      </div>
+      </div>
+
+      <div class="life"><b>Həyatdan.</b> Eyni təzyiq və temperaturda heliumun sıxlığı havadan <span class="m">0,029/0,004 ≈ 7</span> dəfə azdır. Ona görə helium şarına təsir edən Arximed qüvvəsi (şarın sıxışdırıb çıxardığı havanın çəkisi) içindəki heliumun çəkisindən təxminən 7 dəfə böyükdür. Bu artıq qüvvə örtüyün və yükün çəkisindən də böyükdürsə, şar qalxır. İsti hava şarında isə eyni qaz (hava) var, amma içəridə <span class="m">T</span> böyükdür, ona görə <span class="m">ρ = pM/(RT)</span> kiçikdir.</div>
+
+      <div class="mist"><b>Tipik səhvlər</b><ul>
+        <li><b>m ilə M-i qarışdırmaq.</b> Dəftərdə <span class="m">pV = (m/m)RT</span> kimi yazma: kütlə kiçik <span class="m">m</span>, molyar kütlə böyük <span class="m">M</span>-dir.</li>
+        <li>Molyar kütləni q/mol ilə qoymaq (oksigen üçün 32). SI-də <span class="m">M = 0,032 kq/mol</span>. Kütlə də kq ilə.</li>
+        <li>Temperaturu Selsi ilə yazmaq. Hal tənliyində yalnız kelvin: <span class="m">T = t + 273</span>. Selsi ilə hesab mənasız nəticə verir: 0 °C-də düsturdan asılı olaraq sıfır təzyiq və ya sıfıra bölmə alınardı.</li>
+        <li>Litri kub metrə çevirməmək: <span class="m">8,31 L = 0,00831 m³</span>.</li>
+        <li>kPa-nı Pa-ya çevirməmək: <span class="m">300 kPa = 300 000 Pa</span>.</li>
+      </ul></div>
+      <div class="sum"><b>Yadda saxla</b><div class="ex">pV = (m/M)·R·T = νRT,   R = 8,31 C/(mol·K)
+ν = m/M;   T = t + 273;   m — kütlə, M — molyar kütlə (kq/mol)
+p = (m/(V·M))·R·T;   ρ = pM/(RT)
+Eyni p, T:  ρ ~ M;  eyni həcmdə eyni maddə miqdarı</div></div>
+      <details class="check"><summary>Özünü yoxla: 3 sual</summary><ol>
+        <li>8 q helium neçə moldur? <span class="ans">0,008/0,004 = 2 mol.</span></li>
+        <li>1 mol qaz həcmi 8,31 L olan qabda, 0 °C-dədir. Təzyiq? <span class="ans">T = 273 K; p = 1·8,31·273/0,00831 = 273 000 Pa = 273 kPa.</span></li>
+        <li>Eyni p və T-də karbon qazının sıxlığı oksigenin sıxlığından neçə dəfə çoxdur? <span class="ans">0,044/0,032 = 1,375 dəfə.</span></li>
+      </ol></details>
+    </article>
+    <button class="btn next" type="button" data-go="d3">Növbəti: Dərs 3 →</button>
+  </section>
+
+  <!-- ===== DƏRS 3 ===== -->
+  <section class="panel" role="tabpanel" id="d3" aria-labelledby="tb-d3" hidden>
+    <h2>Dərs 3. Qaz qanunları</h2>
+    <article class="lesson">
+      <h3><span class="st">1</span> Niyə lazımdır</h3>
+      <p>Çox məsələdə qaz bir haldan başqa hala keçir: şprisi sıxırsan, təkər qızır, şarı soyuğa çıxarırsan. Qazın kütləsi dəyişmirsə, qazın maddə miqdarını, kütləsini və <span class="m">R</span>-i bilmək lazım deyil: iki halı müqayisə etmək kifayətdir.</p>
+
+      <h3><span class="st">2</span> Birləşmiş qaz qanunu</h3>
+      <p>Hal tənliyindən <span class="m">pV/T = (m/M)R</span>. Qaz qabdan çıxmırsa və qaba yeni qaz girmirsə (<span class="m">m</span> sabitdir), sağ tərəf sabitdir:</p>
+      <div class="fm">p₁V₁/T₁ = p₂V₂/T₂      (m = const)</div>
+      <p>Burada <span class="m">p</span> və <span class="m">V</span>-ni istənilən eyni vahidlə yazmaq olar (kPa, L) — nisbətdə vahid ixtisar olunur. <b>Temperatur isə həmişə kelvinlə.</b></p>
+
+      <div class="pair">
+      <div class="pair-col usul">
+      <h3><span class="st">3</span> Üç xüsusi hal</h3>
+      <div class="fig">
+        <svg viewBox="3 -9 306 168" role="img" aria-label="Üç qrafik: izotermdə p–V hiperbola, izobarda V–T və izoxorda p–T koordinat başlanğıcından keçən düz xətt">
+          <defs><marker id="qz-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+          <g stroke="var(--ink)" stroke-width="1.8" fill="none">
+            <line x1="15" y1="110" x2="95" y2="110" marker-end="url(#qz-ar)"/><line x1="15" y1="110" x2="15" y2="15" marker-end="url(#qz-ar)"/>
+            <line x1="115" y1="110" x2="195" y2="110" marker-end="url(#qz-ar)"/><line x1="115" y1="110" x2="115" y2="15" marker-end="url(#qz-ar)"/>
+            <line x1="215" y1="110" x2="295" y2="110" marker-end="url(#qz-ar)"/><line x1="215" y1="110" x2="215" y2="15" marker-end="url(#qz-ar)"/>
+          </g>
+          <path d="M25 25 Q32 85 88 98" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+          <line x1="115" y1="110" x2="135" y2="90" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="135" y1="90" x2="185" y2="40" stroke="var(--accent)" stroke-width="2.5"/>
+          <line x1="215" y1="110" x2="235" y2="90" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="235" y1="90" x2="285" y2="40" stroke="var(--accent)" stroke-width="2.5"/>
+          <text x="20" y="14" class="lbl">p</text><text x="98" y="124" class="lbl">V</text>
+          <text x="120" y="14" class="lbl">V</text><text x="197" y="124" class="lbl">T</text>
+          <text x="220" y="14" class="lbl">p</text><text x="296" y="124" class="lbl" text-anchor="end">T</text>
+          <text x="55" y="143" class="lbl" text-anchor="middle">T = const</text><text x="155" y="143" class="lbl" text-anchor="middle">p = const</text><text x="255" y="143" class="lbl" text-anchor="middle">V = const</text>
+        </svg>
+        <div class="cap"><p>İzotermdə <span class="m">p ~ 1/V</span> (hiperbola). İzobar və izoxorda düz xətt kelvin şkalasında koordinat başlanğıcına yönəlir; qırıq hissə ideal qaz qanununun nəzəri davamıdır: real qaz çox aşağı temperaturda bu qanuna tabe olmur, mayeyə çevrilə bilər.</p></div>
+      </div>
+      <div class="fm">T = const (izotermik, Boyl–Mariott):   p₁V₁ = p₂V₂
+p = const (izobar, Gey-Lüssak):         V₁/T₁ = V₂/T₂
+V = const (izoxor, Şarl):               p₁/T₁ = p₂/T₂</div>
+      <p>Hansı halın olduğunu şərtdən oxu: "yavaş sıxdılar, temperatur dəyişmədi" — izoterm; "sürtünməsiz porşen, üstündə yalnız atmosfer" — izobar; "qapalı polad balon" — izoxor.</p>
+      </div>
+      <div class="pair-col nums">
+      <h3><span class="st">4</span> Həll olunmuş nümunələr</h3>
+      <div class="ex">Nümunə 1. Şprisdə 60 mL hava var (100 kPa), ucu
+bağlandı. Həcmi 20 mL-ə qədər sıxdılar (T sabit).
+  p₂ = p₁V₁/V₂ = 100·60/20 = 300 kPa</div>
+      <div class="ex">Nümunə 2. Təkərdə havanın mütləq təzyiqi 7 °C-də 210 kPa.
+Təkər 35 °C-yə qədər qızdı (həcm sabit, hava çıxmır). p₂ = ?
+  T₁ = 280 K,  T₂ = 308 K
+  p₂ = 210·308/280 = 231 kPa
+  (Selsi ilə: 210·35/7 = 1050 kPa — 5 dəfə! Səhvdir.)</div>
+      <div class="ex">Nümunə 3 (RFO tipli). Qaz 100 kPa, 27 °C-də 6 L həcm
+tutur. 200 kPa və 127 °C-də həcm?
+  V₂ = V₁·(p₁/p₂)·(T₂/T₁) = 6·(100/200)·(400/300) = 4 L</div>
+      <div class="ex">Nümunə 4. Sabit temperaturda qazın həcmi 20%
+azaldı. Təzyiq neçə faiz artdı?
+  V₂ = 0,8V₁  →  p₂ = p₁/0,8 = 1,25p₁
+  Təzyiq 25% artdı (20% yox).</div>
+      </div>
+      </div>
+
+      <div class="life"><b>Həyatdan.</b> Təkərin təzyiqini səhər, maşın hələ soyuq olanda yoxlayırlar: uzun yoldan sonra təkər qızır və təzyiq 10–15% artıq görünür. Aerozol balonunu oda atmaq olmaz: həcm sabitdir, temperatur artdıqca təzyiq balonu partladacaq qədər qalxır.</div>
+
+      <div class="mist"><b>Tipik səhvlər</b><ul>
+        <li>Temperaturların nisbətini Selsi ilə götürmək. <span class="m">T₂/T₁</span> kelvinlə: 27 °C-dən 327 °C-yə qızanda təzyiq 2 dəfə artır, 12 dəfə yox.</li>
+        <li>Qaz çıxır və ya əlavə olunursa, <span class="m">p₁V₁/T₁ = p₂V₂/T₂</span> yazmaq. Kütlə dəyişirsə, hal tənliyinə qayıt: <span class="m">pV/T ~ m</span>.</li>
+        <li>İzotermdə nisbəti çevirmək. Həcm azalanda təzyiq <b>artır</b>: <span class="m">p₂ = p₁V₁/V₂</span>.</li>
+        <li>Faizləri eyni saymaq: həcm 20% azalanda təzyiq 25% artır.</li>
+        <li>Şərtdə nəyin sabit olduğunu oxumamaq: polad balon — V sabit; sürtünməsiz porşen, üstündəki yük və xarici təzyiq dəyişmir — p sabit.</li>
+      </ul></div>
+      <div class="sum"><b>Yadda saxla</b><div class="ex">m = const:  p₁V₁/T₁ = p₂V₂/T₂   (T kelvinlə; p, V istənilən eyni vahidlə)
+T = const:  p₁V₁ = p₂V₂
+p = const:  V₁/T₁ = V₂/T₂
+V = const:  p₁/T₁ = p₂/T₂</div></div>
+      <details class="check"><summary>Özünü yoxla: 3 sual</summary><ol>
+        <li>Sabit temperaturda qazın həcmi 3 dəfə azaldı. Təzyiq? <span class="ans">3 dəfə artdı.</span></li>
+        <li>Qapalı balonda qaz 27 °C-dən 327 °C-yə qədər qızdı. Təzyiq neçə dəfə artdı? <span class="ans">300 K → 600 K: 2 dəfə.</span></li>
+        <li>Qaz: 100 kPa, 6 L, 300 K → 150 kPa, 450 K. Yeni həcm? <span class="ans">6·(100/150)·(450/300) = 6 L.</span></li>
+      </ol></details>
+    </article>
+    <button class="btn next" type="button" data-go="d4">Növbəti: Dərs 4 →</button>
+  </section>
+
+  <!-- ===== DƏRS 4 ===== -->
+  <section class="panel" role="tabpanel" id="d4" aria-labelledby="tb-d4" hidden>
+    <h2>Dərs 4. Olimpiada tipli məsələlər: qabarcıq, civə sütunu, porşen</h2>
+    <article class="lesson">
+      <h3><span class="st">1</span> Necə düşünmək</h3>
+      <p>Olimpiadada qaz məsələsi demək olar ki, həmişə iki mövzunu birləşdirir: qazın təzyiqini <b>mexanikadan</b> tapırsan (hidrostatika, porşenin tarazlığı), sonra <b>qaz qanununu</b> yazırsan. Plan:</p>
+      <ol>
+        <li>Hansı qaz porsiyasına baxdığını seç (qabarcıq, borudakı hava, porşen altındakı qaz).</li>
+        <li>Hər halda onun təzyiqini tap: <span class="m">p₀</span>, <span class="m">ρgh</span>, civə sütunu, porşenin çəkisi <span class="m">m_p·g/S</span>.</li>
+        <li>Nəyin sabit olduğunu yaz (çox vaxt T) və qaz qanununu tətbiq et. Kəsik sabitdirsə, həcm əvəzinə uzunluq yazmaq olar: <span class="m">V = S·l</span>.</li>
+      </ol>
+
+      <h3><span class="st">2</span> Qalxan qabarcıq</h3>
+      <div class="fig">
+        <svg viewBox="-2 7 307 192" role="img" aria-label="Göl: dibində həcmi V₁ olan qabarcıq, səthə qalxanda həcmi V₂; göl dərinliyi h"><rect x="10" y="46" width="280" height="134" fill="var(--accent-soft,#f3e3e3)"/><line x1="10" y1="46" x2="290" y2="46" stroke="var(--vec,#0c447c)" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="180" x2="290" y2="180" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><line x1="10" y1="180" x2="16" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="18" y1="180" x2="24" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="26" y1="180" x2="32" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="34" y1="180" x2="40" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="42" y1="180" x2="48" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="50" y1="180" x2="56" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="58" y1="180" x2="64" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="66" y1="180" x2="72" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="74" y1="180" x2="80" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="82" y1="180" x2="88" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="90" y1="180" x2="96" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="98" y1="180" x2="104" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="106" y1="180" x2="112" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="114" y1="180" x2="120" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="122" y1="180" x2="128" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="130" y1="180" x2="136" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="138" y1="180" x2="144" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="146" y1="180" x2="152" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="154" y1="180" x2="160" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="162" y1="180" x2="168" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="170" y1="180" x2="176" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="178" y1="180" x2="184" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="186" y1="180" x2="192" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="194" y1="180" x2="200" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="202" y1="180" x2="208" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="210" y1="180" x2="216" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="218" y1="180" x2="224" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="226" y1="180" x2="232" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="234" y1="180" x2="240" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="242" y1="180" x2="248" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="250" y1="180" x2="256" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="258" y1="180" x2="264" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="266" y1="180" x2="272" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="274" y1="180" x2="280" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="282" y1="180" x2="288" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><circle cx="110" cy="166" r="6" fill="var(--paper,#fff)" stroke="var(--ink,#17171a)" stroke-width="1.5"/><circle cx="110" cy="62" r="12" fill="var(--paper,#fff)" stroke="var(--ink,#17171a)" stroke-width="1.5"/><line x1="110" y1="156" x2="110" y2="82" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 3"/><path d="M110 76L105 86L115 86z" fill="var(--muted,#6b6b73)"/><text x="122" y="170" text-anchor="start" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">V₁ = 2 sm³</text><text x="130" y="66" text-anchor="start" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">V₂ = ?</text><line x1="240" y1="46" x2="240" y2="180" stroke="var(--muted,#6b6b73)" stroke-width="1" stroke-linecap="round"/><line x1="236" y1="46" x2="244" y2="46" stroke="var(--muted,#6b6b73)" stroke-width="1" stroke-linecap="round"/><line x1="236" y1="180" x2="244" y2="180" stroke="var(--muted,#6b6b73)" stroke-width="1" stroke-linecap="round"/><text x="246" y="117" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted,#6b6b73)" font-family="inherit">h = 30 m</text><text x="150" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted,#6b6b73)" font-family="inherit">p₀ = 100 kPa</text></svg>
+        <div class="cap"><p>Dibdə qabarcıqdakı hava <span class="m">p₀ + ρgh</span> təzyiqindədir, səthdə <span class="m">p₀</span>. Temperatur sabitdirsə: <span class="m">(p₀ + ρgh)V₁ = p₀V₂</span>.</p></div>
+      </div>
+      <div class="ex">Nümunə 1. Gölün dərinliyi 30 m, dibdə qabarcığın həcmi 2 sm³
+(temperatur hər yerdə eyni, səthi gərilmə nəzərə alınmır).
+  p₁ = 100 + 300 = 400 kPa,  p₂ = 100 kPa
+  V₂ = 2·400/100 = 8 sm³ (4 dəfə böyüdü)
+  Dibdə su 7 °C, səthdə 35 °C olsaydı və qabarcıqdakı hava
+  hər yerdə ətraf suyun temperaturunu alsaydı
+  (T₂/T₁ = 308/280 = 1,1):
+  V₂ = 2·4·1,1 = 8,8 sm³</div>
+
+      <div class="pair">
+      <div class="pair-col usul">
+      <h3><span class="st">3</span> Civə sütunu ilə bağlanmış hava</h3>
+      <div class="fig">
+        <svg viewBox="15 14 269 224" role="img" aria-label="Bir ucu bağlı boru üç vəziyyətdə: açıq ucu yuxarı, üfüqi, açıq ucu aşağı; havanın təzyiqi altında yazılıb"><line x1="41" y1="26" x2="41" y2="196" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><line x1="59" y1="26" x2="59" y2="196" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><line x1="41" y1="196" x2="59" y2="196" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><rect x="42" y="130" width="16" height="66" fill="var(--paper,#fff)"/><circle cx="50" cy="163" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="48.5" cy="138.9" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="47.1" cy="170.8" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="51.6" cy="146.7" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="50.1" cy="178.6" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="48.6" cy="154.6" r="1.8" fill="var(--muted,#6b6b73)"/><rect x="42" y="84" width="16" height="46" fill="var(--muted,#6b6b73)" fill-opacity="0.55"/><text x="35" y="167" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">l₁</text><text x="65" y="111" text-anchor="start" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">h</text><line x1="84" y1="103" x2="216" y2="103" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><line x1="84" y1="121" x2="216" y2="121" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><line x1="84" y1="103" x2="84" y2="121" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><rect x="85" y="104" width="62" height="16" fill="var(--paper,#fff)"/><circle cx="116" cy="112" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="103.3" cy="109.4" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="90.5" cy="112.8" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="129.8" cy="110.3" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="117" cy="113.7" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="104.3" cy="111.1" r="1.8" fill="var(--muted,#6b6b73)"/><rect x="147" y="104" width="42" height="16" fill="var(--muted,#6b6b73)" fill-opacity="0.55"/><text x="116" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">l₂</text><text x="168" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">h</text><line x1="241" y1="26" x2="241" y2="196" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><line x1="259" y1="26" x2="259" y2="196" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><line x1="241" y1="26" x2="259" y2="26" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><rect x="242" y="26" width="16" height="66" fill="var(--paper,#fff)"/><circle cx="250" cy="59" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="248.5" cy="34.9" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="247.1" cy="66.8" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="251.6" cy="42.7" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="250.1" cy="74.6" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="248.6" cy="50.6" r="1.8" fill="var(--muted,#6b6b73)"/><rect x="242" y="92" width="16" height="46" fill="var(--muted,#6b6b73)" fill-opacity="0.55"/><text x="235" y="63" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">l₃</text><text x="265" y="119" text-anchor="start" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">h</text><text x="50" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">p₀ + h</text><text x="150" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">p₀</text><text x="250" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">p₀ − h</text></svg>
+        <div class="cap"><p>Bir ucu bağlı, en kəsiyi sabit nazik boruda <span class="m">h</span> uzunluqlu civə sütunu havanı saxlayır (kapilyar təsirlər nəzərə alınmır). Təzyiqi mm Hg ilə hesablamaq rahatdır: <span class="m">h</span> mm civə sütunu <span class="m">h</span> mm Hg təzyiq yaradır.</p></div>
+      </div>
+      <div class="fm">açıq ucu yuxarı:  p = p₀ + h
+üfüqi:            p = p₀
+açıq ucu aşağı:   p = p₀ − h      (p₀ = 760 mm Hg)</div>
+      <p>Açıq ucu aşağı olanda atmosfer civəni yuxarı itələyir, civənin çəkisi isə aşağı çəkir, ona görə havanın təzyiqi <span class="m">p₀</span>-dan kiçikdir. Boru maili olsa, <span class="m">h</span> əvəzinə civə sütununun <b>şaquli</b> hündürlüyü götürülür.</p>
+      </div>
+      <div class="pair-col nums">
+      <h3><span class="st">4</span> Həll olunmuş nümunə</h3>
+      <div class="ex">Nümunə 2 (RFO tipli). Sabit en kəsikli boruda civə sütunu
+h = 190 mm. Açıq ucu yuxarı olanda hava sütunu l₁ = 120 mm. Boru
+çevrildi (açıq ucu aşağı). l₂ = ? Üfüqi halda l = ?
+(T sabit, civə tökülmür, p₀ = 760 mm Hg)
+  p₁ = 760 + 190 = 950 mm Hg
+  p₂ = 760 − 190 = 570 mm Hg
+  Kəsik sabit: p₁l₁ = p₂l₂
+  l₂ = 120·950/570 = 200 mm
+  Üfüqi: p = 760,  l = 120·950/760 = 150 mm</div>
+      </div>
+      </div>
+
+      <h3><span class="st">5</span> Porşenli silindr</h3>
+      <div class="fig">
+        <svg viewBox="3 -7 287 223" role="img" aria-label="Şaquli silindrdə porşenin altında qaz; ikinci halda porşenin üstünə yük qoyulub"><line x1="88" y1="30" x2="88" y2="170" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><line x1="148" y1="30" x2="148" y2="170" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><line x1="88" y1="170" x2="148" y2="170" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><rect x="89" y="90" width="58" height="80" fill="var(--paper,#fff)"/><circle cx="118" cy="130" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="106.2" cy="99.9" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="94.5" cy="139.8" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="130.7" cy="109.7" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="118.9" cy="149.6" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="107.2" cy="119.4" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="95.4" cy="159.3" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="131.6" cy="129.2" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="119.9" cy="99.1" r="1.8" fill="var(--muted,#6b6b73)"/><rect x="89" y="78" width="58" height="12" fill="var(--muted,#6b6b73)" stroke="var(--ink,#17171a)" stroke-width="1.5"/><line x1="78" y1="90" x2="78" y2="170" stroke="var(--muted,#6b6b73)" stroke-width="1" stroke-linecap="round"/><line x1="74" y1="90" x2="82" y2="90" stroke="var(--muted,#6b6b73)" stroke-width="1" stroke-linecap="round"/><line x1="74" y1="170" x2="82" y2="170" stroke="var(--muted,#6b6b73)" stroke-width="1" stroke-linecap="round"/><text x="72" y="134" text-anchor="end" font-size="12" font-weight="700" fill="var(--muted,#6b6b73)" font-family="inherit">h₁ = 30 sm</text><line x1="172" y1="30" x2="172" y2="170" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><line x1="232" y1="30" x2="232" y2="170" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><line x1="172" y1="170" x2="232" y2="170" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><rect x="173" y="104" width="58" height="66" fill="var(--paper,#fff)"/><circle cx="202" cy="137" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="190.2" cy="112.9" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="178.5" cy="144.8" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="214.7" cy="120.7" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="202.9" cy="152.6" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="191.2" cy="128.6" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="179.4" cy="160.5" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="215.6" cy="136.4" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="203.9" cy="112.3" r="1.8" fill="var(--muted,#6b6b73)"/><rect x="173" y="92" width="58" height="12" fill="var(--muted,#6b6b73)" stroke="var(--ink,#17171a)" stroke-width="1.5"/><rect x="182" y="64" width="40" height="28" fill="var(--paper,#fff)" stroke="var(--ink,#17171a)" stroke-width="1.5"/><text x="202" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">m</text><line x1="242" y1="104" x2="242" y2="170" stroke="var(--muted,#6b6b73)" stroke-width="1" stroke-linecap="round"/><line x1="238" y1="104" x2="246" y2="104" stroke="var(--muted,#6b6b73)" stroke-width="1" stroke-linecap="round"/><line x1="238" y1="170" x2="246" y2="170" stroke="var(--muted,#6b6b73)" stroke-width="1" stroke-linecap="round"/><text x="248" y="141" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted,#6b6b73)" font-family="inherit">h₂ = ?</text><text x="150" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted,#6b6b73)" font-family="inherit">porşen: m_p = 10 kq, S = 50 sm²;  yük m = 15 kq</text><text x="150" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted,#6b6b73)" font-family="inherit">p₀ = 100 kPa</text></svg>
+        <div class="cap"><p>Sürtünməsiz porşen tarazlıqdadır. Porşen yuxarıdadırsa, qaz həm atmosferi, həm porşeni saxlayır: <span class="m">p = p₀ + m_p·g/S</span>; üstündə yük də varsa, <span class="m">p = p₀ + (m_p + m_yük)·g/S</span>. Silindr ağzı aşağı çevrilsə (porşen altdadır): <span class="m">p = p₀ − m_p·g/S</span>.</p></div>
+      </div>
+      <div class="ex">Nümunə 3. Porşenin kütləsi m_p = 10 kq, sahəsi S = 50 sm²,
+qaz sütunu h₁ = 30 sm. Üstünə 15 kq yük qoyuldu (T sabit).
+  S = 0,005 m²
+  p₁ = 100 kPa + 10·10/0,005 Pa = 100 + 20 = 120 kPa
+  p₂ = 100 + 25·10/0,005/1000 = 100 + 50 = 150 kPa
+  h₂ = h₁·p₁/p₂ = 30·120/150 = 24 sm
+  (Silindr ağzı aşağı olsaydı: p = 100 − 20 = 80 kPa.)</div>
+      <p>Burada porşenin kütləsini <span class="m">m_p</span> yazırıq ki, qazın kütləsi <span class="m">m</span> və molyar kütlə <span class="m">M</span> ilə qarışmasın.</p>
+
+      <div class="life"><b>Həyatdan.</b> Dalğıclığın birinci qaydası: dərinlikdən qalxanda nəfəsi saxlama. 10 m dərinlikdə ağciyəri hava ilə doldurub nəfəsini saxlayan dalğıc səthə çatanda o hava 2 dəfə genişlənməyə çalışır (200 kPa → 100 kPa), bu, ağciyəri zədələyə bilər. Qabarcıq məsələsi ilə eyni hesabdır.</div>
+
+      <div class="mist"><b>Tipik səhvlər</b><ul>
+        <li>Qabarcıqda <span class="m">p₀</span>-ı unutmaq: dibdə <span class="m">ρgh</span> yox, <span class="m">p₀ + ρgh</span>.</li>
+        <li>Açıq ucu aşağı olan boruda civə sütununu <b>əlavə etmək</b>; orada <span class="m">p = p₀ − h</span>.</li>
+        <li>Maili boruda civənin uzunluğunu götürmək; təzyiqi yalnız şaquli hündürlük verir.</li>
+        <li>Porşen məsələsində <span class="m">p₀</span>-ı və ya porşenin öz çəkisini unutmaq.</li>
+        <li><span class="m">S</span>-i sm²-dən m²-ə çevirməmək: <span class="m">50 sm² = 0,005 m²</span>.</li>
+        <li>"Temperatur sabitdir" şərtinə baxmamaq. Dibdə və səthdə temperatur fərqlidirsə, <span class="m">T₂/T₁</span> də vurulur.</li>
+      </ul></div>
+      <div class="sum"><b>Yadda saxla</b><div class="ex">1) qaz porsiyası → 2) təzyiq mexanikadan → 3) qaz qanunu
+Qabarcıq (T və m sabit):  (p₀ + ρgh)V₁ = p₀V₂
+Civə:  yuxarı p₀ + h,  üfüqi p₀,  aşağı p₀ − h   (mm Hg)
+Porşen:  p = p₀ ± m_p·g/S
+Kəsik, T və m sabit:  p₁l₁ = p₂l₂</div></div>
+      <details class="check"><summary>Özünü yoxla: 3 sual</summary><ol>
+        <li>Qabarcıq 20 m dərinlikdən qalxdı, səthdə həcmi 6 sm³ oldu (T sabit). Dibdə həcmi? <span class="ans">6·100/300 = 2 sm³.</span></li>
+        <li>Açıq ucu yuxarı boruda civə sütunu 152 mm, hava sütunu 100 mm. Boru üfüqi qoyuldu (temperatur sabitdir, civə tökülmür). Hava sütunu? <span class="ans">100·(760 + 152)/760 = 100·912/760 = 120 mm.</span></li>
+        <li>Porşen 20 kq, sahəsi 100 sm², yuxarıdadır. Qazın təzyiqi? <span class="ans">200/0,01 = 20 000 Pa → p = 100 + 20 = 120 kPa.</span></li>
+      </ol></details>
+    </article>
+    <button class="btn next" type="button" data-go="imt">Növbəti: İmtahanda necə gəlir →</button>
+  </section>
+
+  <!-- ===== İMTAHANDA NECƏ GƏLİR (15 noy 2026) ===== -->
+  <section class="panel" role="tabpanel" id="imt" aria-labelledby="tb-imt" hidden>
+    <h2>İmtahanda necə gəlir: qazın təzyiqi və qaz qanunları</h2>
+    <article class="lesson">
+      <h3><span class="st">1</span> RFO və lisey sınağında forma</h3>
+      <p>Olimpiadanın rayon turunda və lisey sınaqlarında suallar qapalıdır: <b>beş variant (A–E), biri düzdür</b>. "pV = νRT-yə ədədləri yaz" tipli sual az olur. Adətən:</p>
+      <ul>
+        <li><b>Şəkil var</b> — göl və qabarcıq, civə sütunlu boru, porşenli silindr, balon, kranla birləşən qablar, p–V qrafiki.</li>
+        <li><b>Bir neçə addım</b> — əvvəl təzyiq (hidrostatika, porşen), sonra qaz qanunu; və ya əvvəl qızdırma, sonra qazın buraxılması.</li>
+        <li><b>Səhv variantlar tipik səhvlərin cavablarıdır</b>: p₀-ı unutmaq, Selsi ilə hesablamaq, nisbəti çevirmək, molyar kütləni q/mol ilə yazmaq, litri m³-ə çevirməmək. Ən çox edilən səhvlərin cavabı variantlarda olur.</li>
+        <li><b>Ədədlər "gözəl" seçilir</b>: həcm 8,31 L və ya 83,1 L verilir ki, <span class="m">R</span> ixtisar olunsun; temperatur 27 °C (300 K), 127 °C (400 K) kimi.</li>
+        <li>Bəzən <b>iki mövzu birləşir</b>: qaz qanunu və hidrostatik təzyiq (<span class="m">p₀ + ρgh</span>, civə sütunu), qaz qanunu və temperatur şkalaları (<span class="m">T = t + 273</span>).</li>
+      </ul>
+      <p>Başqa göstəriş yoxdursa: qaz idealdır, <span class="m">g = 10 m/s²</span>, <span class="m">ρ_su = 1000 kq/m³</span>, <span class="m">p₀ = 100 kPa</span> (mm Hg ilə — 760 mm Hg), səthi gərilmə və su buxarı nəzərə alınmır.</p>
+
+      <h3><span class="st">2</span> Nümunə 1 — iki mövzu: qalxan qabarcıq</h3>
+      <div class="imt-q"><span class="imt-tag">A–E · şəkil · iki mövzu</span>
+        <div class="fig"><svg viewBox="-2 7 307 192" role="img" aria-label="Göl: dibində həcmi V₁ olan qabarcıq, səthə qalxanda həcmi V₂; göl dərinliyi h"><rect x="10" y="46" width="280" height="134" fill="var(--accent-soft,#f3e3e3)"/><line x1="10" y1="46" x2="290" y2="46" stroke="var(--vec,#0c447c)" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="180" x2="290" y2="180" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><line x1="10" y1="180" x2="16" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="18" y1="180" x2="24" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="26" y1="180" x2="32" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="34" y1="180" x2="40" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="42" y1="180" x2="48" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="50" y1="180" x2="56" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="58" y1="180" x2="64" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="66" y1="180" x2="72" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="74" y1="180" x2="80" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="82" y1="180" x2="88" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="90" y1="180" x2="96" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="98" y1="180" x2="104" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="106" y1="180" x2="112" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="114" y1="180" x2="120" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="122" y1="180" x2="128" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="130" y1="180" x2="136" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="138" y1="180" x2="144" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="146" y1="180" x2="152" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="154" y1="180" x2="160" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="162" y1="180" x2="168" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="170" y1="180" x2="176" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="178" y1="180" x2="184" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="186" y1="180" x2="192" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="194" y1="180" x2="200" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="202" y1="180" x2="208" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="210" y1="180" x2="216" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="218" y1="180" x2="224" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="226" y1="180" x2="232" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="234" y1="180" x2="240" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="242" y1="180" x2="248" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="250" y1="180" x2="256" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="258" y1="180" x2="264" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="266" y1="180" x2="272" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="274" y1="180" x2="280" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><line x1="282" y1="180" x2="288" y2="187" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round"/><circle cx="110" cy="166" r="6" fill="var(--paper,#fff)" stroke="var(--ink,#17171a)" stroke-width="1.5"/><circle cx="110" cy="62" r="12" fill="var(--paper,#fff)" stroke="var(--ink,#17171a)" stroke-width="1.5"/><line x1="110" y1="156" x2="110" y2="82" stroke="var(--muted,#6b6b73)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 3"/><path d="M110 76L105 86L115 86z" fill="var(--muted,#6b6b73)"/><text x="122" y="170" text-anchor="start" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">V₁ = 3 sm³</text><text x="130" y="66" text-anchor="start" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">V₂ = ?</text><line x1="240" y1="46" x2="240" y2="180" stroke="var(--muted,#6b6b73)" stroke-width="1" stroke-linecap="round"/><line x1="236" y1="46" x2="244" y2="46" stroke="var(--muted,#6b6b73)" stroke-width="1" stroke-linecap="round"/><line x1="236" y1="180" x2="244" y2="180" stroke="var(--muted,#6b6b73)" stroke-width="1" stroke-linecap="round"/><text x="246" y="117" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted,#6b6b73)" font-family="inherit">h = 20 m</text><text x="150" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted,#6b6b73)" font-family="inherit">p₀ = 100 kPa</text></svg></div>
+        <p>Gölün 20 m dərinliyindəki dibində həcmi 3 sm³ olan hava qabarcığı yarandı və səthə qalxdı. Suyun temperaturu bütün dərinlikdə eynidir; səthi gərilmə və su buxarı nəzərə alınmır. Səthə çatanda qabarcığın həcmi nə qədər olar? (p₀ = 100 kPa, g = 10 m/s², ρ_su = 1000 kq/m³)</p>
+        <ol class="imt-opts"><li>1 sm³</li><li>3 sm³</li><li>9 sm³</li><li>6 sm³</li><li>3,6 sm³</li></ol>
+      </div>
+      <details class="imt-sol"><summary>Həll və tələlər</summary>
+      <div class="ex">Dibdə qabarcıqdakı havanın təzyiqi:
+  p₁ = p₀ + ρgh = 100 kPa + 1000·10·20 Pa = 100 + 200 = 300 kPa
+Səthdə:  p₂ = p₀ = 100 kPa
+Temperatur və havanın kütləsi dəyişmir:  p₁V₁ = p₂V₂
+V₂ = 3·300/100 = 9 sm³
+Cavab: C) 9 sm³</div>
+      <ul>
+        <li><b>D) 6</b> — p₀-ı unutmaq: dibdə yalnız ρgh = 200 kPa götürmək.</li>
+        <li><b>A) 1</b> — nisbəti çevirmək: V₂ = V₁·p₂/p₁.</li>
+        <li><b>E) 3,6</b> — ρg-ni unutmaq: p₁ = 100 + 20 = 120 "kPa".</li>
+        <li><b>B) 3</b> — qabarcığın həcminin dəyişmədiyini düşünmək.</li>
+      </ul></details>
+
+      <h3><span class="st">3</span> Nümunə 2 — iki mövzu: civə sütunu ilə bağlanmış hava</h3>
+      <div class="imt-q"><span class="imt-tag">A–E · şəkil · iki mövzu</span>
+        <div class="fig"><svg viewBox="9 -3 264 237" role="img" aria-label="Bir ucu bağlı boruda civə sütunu havanı bağlayıb; boru birinci vəziyyətdən ikinci vəziyyətə gətirilir"><line x1="91" y1="26" x2="91" y2="196" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><line x1="109" y1="26" x2="109" y2="196" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><line x1="91" y1="196" x2="109" y2="196" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><rect x="92" y="130" width="16" height="66" fill="var(--paper,#fff)"/><circle cx="100" cy="163" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="98.5" cy="138.9" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="97.1" cy="170.8" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="101.6" cy="146.7" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="100.1" cy="178.6" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="98.6" cy="154.6" r="1.8" fill="var(--muted,#6b6b73)"/><rect x="92" y="84" width="16" height="46" fill="var(--muted,#6b6b73)" fill-opacity="0.55"/><text x="85" y="167" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">l₁ = 120 mm</text><text x="115" y="111" text-anchor="start" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">h</text><line x1="140" y1="14" x2="175" y2="14" stroke="var(--muted,#6b6b73)" stroke-width="2.5" stroke-linecap="round"/><path d="M182 14L171 19L171 9z" fill="var(--muted,#6b6b73)"/><line x1="216" y1="26" x2="216" y2="196" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><line x1="234" y1="26" x2="234" y2="196" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><line x1="216" y1="26" x2="234" y2="26" stroke="var(--ink,#17171a)" stroke-width="2" stroke-linecap="round"/><rect x="217" y="26" width="16" height="66" fill="var(--paper,#fff)"/><circle cx="225" cy="59" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="223.5" cy="34.9" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="222.1" cy="66.8" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="226.6" cy="42.7" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="225.1" cy="74.6" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="223.6" cy="50.6" r="1.8" fill="var(--muted,#6b6b73)"/><rect x="217" y="92" width="16" height="46" fill="var(--muted,#6b6b73)" fill-opacity="0.55"/><text x="210" y="63" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">l₂ = ?</text><text x="240" y="119" text-anchor="start" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">h</text><text x="150" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted,#6b6b73)" font-family="inherit">civə sütunu h = 190 mm,  p₀ = 760 mm Hg</text></svg></div>
+        <p>Bir ucu bağlı, en kəsiyi sabit nazik şüşə boruda uzunluğu 190 mm olan civə sütunu havanı bağlayıb. Boru açıq ucu yuxarı (şaquli) vəziyyətdə olanda hava sütununun uzunluğu 120 mm-dir. Boru açıq ucu aşağı (şaquli) vəziyyətə gətirildi; civə tökülmür, temperatur sabitdir. Hava sütununun uzunluğu neçə mm olar? (p₀ = 760 mm Hg)</p>
+        <ol class="imt-opts"><li>120 mm</li><li>150 mm</li><li>160 mm</li><li>200 mm</li><li>72 mm</li></ol>
+      </div>
+      <details class="imt-sol"><summary>Həll və tələlər</summary>
+      <div class="ex">Açıq ucu yuxarı: havanı atmosfer və civə sıxır:
+  p₁ = 760 + 190 = 950 mm Hg
+Açıq ucu aşağı: atmosfer civəni yuxarı itələyir, civənin çəkisi aşağı:
+  p₂ = 760 − 190 = 570 mm Hg
+Kəsik sabitdir (V ~ l), T sabit:  p₁l₁ = p₂l₂
+l₂ = 120·950/570 = 200 mm
+Cavab: D) 200 mm</div>
+      <ul>
+        <li><b>E) 72</b> — nisbəti çevirmək: l₂ = l₁·p₂/p₁.</li>
+        <li><b>A) 120</b> — hava sütununun dəyişmədiyini düşünmək.</li>
+        <li><b>B) 150</b> — ikinci halda civəni unutmaq (p₂ = p₀ = 760).</li>
+        <li><b>C) 160</b> — birinci halda civəni unutmaq (p₁ = p₀ = 760).</li>
+      </ul></details>
+
+      <h3><span class="st">4</span> Nümunə 3 — iki mövzu: qızdırma və qazın buraxılması</h3>
+      <div class="imt-q"><span class="imt-tag">A–E · şəkil · iki mövzu</span>
+        <div class="fig"><svg viewBox="13 0 274 244" role="img" aria-label="Qapalı balon qızdırılır, sonra qazın bir hissəsi buraxılır"><rect x="25" y="40" width="70" height="130" rx="22" fill="var(--paper,#fff)" stroke="var(--ink,#17171a)" stroke-width="2"/><rect x="52" y="26" width="16" height="14" fill="var(--paper,#fff)" stroke="var(--ink,#17171a)" stroke-width="1.5"/><circle cx="60" cy="106" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="48.2" cy="62.1" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="36.5" cy="120.2" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="72.7" cy="76.4" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="60.9" cy="134.5" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="49.2" cy="90.6" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="37.4" cy="148.7" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="73.6" cy="104.9" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="61.9" cy="61" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="50.1" cy="119.1" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="38.3" cy="75.2" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="74.6" cy="133.4" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="62.8" cy="89.5" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="51" cy="147.6" r="1.8" fill="var(--muted,#6b6b73)"/><text x="60" y="188" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">p₁ = 200 kPa</text><text x="60" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">t₁ = 7 °C</text><line x1="110" y1="105" x2="179" y2="105" stroke="var(--accent,#a32d2d)" stroke-width="2.5" stroke-linecap="round"/><path d="M186 105L175 110L175 100z" fill="var(--accent,#a32d2d)"/><text x="148" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent,#a32d2d)" font-family="inherit">qızdırılır</text><rect x="205" y="40" width="70" height="130" rx="22" fill="var(--paper,#fff)" stroke="var(--ink,#17171a)" stroke-width="2"/><rect x="232" y="26" width="16" height="14" fill="var(--paper,#fff)" stroke="var(--ink,#17171a)" stroke-width="1.5"/><circle cx="240" cy="106" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="228.2" cy="62.1" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="216.5" cy="120.2" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="252.7" cy="76.4" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="240.9" cy="134.5" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="229.2" cy="90.6" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="217.4" cy="148.7" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="253.6" cy="104.9" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="241.9" cy="61" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="230.1" cy="119.1" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="218.3" cy="75.2" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="254.6" cy="133.4" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="242.8" cy="89.5" r="1.8" fill="var(--muted,#6b6b73)"/><circle cx="231" cy="147.6" r="1.8" fill="var(--muted,#6b6b73)"/><line x1="248" y1="30" x2="267.3" y2="16.1" stroke="var(--muted,#6b6b73)" stroke-width="2.5" stroke-linecap="round"/><path d="M273 12L267 22.5L261.2 14.4z" fill="var(--muted,#6b6b73)"/><text x="240" y="188" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">t₂ = 77 °C</text><text x="240" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink,#17171a)" font-family="inherit">p = ?</text><text x="150" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted,#6b6b73)" font-family="inherit">qazın yarısı buraxılır</text></svg></div>
+        <p>Qapalı polad balonda (həcmi dəyişmir) qazın təzyiqi 7 °C-də 200 kPa-dır. Balon 77 °C-yə qədər qızdırıldı, sonra temperaturu 77 °C-də saxlamaqla klapandan qazın kütləsinin yarısı havaya buraxıldı. Balonda qazın təzyiqi indi neçə kPa-dır? (Qaz idealdır.)</p>
+        <ol class="imt-opts"><li>80 kPa</li><li>100 kPa</li><li>125 kPa</li><li>250 kPa</li><li>1100 kPa</li></ol>
+      </div>
+      <details class="imt-sol"><summary>Həll və tələlər</summary>
+      <div class="ex">Temperatur kelvinlə:  T₁ = 7 + 273 = 280 K,  T₂ = 77 + 273 = 350 K
+Qızdırma (V və m sabit):  p' = p₁·T₂/T₁ = 200·350/280 = 250 kPa
+Qazın yarısı çıxdı (V və T sabit), pV = (m/M)RT → p ~ m:
+  p = 250/2 = 125 kPa
+Cavab: C) 125 kPa</div>
+      <ul>
+        <li><b>D) 250</b> — qazın buraxıldığını unutmaq. Kütlə dəyişəndə p₁V₁/T₁ = p₂V₂/T₂ işləmir.</li>
+        <li><b>E) 1100</b> — temperaturu Selsi ilə götürmək: 200·(77/7)/2.</li>
+        <li><b>A) 80</b> — temperatur nisbətini çevirmək: 200·(280/350)/2.</li>
+        <li><b>B) 100</b> — qızdırmanı unutmaq, yalnız yarıya bölmək.</li>
+      </ul></details>
+
+      <h3><span class="st">5</span> Tələlər — özünü yoxla</h3>
+      <div class="mist"><b>Sınaqların tipik tələləri</b><ul>
+        <li><b>Temperatur yalnız kelvinlə:</b> <span class="m">T = t + 273</span>. Selsi ilə nisbət tamam başqa ədəd verir.</li>
+        <li><b>m və M:</b> <span class="m">pV = (m/M)RT</span>; kütlə kq, molyar kütlə kq/mol (<span class="m">O₂: 0,032</span>, 32 yox).</li>
+        <li><b>Vahidlər:</b> <span class="m">1 L = 10⁻³ m³</span>, <span class="m">1 kPa = 1000 Pa</span>, <span class="m">1 sm² = 10⁻⁴ m²</span>.</li>
+        <li><b>Mayenin içində və qabarcıqda</b> <span class="m">p = p₀ + ρgh</span>; p₀ unudulmur.</li>
+        <li><b>Civə sütunu:</b> açıq ucu yuxarı <span class="m">p₀ + h</span>, aşağı <span class="m">p₀ − h</span>, üfüqi <span class="m">p₀</span>.</li>
+        <li><b>Qaz çıxırsa və ya əlavə olunursa</b> birləşmiş qanun yox, <span class="m">pV/T ~ m</span>.</li>
+        <li><b>Kranla birləşən qablar:</b> təzyiqlərin sadə ortası deyil, həcmlərə görə çəkili ortası: <span class="m">(p₁V₁ + p₂V₂)/(V₁ + V₂)</span>.</li>
+      </ul></div>
+      <div class="sum"><b>Yadda saxla</b><div class="ex">pV = (m/M)·R·T;   ρ = pM/(RT);   T = t + 273
+m = const:  p₁V₁/T₁ = p₂V₂/T₂
+Təzyiq mexanikadan:  p₀ + ρgh;  p₀ ± h (mm Hg);  p₀ ± m_p·g/S
+Qablar birləşir (T sabit):  p = (p₁V₁ + p₂V₂)/(V₁ + V₂)</div></div>
+      <details class="check"><summary>Özünü yoxla: 3 sual</summary><ol>
+        <li>Həcmi 2 L olan qabda 300 kPa, həcmi 3 L olan qabda 200 kPa hava var. Hər iki qabda havanın temperaturu eynidir və dəyişmir. Kran açıldı. Təzyiq? <span class="ans">(600 + 600)/5 = 240 kPa.</span></li>
+        <li>Kütləsi sabit qaz izotermik olaraq 4 L-dən 2 L-ə sıxıldı (p₁ = 100 kPa, T = 300 K), sonra həcm sabit qalmaqla 450 K-ə qədər qızdırıldı. Son təzyiq? <span class="ans">200 kPa, sonra 200·450/300 = 300 kPa.</span></li>
+        <li>Əvvəl atmosfer təzyiqində hava ilə dolu, hündürlüyü 1 m olan silindrik qab ağzı aşağı suya batırılır; içəridəki su səthi göl səthindən 10 m dərinlikdədir (T sabit). Stəkandakı hava sütunu? <span class="ans">p = 200 kPa; ℓ = 1·100/200 = 0,5 m.</span></li>
+      </ol></details>
+    </article>
+    <button class="btn next" type="button" data-go="oyun">Növbəti: Oyun →</button>
+  </section>
+
+  <section class="panel" role="tabpanel" id="oyun" aria-labelledby="tb-oyun" hidden><div id="oyun-root"></div></section>
+  <section class="panel" role="tabpanel" id="sinaq" aria-labelledby="tb-sinaq" hidden><div id="sinaq-root"></div></section>
+</div>
+</body></html>

@@ -1392,6 +1392,20 @@
    "imt": true
   },
   {
+   "bolme": "Hidrostatika",
+   "ad": "Qazların təzyiqi və qaz qanunu",
+   "status": "yox",
+   "menbe": "FRİTL (04.12.2026); RFO fiz: atmosfer təzyiqi; ideal qazın hal tənliyi",
+   "ders": "dersler/fiz-qaz.html",
+   "on": [
+    "fizika:Təzyiq, hidrostatik təzyiq, Paskal qanunu",
+    "fizika:Temperatur, istidən genişlənmə, istilik miqdarı",
+    "riyaziyyat:Tam üstlü qüvvət, ədədin standart şəkli"
+   ],
+   "hefte": "2026-12-14",
+   "imt": true
+  },
+  {
    "bolme": "Həndəsi optika",
    "ad": "Linzalar və güzgülər, xəyalın qurulması, dispersiya",
    "status": "yox",

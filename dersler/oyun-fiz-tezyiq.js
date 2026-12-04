@@ -168,6 +168,37 @@
         return R(F2, "N", { text: `Qolu olan əl pressində əl qolun uzun ucuna ${Fh} N qüvvə ilə basır; qolun dayaq nöqtəsindən əlin basdığı nöqtəyə qədər məsafə ${b} sm, kiçik porşenin bərkidildiyi nöqtəyə qədər məsafə ${a} sm-dir. Porşenlərin sahələri ${S1} sm² və ${S2} sm²-dir. Böyük porşendə qüvvə nə qədərdir?`,
           solution: `Qolun momentləri: F₁·${a} = ${Fh}·${b} → F₁ = ${F(F1)} N (kiçik porşenə). Press: F₂ = F₁·S₂/S₁ = ${F(F1)}·${S2}/${S1} = ${F(F2)} N.` });
       } },
+    // FRİTL, 4 Dec 2026: manometers on a gas container, several liquids in a U-tube
+    { id: "mano", ad: "Manometr", izah: "Açıq manometr: qazın təzyiqi = atmosfer ± səviyyələr fərqinin təzyiqi (qaz tərəfdə maye aşağıdadırsa +, yuxarıdadırsa −). Ucu bağlı (vakuumlu) manometr qazın tam təzyiqini birbaşa göstərir. Çox mayeli U-boruda ən aşağı sərhəd səviyyəsində iki qolun təzyiqi bərabərdir: hər qolda o səviyyədən yuxarıdakı sütunların ρh-larını topla.",
+      gen() {
+        const kind = pick(["acig", "acig", "su", "iki", "iki", "kpa", "uc"]);
+        if (kind === "acig") {
+          const hh = pick([20, 40, 50, 60, 80, 100, 120, 150, 200]), up = Math.random() < .5, p = 760 + (up ? hh : -hh);
+          return R(p, "mm Hg", { text: `Qaz balonuna açıq civə manometri qoşulub. Manometrin açıq qolunda civə balon tərəfdəki qoldan ${hh} mm ${up ? "yuxarıdadır" : "aşağıdadır"}. Atmosfer təzyiqi 760 mm Hg-dir. Balondakı qazın təzyiqi neçə mm Hg-dir?`,
+            solution: up ? `Açıq qolda civə yuxarıdadır: qaz civəni atmosferdən güclü itələyir. p = p₀ + h = 760 + ${hh} = ${p} mm Hg.` : `Açıq qolda civə aşağıdadır: qazın təzyiqi atmosferdən azdır. p = p₀ − h = 760 − ${hh} = ${p} mm Hg.` });
+        }
+        if (kind === "su") {
+          const d = pick([5, 10, 15, 20, 25, 30, 40, 50, 60, 80]), up = Math.random() < .5, p = 100 + (up ? 1 : -1) * d / 10;
+          return R(p, "kPa", { text: `Qaz borusuna su ilə doldurulmuş açıq U-şəkilli manometr qoşulub. Açıq qolda su boru tərəfdəki qoldan ${d} sm ${up ? "yuxarıdadır" : "aşağıdadır"}. Atmosfer təzyiqi 100 kPa-dır. Borudakı qazın təzyiqi neçə kPa-dır? (ρ_su = 1000 kq/m³, g = 10 m/s²)`,
+            solution: `Səviyyələr fərqinin təzyiqi: ρgΔh = 1000·10·${F(d / 100)} = ${F(100 * d)} Pa = ${F(d / 10)} kPa. ${up ? "Açıq qolda su yuxarıdadır, qazın təzyiqi atmosferdən böyükdür" : "Açıq qolda su aşağıdadır, qazın təzyiqi atmosferdən kiçikdir"}: p = 100 ${up ? "+" : "−"} ${F(d / 10)} = ${F(p)} kPa.` });
+        }
+        if (kind === "iki") {
+          const h1 = pick([4, 5, 6, 8, 10, 12, 14, 16, 20]), up = Math.random() < .5, p0 = pick([72, 73, 74, 75, 76]), h2 = p0 + (up ? h1 : -h1);
+          if (Math.random() < .5) return R(h2, "sm", { text: `Qaz balonuna iki civə manometri qoşulub. Birincisi açıqdır: onun açıq qolunda civə balon tərəfdəki qoldan ${h1} sm ${up ? "yuxarıdadır" : "aşağıdadır"}. İkincisinin uzaq qolu yuxarıdan bağlıdır, civənin üstündə vakuum var. Atmosfer təzyiqi ${p0} sm Hg-dir. İkinci manometrin bağlı qolunda civə balon tərəfdəki qoldan neçə sm yuxarıdadır?`,
+            solution: `Açıq manometrdən: p_qaz = p₀ ${up ? "+" : "−"} h₁ = ${p0} ${up ? "+" : "−"} ${h1} = ${h2} sm Hg. Vakuumlu qolda civənin üstündə təzyiq yoxdur, ona görə səviyyələr fərqi qazın tam təzyiqinə bərabərdir: h₂ = ${h2} sm.` });
+          return R(p0, "sm Hg", { text: `Qaz balonuna iki civə manometri qoşulub. Birincisi açıqdır: onun açıq qolunda civə balon tərəfdəki qoldan ${h1} sm ${up ? "yuxarıdadır" : "aşağıdadır"}. İkincisinin uzaq qolu yuxarıdan bağlıdır, civənin üstündə vakuum var; bu qolda civə balon tərəfdəkindən ${h2} sm yuxarıdadır. Atmosfer təzyiqi neçə sm Hg-dir?`,
+            solution: `Vakuumlu manometr qazın tam təzyiqini göstərir: p_qaz = ${h2} sm Hg. Açıq manometrdə ${up ? "qaz tərəfdə civə aşağıdadır: p_qaz = p₀ + h₁ → p₀ = " + h2 + " − " + h1 : "qaz tərəfdə civə yuxarıdadır: p_qaz = p₀ − h₁ → p₀ = " + h2 + " + " + h1} = ${p0} sm Hg.` });
+        }
+        if (kind === "kpa") {
+          const hh = pick([100, 200, 250, 300, 500, 600, 750, 800, 900, 1000, 1500]), p = 0.136 * hh;
+          return R(p, "kPa", { text: `Ucu bağlı (bağlı qolunda vakuum olan) civə manometri qabdakı qazın təzyiqini ölçür: civə səviyyələrinin fərqi ${hh} mm-dir. Qazın təzyiqi neçə kPa-dır? (ρ_civə = 13600 kq/m³, g = 10 m/s²)`,
+            solution: `Vakuumlu manometr tam təzyiqi göstərir: p = ρgh = 13600·10·${F(hh / 1000)} = ${F(p * 1000)} Pa = ${F(p)} kPa.` });
+        }
+        let a, b; do { a = rnd(1, 4); b = rnd(1, 3); } while (false);
+        const h2 = 13.6 * a, h3 = 17 * b;
+        return R(a + b, "sm", { text: `U-şəkilli boruda civə (ρ = 13600 kq/m³) var. Sol qola ${F(h2)} sm hündürlüyündə su, suyun üstünə isə ${h3} sm hündürlüyündə kerosin (ρ = 800 kq/m³) töküldü; sağ qolda yalnız civədir. Sağ qolda civənin səviyyəsi sol qoldakı civə səviyyəsindən neçə sm yuxarıdadır?`,
+          solution: `Sol qolda civə–su sərhədi səviyyəsində təzyiqlər bərabərdir. Solda bu səviyyədən yuxarı su və kerosin, sağda yalnız civə sütunu Δh var: ρ_su·h_su + ρ_k·h_k = ρ_civə·Δh → Δh = (1000·${F(h2)} + 800·${h3})/13600 = ${a} + ${b} = ${a + b} sm.` });
+      } },
     { id: "sehv", ad: "Səhvi tap", izah: "Həll üç addımdır, birində səhv var. Birinci səhv addım hansıdır?",
       gen() {
         const bad = rnd(0, 2), names = ["1-ci addım", "2-ci addım", "3-cü addım"];
@@ -329,8 +360,50 @@
     return Sv(280, 200, Fl(`M${fx(tl)} 45 L${bl} 165 H${br} L${fx(tr)} 45 Z`, LQ.su) + Pa(`M${fx(tl)} 45 L${bl} 165 H${br} L${fx(tr)} 45`) + Ln(tl, 45, tr, 45, ACC, 2)
       + Tx(cx, 68, "S₂") + Tx(cx, 112, "su") + Tx(cx, 156, "S₁") + Ds(tr, 45, 258, 45) + Ds(br, 165, 258, 165) + Dm(252, 45, 252, 165) + Tx(260, 110, "h", "start"),
       "Yuxarıya doğru genişlənən qab: dibinin sahəsi S₁, suyun səthinin sahəsi S₂, su qatının hündürlüyü h"); }
+  // the new figures get a viewBox fitted to their content with the same 12-unit margin on every side
+  const SvB = (vb, inner, aria) => Sv(0, 0, inner, aria).replace('viewBox="0 0 0 0"', `viewBox="${vb}"`);
+  // 11. gas container with two mercury manometers: an open one (left) and one with vacuum above the mercury (right)
+  function figTwoMano(up) { const yIn = 128, d = 22, yOut = up ? yIn - d : yIn + d, yIn2 = 140, yOut2 = 58, Hg = MUT;
+    const U = (x1, x2, top1, top2) => Pa(`M${x1} ${top1} V160 Q${x1} 176 ${x1 + 16} 176 H${x2 - 16} Q${x2} 176 ${x2} 160 V${top2}`, "none", INK, 12) + Pa(`M${x1} ${top1} V160 Q${x1} 176 ${x1 + 16} 176 H${x2 - 16} Q${x2} 176 ${x2} 160 V${top2}`, "none", PAP, 8);
+    const M = (x1, x2, y1, y2) => Pa(`M${x1} ${y1} V160 Q${x1} 176 ${x1 + 16} 176 H${x2 - 16} Q${x2} 176 ${x2} 160 V${y2}`, "none", Hg, 8);
+    return SvB("14 -9 313 220", U(40, 90, 26, 64) + Pa("M90 64 V60 H126", "none", INK, 12) + Pa("M90 66 V60 H128", "none", PAP, 8) + M(40, 90, yOut, yIn)
+      + U(230, 280, 64, 30) + Pa("M230 64 V60 H194", "none", INK, 12) + Pa("M230 66 V60 H192", "none", PAP, 8) + M(230, 280, yIn2, yOut2) + Ln(272, 30, 288, 30, INK, 3)
+      + `<circle cx="160" cy="64" r="36" fill="${WAT}" stroke="${INK}" stroke-width="2"/>` + Tx(160, 69, "qaz")
+      + Ar(40, 4, 40, 22) + Tx(48, 14, "p₀", "start") + Tx(280, 20, "vakuum", "middle", MUT, 11)
+      + Ds(40, yOut, 108, yOut) + Ds(60, yIn, 108, yIn) + Dm(104, Math.min(yIn, yOut), 104, Math.max(yIn, yOut)) + Tx(110, (yIn + yOut) / 2 + 4, "h₁", "start")
+      + Ds(212, yIn2, 300, yIn2) + Ds(280, yOut2, 300, yOut2) + Dm(296, yOut2, 296, yIn2) + Tx(304, (yIn2 + yOut2) / 2 + 4, "h₂", "start")
+      + Tx(65, 196, "açıq manometr", "middle", MUT, 11) + Tx(255, 196, "bağlı manometr", "middle", MUT, 11),
+      "Qaz balonuna iki civə manometri qoşulub: soldakı açıqdır (səviyyələr fərqi h₁), sağdakının uzaq qolu bağlıdır və civənin üstündə vakuum var (səviyyələr fərqi h₂)"); }
+  // 12. mercury U-tube: water and kerosene on top of each other in the left arm, mercury only in the right arm
+  function figStackU() { const yL = 150, yR = 124, yW = 88, yK = 44;
+    return SvB("29 8 228 191", Fl(`M81 ${yL} H119 V152 Q119 161 130 161 H150 Q161 161 161 152 V${yR} H199 V168 Q199 185 182 185 H98 Q81 185 81 168 Z`, LQ.civə) + Fl(`M81 ${yW} H119 V${yL} H81 Z`, LQ.su) + Fl(`M81 ${yK} H119 V${yW} H81 Z`, LQ.yağ)
+      + Pa("M80 20 V168 Q80 186 98 186 H182 Q200 186 200 168 V20") + Pa("M120 20 V152 Q120 162 130 162 H150 Q160 162 160 152 V20")
+      + Tx(100, 124, "su") + Tx(100, 70, "kerosin", "middle", INK, 10) + Tx(140, 178, "civə", "middle", INK, 12)
+      + Dm(58, yW, 58, yL) + Ds(58, yW, 81, yW) + Ds(58, yL, 81, yL) + Tx(52, 124, "h₁", "end") + Dm(58, yK, 58, yW) + Ds(58, yK, 81, yK) + Tx(52, 70, "h₂", "end")
+      + Dm(222, yR, 222, yL) + Ds(200, yR, 228, yR) + Ds(119, yL, 228, yL) + Tx(230, 141, "Δh", "start"),
+      "U-şəkilli boruda civə: sol qolda civənin üstündə su sütunu h₁, onun üstündə kerosin sütunu h₂; sağ qolda yalnız civə; civənin səviyyələri arasındakı fərq Δh"); }
   // ==figs-end==
-  const IMT = { fenn: "fizika", vaxt: 60, suallar: [
+  // FRİTL, 4 Dec 2026: two manometers on one gas container
+  const qTwoMano = () => again(() => {
+    const h1 = pick([4, 5, 6, 8, 10, 12, 14, 16, 18, 20]), up = Math.random() < .5, s = up ? 1 : -1;
+    if (Math.random() < .5) {
+      const p0 = 76, h2 = p0 + s * h1, w = [p0 - s * h1, p0, h1, 760 + s * h1]; if (![h2, ...w].every(v => ok1(v, 1))) return null;
+      return mc(ae(h2, w, U_("sm")), { svg: svgEl(figTwoMano(up)), text: `Qaz balonuna iki civə manometri qoşulub (şəkil). Soldakı açıqdır: onun açıq qolunda civə balon tərəfdəki qoldan h₁ = ${h1} sm ${up ? "yuxarıdadır" : "aşağıdadır"}. Sağdakının uzaq qolu yuxarıdan bağlıdır və orada civənin üstündə vakuum var. Atmosfer təzyiqi 76 sm Hg-dir. Sağ manometrdə civə səviyyələrinin fərqi h₂ neçə sm-dir?`,
+        solution: `Açıq manometr: ${up ? "açıq qolda civə yuxarıdadır, qazın təzyiqi atmosferdən böyükdür" : "açıq qolda civə aşağıdadır, qazın təzyiqi atmosferdən kiçikdir"}: p_qaz = p₀ ${up ? "+" : "−"} h₁ = 76 ${up ? "+" : "−"} ${h1} = ${h2} sm Hg. Bağlı manometrdə civənin üstündə təzyiq yoxdur (vakuum), ona görə səviyyələr fərqi qazın tam təzyiqini göstərir: h₂ = ${h2} sm. Tələlər: işarəni səhv seçmək (${F(w[0])} sm), bağlı manometrin atmosferi göstərdiyini düşünmək (76 sm), hər iki manometrin eyni fərqi göstərdiyini düşünmək (${h1} sm), p₀-ı 760 götürüb sm ilə mm-i qarışdırmaq (${F(w[3])} sm).` });
+    }
+    const p0 = pick([70, 72, 73, 74, 75, 77, 78]), h2 = p0 + s * h1, w = [h2 + s * h1, h2, h1, h2 - 2 * s * h1];
+    if (![p0, ...w].every(v => ok1(v, 1))) return null;
+    return mc(ae(p0, w, U_("sm Hg")), { svg: svgEl(figTwoMano(up)), text: `Qaz balonuna iki civə manometri qoşulub (şəkil). Soldakı açıqdır: onun açıq qolunda civə balon tərəfdəki qoldan h₁ = ${h1} sm ${up ? "yuxarıdadır" : "aşağıdadır"}. Sağdakının uzaq qolu yuxarıdan bağlıdır və orada civənin üstündə vakuum var; bu manometrdə civə səviyyələrinin fərqi h₂ = ${h2} sm-dir. Atmosfer təzyiqi neçə sm Hg-dir?`,
+      solution: `Bağlı (vakuumlu) manometr qazın tam təzyiqini göstərir: p_qaz = h₂ = ${h2} sm Hg. Açıq manometrdə ${up ? "açıq qolda civə yuxarıdadır: p_qaz = p₀ + h₁ → p₀ = h₂ − h₁" : "açıq qolda civə aşağıdadır: p_qaz = p₀ − h₁ → p₀ = h₂ + h₁"} = ${h2} ${up ? "−" : "+"} ${h1} = ${p0} sm Hg. Tələlər: işarəni səhv seçmək (${F(w[0])} sm Hg), bağlı manometrin atmosferi göstərdiyini düşünmək (${h2} sm Hg), açıq manometrin fərqini atmosfer saymaq (${h1} sm Hg), h₁-i iki dəfə ${up ? "çıxmaq" : "əlavə etmək"} (${F(w[3])} sm Hg).` });
+  });
+  // FRİTL, 4 Dec 2026: two liquids on top of each other in one arm (FRİTL slip: the columns written into the wrong arms)
+  const qStackU = () => again(() => {
+    const a = pick([2, 3, 4, 5]), b = pick([1, 2, 3, 4]); if (b >= a) return null;
+    const h1 = 13.6 * a, h2 = 17 * b, d = a + b, w = [a, b, a + 1.25 * b, a - b]; if (![d, ...w].every(v => ok1(v, 2))) return null;
+    return mc(ae(d, w, U_("sm")), { svg: svgEl(figStackU()), text: `U-şəkilli boruda civə (ρ = 13600 kq/m³) var. Sol qola h₁ = ${F(h1)} sm hündürlüyündə su (ρ = 1000 kq/m³), suyun üstünə h₂ = ${h2} sm hündürlüyündə kerosin (ρ = 800 kq/m³) töküldü; sağ qolda yalnız civədir (şəkil). Sağ qolda civənin səviyyəsi sol qoldakı civə səviyyəsindən neçə sm yuxarıdadır?`,
+      solution: `Ən aşağı sərhəd — sol qolda civə ilə suyun sərhədidir; bu səviyyədə iki qolun təzyiqləri bərabərdir. Solda ondan yuxarı su və kerosin, sağda civə sütunu Δh durur: ρ_su·h₁ + ρ_k·h₂ = ρ_civə·Δh. Δh = (1000·${F(h1)} + 800·${h2})/13600 = (${F(1000 * h1)} + ${F(800 * h2)})/13600 = ${a} + ${b} = ${d} sm. Tələlər: kerosini unutmaq (${a} sm), suyu unutmaq (${b} sm), kerosini su saymaq (${F(a + 1.25 * b)} sm), sütunları səhv qollara yazmaq — ρ_civə·Δh + ρ_k·h₂ = ρ_su·h₁ (${a - b} sm).` });
+  });
+  const IMT0 = [
     // 1. U-tube, oil poured into one arm: how far the water rises in the other arm
     { tip: "qapali", gen: () => again(() => {
       const [nm, rho] = pick([["kerosin", 800], ["bitki yağı", 900], ["benzin", 700]]), ho = pick([10, 15, 20, 25, 30, 35, 40, 50, 60]), hw = rho * ho / 1000, x = hw / 2;
@@ -408,7 +481,10 @@
       return mc(ae(Fb, w, U_("N")), { svg: svgEl(figFlare(r)), text: `Yuxarıya doğru genişlənən qabda ${F(m)} kq su var. Dibinin sahəsi S₁ = ${S1} sm², suyun səthinin sahəsi S₂ = ${S2} sm², su qatının hündürlüyü h = ${F(hh)} m-dir (ρ = 1000 kq/m³, g = 10 m/s², atmosfer nəzərə alınmır). Suyun qabın dibinə təzyiq qüvvəsi neçə N-dur?`,
         solution: `Dibdə təzyiq yalnız ρgh-dan asılıdır: p = 1000·10·${F(hh)} = ${F(1000 * g * hh)} Pa. F = pS₁ = ${F(1000 * g * hh)}·${F(S1 / 1e4)} = ${F(Fb)} N. Bu, suyun çəkisindən (${F(W)} N) kiçikdir: çəkinin bir hissəsini maili divarlar tutur. Tələlər: çəkini cavab yazmaq (${F(W)} N), səthin sahəsini götürmək (${F(1000 * g * hh * S2 / 1e4)} N), sahələrin ortasını götürmək (${F(1000 * g * hh * (S1 + S2) / 2 / 1e4)} N), çəki ilə dib qüvvəsinin fərqini (${F(W - Fb)} N) cavab yazmaq.` });
     }) },
-  ] };
+  ];
+  // 10 exam questions; since 4 Dec 2026 slots 5 and 6 draw from a pool (old problem + FRİTL manometer / stacked-liquid problem)
+  const one = (...fs) => () => pick(fs)();
+  const IMT = { fenn: "fizika", vaxt: 60, suallar: IMT0.map((q, i) => i === 4 ? { tip: "qapali", gen: one(q.gen, qTwoMano) } : i === 5 ? { tip: "qapali", minVariety: 10, gen: one(q.gen, qStackU) } : q) };
   levels.push(Oyun.imtLevel(IMT));
   window.__imtahan = IMT;
 
