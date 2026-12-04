@@ -261,32 +261,6 @@
    "imt": true
   },
   {
-   "bolme": "Tənliklər",
-   "ad": "Kvadrat tənlik, diskriminant",
-   "status": "yox",
-   "menbe": "DİM: Birdəyişənli tənliklər",
-   "ders": "dersler/kvadrat-tenlik.html",
-   "on": [
-    "riyaziyyat:Vuruqlara ayırma",
-    "riyaziyyat:Kvadrat kök, hesabi kökün xassələri",
-    "riyaziyyat:Xətti tənliklər"
-   ],
-   "hefte": "2026-11-23",
-   "imt": true
-  },
-  {
-   "bolme": "Köklər və qüvvətlər",
-   "ad": "Tam üstlü qüvvət, ədədin standart şəkli",
-   "status": "yox",
-   "menbe": "DİM: n-ci dərəcədən kök…",
-   "ders": "dersler/tam-uslu-quvvet.html",
-   "on": [
-    "riyaziyyat:Tam və rasional ədədlər, ədəd oxu, modul"
-   ],
-   "hefte": "2026-11-23",
-   "imt": true
-  },
-  {
    "bolme": "Nisbət, tənasüb, faiz",
    "ad": "Faiz",
    "status": "yox",
@@ -300,6 +274,32 @@
    "imt": true
   },
   {
+   "bolme": "Tənliklər",
+   "ad": "Kvadrat tənlik, diskriminant",
+   "status": "yox",
+   "menbe": "DİM: Birdəyişənli tənliklər",
+   "ders": "dersler/kvadrat-tenlik.html",
+   "on": [
+    "riyaziyyat:Vuruqlara ayırma",
+    "riyaziyyat:Kvadrat kök, hesabi kökün xassələri",
+    "riyaziyyat:Xətti tənliklər"
+   ],
+   "hefte": "2026-12-07",
+   "imt": true
+  },
+  {
+   "bolme": "Köklər və qüvvətlər",
+   "ad": "Tam üstlü qüvvət, ədədin standart şəkli",
+   "status": "yox",
+   "menbe": "DİM: n-ci dərəcədən kök…",
+   "ders": "dersler/tam-uslu-quvvet.html",
+   "on": [
+    "riyaziyyat:Tam və rasional ədədlər, ədəd oxu, modul"
+   ],
+   "hefte": "2026-12-07",
+   "imt": true
+  },
+  {
    "bolme": "Statistika, çoxluqlar, ehtimal",
    "ad": "Ölçü vahidləri və statistika: median, moda, diaqramlar",
    "status": "yox",
@@ -309,7 +309,7 @@
     "riyaziyyat:Adi və onluq kəsrlər, dövri kəsrlər",
     "riyaziyyat:Faiz"
    ],
-   "hefte": "2026-11-30",
+   "hefte": "2026-12-07",
    "imt": true
   },
   {
@@ -322,7 +322,7 @@
     "riyaziyyat:Vuruqlara ayırma",
     "riyaziyyat:Adi və onluq kəsrlər, dövri kəsrlər"
    ],
-   "hefte": "2026-11-30",
+   "hefte": "2026-12-14",
    "imt": true
   },
   {
@@ -337,7 +337,7 @@
     "riyaziyyat:Rasional ifadələrin çevrilməsi, DMQ",
     "riyaziyyat:Kvadrat tənlik, diskriminant"
    ],
-   "hefte": "2026-11-30",
+   "hefte": "2026-12-14",
    "imt": true
   },
   {
@@ -349,7 +349,7 @@
    "on": [
     "riyaziyyat:Xətti tənliklər"
    ],
-   "hefte": "2026-12-07",
+   "hefte": "2026-12-21",
    "imt": true
   },
   {
@@ -361,7 +361,7 @@
    "on": [
     "riyaziyyat:Tam və rasional ədədlər, ədəd oxu, modul"
    ],
-   "hefte": "2026-12-07",
+   "hefte": "2026-12-21",
    "imt": true
   },
   {
@@ -374,7 +374,7 @@
     "riyaziyyat:Çoxluqlar, Eyler-Venn diaqramı",
     "riyaziyyat:Adi və onluq kəsrlər, dövri kəsrlər"
    ],
-   "hefte": "2026-12-14",
+   "hefte": "2026-12-21",
    "imt": true
   },
   {
@@ -386,7 +386,7 @@
    "on": [
     "riyaziyyat:Kvadrat tənlik, diskriminant"
    ],
-   "hefte": "2026-12-14",
+   "hefte": "2026-12-28",
    "imt": true
   },
   {
@@ -399,7 +399,7 @@
     "riyaziyyat:Kvadrat kök, hesabi kökün xassələri",
     "riyaziyyat:Tam üstlü qüvvət, ədədin standart şəkli"
    ],
-   "hefte": "2026-12-14",
+   "hefte": "2026-12-28",
    "imt": true
   },
   {
@@ -412,7 +412,7 @@
     "riyaziyyat:Tam və rasional ədədlər, ədəd oxu, modul",
     "riyaziyyat:Kvadrat kök, hesabi kökün xassələri"
    ],
-   "hefte": "2026-12-21",
+   "hefte": "2027-01-04",
    "imt": true
   },
   {
@@ -425,7 +425,7 @@
     "riyaziyyat:Kvadrat tənlik, diskriminant",
     "riyaziyyat:Kvadrat kök, hesabi kökün xassələri"
    ],
-   "hefte": "2026-12-21",
+   "hefte": "2027-01-04",
    "imt": true
   },
   {
@@ -439,7 +439,7 @@
     "riyaziyyat:Faiz",
     "riyaziyyat:Nisbət, tənasüb, düz və tərs mütənasiblik"
    ],
-   "hefte": "2026-12-28",
+   "hefte": "2027-01-04",
    "imt": true
   },
   {
@@ -452,7 +452,7 @@
     "riyaziyyat:İkidəyişənli xətti tənliklər sistemi",
     "riyaziyyat:Kvadrat tənlik, diskriminant"
    ],
-   "hefte": "2026-12-28",
+   "hefte": "2027-01-11",
    "imt": true
   },
   {
@@ -465,7 +465,7 @@
     "riyaziyyat:Kvadrat funksiya, parabola",
     "riyaziyyat:y = k/x, y = √x, y = |x|, y = x³ funksiyaları"
    ],
-   "hefte": "2027-01-04",
+   "hefte": "2027-01-11",
    "imt": true
   },
   {
@@ -479,7 +479,7 @@
     "riyaziyyat:Xətti bərabərsizliklər",
     "riyaziyyat:Rasional ifadələrin çevrilməsi, DMQ"
    ],
-   "hefte": "2027-01-04",
+   "hefte": "2027-01-18",
    "imt": true
   },
   {
@@ -492,7 +492,7 @@
     "riyaziyyat:Xətti bərabərsizliklər",
     "riyaziyyat:Kvadrat tənlik, diskriminant"
    ],
-   "hefte": "2027-01-11",
+   "hefte": "2027-01-18",
    "imt": true
   },
   {
@@ -504,7 +504,7 @@
    "on": [
     "riyaziyyat:Üçbucağın elementləri, tərəf-bucaq münasibətləri"
    ],
-   "hefte": "2027-01-11",
+   "hefte": "2027-01-25",
    "imt": true
   },
   {
@@ -519,7 +519,7 @@
     "riyaziyyat:Çoxbucaqlılar, bucaqların cəmi, düzgün çoxbucaqlılar",
     "riyaziyyat:Üçbucaqlar, bərabərlik əlamətləri"
    ],
-   "hefte": "2027-01-11",
+   "hefte": "2027-01-25",
    "imt": true
   },
   {
@@ -533,7 +533,7 @@
    "on": [
     "riyaziyyat:Dördbucaqlılar: paraleloqram, romb, düzbucaqlı"
    ],
-   "hefte": "2027-01-18",
+   "hefte": "2027-02-01",
    "imt": true
   },
   {
@@ -547,7 +547,7 @@
     "riyaziyyat:İrrasional və həqiqi ədədlər; tam və kəsr hissə; ədədi və həndəsi orta",
     "riyaziyyat:Bucaqlar, paralel və perpendikulyar düz xətlər"
    ],
-   "hefte": "2027-01-18",
+   "hefte": "2027-02-01",
    "imt": true
   },
   {
@@ -561,7 +561,7 @@
     "riyaziyyat:Üçbucağın elementləri, tərəf-bucaq münasibətləri",
     "riyaziyyat:Üçbucaqlar, bərabərlik əlamətləri"
    ],
-   "hefte": "2027-01-25",
+   "hefte": "2027-02-01",
    "imt": true
   },
   {
@@ -575,7 +575,7 @@
     "riyaziyyat:Dördbucaqlılar: paraleloqram, romb, düzbucaqlı",
     "riyaziyyat:Pifaqor teoremi"
    ],
-   "hefte": "2027-01-25",
+   "hefte": "2027-02-08",
    "imt": true
   },
   {
@@ -590,7 +590,7 @@
     "riyaziyyat:Pifaqor teoremi",
     "riyaziyyat:Düzbucaqlı üçbucaqda sin, cos, tg"
    ],
-   "hefte": "2027-02-01",
+   "hefte": "2027-02-08",
    "imt": true
   },
   {
@@ -605,7 +605,7 @@
     "riyaziyyat:Pifaqor teoremi",
     "riyaziyyat:Çevrə və dairə: vətər, qövs, çevrənin uzunluğu"
    ],
-   "hefte": "2027-02-01",
+   "hefte": "2027-02-15",
    "imt": true
   },
   {
@@ -618,7 +618,7 @@
     "riyaziyyat:Koordinatlar üsulu: məsafə, orta nöqtə, düz xətt və çevrə tənliyi",
     "riyaziyyat:Dördbucaqlılar: paraleloqram, romb, düzbucaqlı"
    ],
-   "hefte": "2027-02-08",
+   "hefte": "2027-02-15",
    "imt": true
   },
   {
@@ -631,7 +631,7 @@
     "riyaziyyat:Sahələr",
     "riyaziyyat:Pifaqor teoremi"
    ],
-   "hefte": "2027-02-08",
+   "hefte": "2027-02-22",
    "imt": true
   }
  ],
@@ -685,7 +685,7 @@
     "riyaziyyat:Kvadrat kök, hesabi kökün xassələri"
    ],
    "saat": "fizika",
-   "hefte": "2026-11-23"
+   "hefte": "2026-12-07"
   },
   {
    "bolme": "Triqonometriya",
@@ -697,7 +697,7 @@
     "olimpiada:Toplama, ikiqat və yarım bucaq düsturları"
    ],
    "saat": "fizika",
-   "hefte": "2026-11-23"
+   "hefte": "2026-12-14"
   },
   {
    "bolme": "Ardıcıllıqlar və silsilələr",
@@ -710,7 +710,7 @@
     "riyaziyyat:Tam üstlü qüvvət, ədədin standart şəkli"
    ],
    "saat": "fizika",
-   "hefte": "2026-11-30"
+   "hefte": "2026-12-14"
   },
   {
    "bolme": "Ardıcıllıqlar və silsilələr",
@@ -724,7 +724,7 @@
     "olimpiada:Eynilik çevirmələri, simmetrik çoxhədlilər"
    ],
    "saat": "fizika",
-   "hefte": "2026-12-07"
+   "hefte": "2026-12-21"
   },
   {
    "bolme": "Bərabərsizliklər",
@@ -738,7 +738,7 @@
     "riyaziyyat:Xətti bərabərsizliklər"
    ],
    "saat": "fizika",
-   "hefte": "2026-12-21"
+   "hefte": "2027-01-04"
   },
   {
    "bolme": "Tənliklər",
@@ -752,7 +752,7 @@
     "riyaziyyat:Kvadrat tənlik, diskriminant"
    ],
    "saat": "fizika",
-   "hefte": "2026-12-28"
+   "hefte": "2027-01-18"
   },
   {
    "bolme": "Triqonometriya",
@@ -766,7 +766,7 @@
     "riyaziyyat:Çevrədə bucaqlar, toxunan və kəsən"
    ],
    "saat": "fizika",
-   "hefte": "2027-01-25"
+   "hefte": "2027-02-08"
   },
   {
    "bolme": "Həndəsə",
@@ -779,7 +779,7 @@
    ],
    "ders": "dersler/ol-cevrede-bucaqlar.html",
    "saat": "fizika",
-   "hefte": "2027-01-25"
+   "hefte": "2027-02-08"
   },
   {
    "bolme": "Həndəsə",
@@ -792,7 +792,7 @@
    ],
    "ders": "dersler/ol-homotetiya.html",
    "saat": "fizika",
-   "hefte": "2027-02-08"
+   "hefte": "2027-02-22"
   },
   {
    "bolme": "Say nəzəriyyəsi",
@@ -1107,21 +1107,6 @@
    "imt": true
   },
   {
-   "bolme": "Dinamika",
-   "ad": "Sürtünmə, maili müstəvi",
-   "status": "isl",
-   "menbe": "RFO fiz (aşağı): 1.2 Statika + 1.3",
-   "ders": "dersler/fiz-surtunme-maili.html",
-   "fritl": true,
-   "on": [
-    "fizika:Nyuton qanunları, bağlı cisimlər",
-    "fizika:Vektorlar: proyeksiya və toplanma",
-    "riyaziyyat:Düzbucaqlı üçbucaqda sin, cos, tg"
-   ],
-   "hefte": "2026-10-26",
-   "imt": true
-  },
-  {
    "bolme": "Kinematika",
    "ad": "Çevrə üzrə hərəkət",
    "status": "isl",
@@ -1229,6 +1214,21 @@
    "imt": true
   },
   {
+   "bolme": "Dinamika",
+   "ad": "Sürtünmə, maili müstəvi",
+   "status": "isl",
+   "menbe": "RFO fiz (aşağı): 1.2 Statika + 1.3",
+   "ders": "dersler/fiz-surtunme-maili.html",
+   "fritl": true,
+   "on": [
+    "fizika:Nyuton qanunları, bağlı cisimlər",
+    "fizika:Vektorlar: proyeksiya və toplanma",
+    "riyaziyyat:Düzbucaqlı üçbucaqda sin, cos, tg"
+   ],
+   "hefte": "2026-12-07",
+   "imt": true
+  },
+  {
    "bolme": "Statika",
    "ad": "Qüvvə momenti, tarazlıq",
    "status": "yox",
@@ -1239,7 +1239,7 @@
     "fizika:Nyuton qanunları, bağlı cisimlər",
     "riyaziyyat:Düzbucaqlı üçbucaqda sin, cos, tg"
    ],
-   "hefte": "2026-11-16",
+   "hefte": "2026-12-07",
    "imt": true
   },
   {
@@ -1253,7 +1253,7 @@
     "fizika:Qüvvə momenti, tarazlıq",
     "riyaziyyat:Nisbət, tənasüb, düz və tərs mütənasiblik"
    ],
-   "hefte": "2026-11-16"
+   "hefte": "2026-12-07"
   },
   {
    "bolme": "İmpuls",
@@ -1266,7 +1266,7 @@
     "fizika:Nyuton qanunları, bağlı cisimlər",
     "fizika:Enerjinin saxlanması"
    ],
-   "hefte": "2026-11-23",
+   "hefte": "2026-12-07",
    "imt": true
   },
   {
@@ -1280,7 +1280,7 @@
     "fizika:Sərbəst düşmə",
     "riyaziyyat:Kvadrat tənlik, diskriminant"
    ],
-   "hefte": "2026-11-23",
+   "hefte": "2026-12-14",
    "imt": true
   },
   {
@@ -1292,7 +1292,7 @@
     "riyaziyyat:Tam üstlü qüvvət, ədədin standart şəkli",
     "riyaziyyat:Nisbət, tənasüb, düz və tərs mütənasiblik"
    ],
-   "hefte": "2026-11-30",
+   "hefte": "2026-12-14",
    "ders": "dersler/fiz-istilik.html",
    "imt": true
   },
@@ -1307,7 +1307,7 @@
     "fizika:Enerjinin saxlanması",
     "riyaziyyat:Faiz"
    ],
-   "hefte": "2026-11-30",
+   "hefte": "2026-12-14",
    "ders": "dersler/fiz-istilik-balansi.html",
    "imt": true
   },
@@ -1321,7 +1321,7 @@
     "fizika:Vektorlar: proyeksiya və toplanma",
     "riyaziyyat:Tam üstlü qüvvət, ədədin standart şəkli"
    ],
-   "hefte": "2026-11-30",
+   "hefte": "2026-12-21",
    "ders": "dersler/fiz-kulon.html",
    "imt": true
   },
@@ -1334,7 +1334,7 @@
     "fizika:Elektrik yükü, Kulon qanunu, elektrik sahəsi",
     "riyaziyyat:Nisbət, tənasüb, düz və tərs mütənasiblik"
    ],
-   "hefte": "2026-11-30",
+   "hefte": "2026-12-21",
    "ders": "dersler/fiz-cereyan.html",
    "imt": true
   },
@@ -1348,7 +1348,7 @@
     "riyaziyyat:Adi və onluq kəsrlər, dövri kəsrlər",
     "riyaziyyat:Xətti tənliklər"
    ],
-   "hefte": "2026-12-07",
+   "hefte": "2026-12-21",
    "ders": "dersler/fiz-om.html",
    "imt": true
   },
@@ -1361,7 +1361,7 @@
     "fizika:Om qanunu, ardıcıl və paralel birləşmə",
     "fizika:Mexaniki iş və güc"
    ],
-   "hefte": "2026-12-07",
+   "hefte": "2026-12-28",
    "ders": "dersler/fiz-elektrik-guc.html",
    "imt": true
   },
@@ -1374,7 +1374,7 @@
     "fizika:Nyuton qanunları, bağlı cisimlər",
     "riyaziyyat:Ölçü vahidləri və statistika: median, moda, diaqramlar"
    ],
-   "hefte": "2026-12-07",
+   "hefte": "2026-12-28",
    "ders": "dersler/fiz-tezyiq.html",
    "imt": true
   },
@@ -1387,8 +1387,22 @@
     "fizika:Təzyiq, hidrostatik təzyiq, Paskal qanunu",
     "fizika:Nyuton qanunları, bağlı cisimlər"
    ],
-   "hefte": "2026-12-14",
+   "hefte": "2026-12-28",
    "ders": "dersler/fiz-arximed.html",
+   "imt": true
+  },
+  {
+   "bolme": "Həndəsi optika",
+   "ad": "Linzalar və güzgülər, xəyalın qurulması, dispersiya",
+   "status": "yox",
+   "menbe": "RFO fiz (aşağı): 3.3",
+   "on": [
+    "fizika:İşığın qayıtması və sınması",
+    "riyaziyyat:Oxşar üçbucaqlar",
+    "riyaziyyat:Kəsr-rasional tənliklər"
+   ],
+   "hefte": "2026-12-28",
+   "ders": "dersler/fiz-linza.html",
    "imt": true
   },
   {
@@ -1402,21 +1416,7 @@
     "fizika:Temperatur, istidən genişlənmə, istilik miqdarı",
     "riyaziyyat:Tam üstlü qüvvət, ədədin standart şəkli"
    ],
-   "hefte": "2026-12-14",
-   "imt": true
-  },
-  {
-   "bolme": "Həndəsi optika",
-   "ad": "Linzalar və güzgülər, xəyalın qurulması, dispersiya",
-   "status": "yox",
-   "menbe": "RFO fiz (aşağı): 3.3",
-   "on": [
-    "fizika:İşığın qayıtması və sınması",
-    "riyaziyyat:Oxşar üçbucaqlar",
-    "riyaziyyat:Kəsr-rasional tənliklər"
-   ],
-   "hefte": "2026-12-14",
-   "ders": "dersler/fiz-linza.html",
+   "hefte": "2026-12-28",
    "imt": true
   },
   {
@@ -1430,7 +1430,7 @@
     "fizika:Vektorlar: proyeksiya və toplanma",
     "fizika:Bərabərsürətli və bərabərtəcilli hərəkət, qrafiklər"
    ],
-   "hefte": "2026-12-14"
+   "hefte": "2027-01-04"
   },
   {
    "bolme": "Dinamika",
@@ -1443,7 +1443,7 @@
     "fizika:Nyuton qanunları, bağlı cisimlər",
     "fizika:Nisbi hərəkət: sürətlərin və təcillərin toplanması"
    ],
-   "hefte": "2026-12-14"
+   "hefte": "2027-01-04"
   },
   {
    "bolme": "Təcrübi tur",
@@ -1454,7 +1454,7 @@
     "riyaziyyat:Ölçü vahidləri və statistika: median, moda, diaqramlar",
     "riyaziyyat:Faiz"
    ],
-   "hefte": "2026-12-14",
+   "hefte": "2027-01-04",
    "ders": "dersler/fiz-olcme.html",
    "imt": true
   },
@@ -1469,7 +1469,7 @@
     "riyaziyyat:Faiz",
     "riyaziyyat:Ölçü vahidləri və statistika: median, moda, diaqramlar"
    ],
-   "hefte": "2026-12-21",
+   "hefte": "2027-01-11",
    "ders": "dersler/fiz-xetalar.html",
    "imt": true
   },
@@ -1483,7 +1483,7 @@
     "olimpiada:Vahid çevrə, radian; əsas triqonometrik eyniliklər",
     "fizika:Enerjinin saxlanması"
    ],
-   "hefte": "2026-12-21",
+   "hefte": "2027-01-11",
    "ders": "dersler/fiz-reqsler.html",
    "imt": true
   },
@@ -1495,7 +1495,7 @@
    "on": [
     "fizika:Harmonik rəqslər; riyazi və yaylı rəqqas"
    ],
-   "hefte": "2026-12-21",
+   "hefte": "2027-01-11",
    "ders": "dersler/fiz-dalgalar.html",
    "imt": true
   },
@@ -1508,7 +1508,7 @@
     "fizika:Elektrik yükü, Kulon qanunu, elektrik sahəsi",
     "fizika:Kinetik və potensial enerji"
    ],
-   "hefte": "2026-12-28",
+   "hefte": "2027-01-11",
    "ders": "dersler/fiz-kondensator.html",
    "imt": true
   },
@@ -1521,7 +1521,7 @@
     "fizika:Elektrik işi və gücü, Coul-Lens qanunu",
     "riyaziyyat:İkidəyişənli xətti tənliklər sistemi"
    ],
-   "hefte": "2026-12-28",
+   "hefte": "2027-01-11",
    "ders": "dersler/fiz-ehq-kirxhof.html",
    "imt": true
   },
@@ -1536,7 +1536,7 @@
     "fizika:Çevrə üzrə hərəkət",
     "fizika:Nyuton qanunları, bağlı cisimlər"
    ],
-   "hefte": "2026-12-28",
+   "hefte": "2027-01-18",
    "ders": "dersler/fiz-maqnit.html",
    "imt": true
   },
@@ -1549,7 +1549,7 @@
     "fizika:Om qanunu, ardıcıl və paralel birləşmə",
     "fizika:Elektrik yükü, Kulon qanunu, elektrik sahəsi"
    ],
-   "hefte": "2026-12-28",
+   "hefte": "2027-01-18",
    "ders": "dersler/fiz-muhitlerde-cereyan.html",
    "imt": true
   },
@@ -1564,7 +1564,7 @@
     "fizika:İmpuls və onun saxlanması, toqquşmalar",
     "riyaziyyat:Tam üstlü qüvvət, ədədin standart şəkli"
    ],
-   "hefte": "2027-01-04",
+   "hefte": "2027-01-18",
    "ders": "dersler/fiz-atom.html",
    "imt": true
   }
@@ -1577,14 +1577,14 @@
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 1",
    "ders": "dersler/az-nitq-hisseleri.html",
    "imt": true,
-   "hefte": "2026-11-23"
+   "hefte": "2026-12-07"
   },
   {
    "bolme": "Söz yaradıcılığı",
    "ad": "Sözün tərkibi və söz yaradıcılığı",
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 2",
-   "hefte": "2026-11-30",
+   "hefte": "2026-12-14",
    "ders": "dersler/az-soz-terkibi.html",
    "imt": true
   },
@@ -1593,7 +1593,7 @@
    "ad": "İsim I: növləri, tək və cəm, toplu isim",
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 3",
-   "hefte": "2026-12-07",
+   "hefte": "2026-12-21",
    "ders": "dersler/az-isim-1.html",
    "imt": true
   },
@@ -1603,7 +1603,7 @@
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 4",
    "dersSay": 2,
-   "hefte": "2026-12-14",
+   "hefte": "2026-12-28",
    "ders": "dersler/az-isim-2.html",
    "imt": true
   },
@@ -1612,7 +1612,7 @@
    "ad": "Sifət",
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 5",
-   "hefte": "2026-12-28",
+   "hefte": "2027-01-11",
    "ders": "dersler/az-sifet.html",
    "imt": true
   },
@@ -1621,7 +1621,7 @@
    "ad": "Say",
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 6",
-   "hefte": "2027-01-04",
+   "hefte": "2027-01-18",
    "ders": "dersler/az-say.html",
    "imt": true
   },
@@ -1630,7 +1630,7 @@
    "ad": "Leksika: məna, omonim, sinonim, antonim, frazeologizm",
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 7",
-   "hefte": "2027-01-11",
+   "hefte": "2027-01-25",
    "ders": "dersler/az-leksika.html",
    "imt": true
   },
@@ -1639,7 +1639,7 @@
    "ad": "Fonetika və orfoepiya",
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 8",
-   "hefte": "2027-01-18",
+   "hefte": "2027-02-01",
    "ders": "dersler/az-fonetika.html",
    "imt": true
   },
@@ -1648,7 +1648,7 @@
    "ad": "Əvəzlik",
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 9",
-   "hefte": "2027-01-25",
+   "hefte": "2027-02-08",
    "ders": "dersler/az-evezlik.html",
    "imt": true
   },
@@ -1657,7 +1657,7 @@
    "ad": "Feil I: forma və zaman",
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 10",
-   "hefte": "2027-02-01",
+   "hefte": "2027-02-15",
    "ders": "dersler/az-feil-1.html",
    "imt": true
   },
@@ -1666,7 +1666,7 @@
    "ad": "Feil II: şəkillər; idi, imiş, isə",
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 11",
-   "hefte": "2027-02-08",
+   "hefte": "2027-02-22",
    "ders": "dersler/az-feil-2.html",
    "imt": true
   },
@@ -1675,7 +1675,7 @@
    "ad": "Feil III: qrammatik məna növləri",
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 12",
-   "hefte": "2027-02-15",
+   "hefte": "2027-03-01",
    "ders": "dersler/az-feil-3.html",
    "imt": true
   },
@@ -1684,7 +1684,7 @@
    "ad": "Feilin təsriflənməyən formaları",
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 13",
-   "hefte": "2027-02-22",
+   "hefte": "2027-03-08",
    "ders": "dersler/az-feil-formalari.html",
    "imt": true
   },
@@ -1693,7 +1693,7 @@
    "ad": "Zərf",
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 14",
-   "hefte": "2027-03-01",
+   "hefte": "2027-03-15",
    "ders": "dersler/az-zerf.html",
    "imt": true
   },
@@ -1703,7 +1703,7 @@
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 15",
    "dersSay": 2,
-   "hefte": "2027-03-08",
+   "hefte": "2027-03-22",
    "ders": "dersler/az-komekci.html",
    "imt": true
   },
@@ -1712,7 +1712,7 @@
    "ad": "Söz birləşməsi",
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 16",
-   "hefte": "2027-03-22",
+   "hefte": "2027-04-05",
    "ders": "dersler/az-soz-birlesmesi.html",
    "imt": true
   },
@@ -1721,7 +1721,7 @@
    "ad": "Sintaktik əlaqələr və baş üzvlər",
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 17",
-   "hefte": "2027-03-29",
+   "hefte": "2027-04-12",
    "ders": "dersler/az-bas-uzvler.html",
    "imt": true
   },
@@ -1730,7 +1730,7 @@
    "ad": "İkinci dərəcəli üzvlər",
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 18",
-   "hefte": "2027-04-05",
+   "hefte": "2027-04-19",
    "ders": "dersler/az-ikinci-derecel.html",
    "imt": true
   },
@@ -1739,7 +1739,7 @@
    "ad": "Həmcins üzvlər, əlavə, ara söz, xitab, söz sırası",
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 19",
-   "hefte": "2027-04-12",
+   "hefte": "2027-04-26",
    "ders": "dersler/az-hemcins.html",
    "imt": true
   },
@@ -1748,7 +1748,7 @@
    "ad": "Sadə cümlənin növləri",
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 20",
-   "hefte": "2027-04-19",
+   "hefte": "2027-05-03",
    "ders": "dersler/az-sade-cumle.html",
    "imt": true
   },
@@ -1757,7 +1757,7 @@
    "ad": "Mürəkkəb cümlə və durğu işarələri",
    "status": "yox",
    "menbe": "DİM: Azərbaycan dili (9 illik), qrammatika — mövzu 21",
-   "hefte": "2027-04-26",
+   "hefte": "2027-05-10",
    "ders": "dersler/az-murekkeb-cumle.html",
    "imt": true
   }

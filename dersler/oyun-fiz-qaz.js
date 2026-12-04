@@ -1,6 +1,6 @@
 // Fizika · Qazların təzyiqi və qaz qanunu — mastery game levels and the final test.
 // Every generator returns a new problem with random numbers: {text, answer|choices+correct, show, solution, unit}.
-// SI units, g = 10 m/s², ρ_su = 1000 kq/m³, p₀ = 100 kPa (760 mm Hg only when the problem is in mm Hg), R = 8,31 C/(mol·K), T = t + 273.
+// SI units, g = 10 m/s², ρ_su = 1000 kq/m³, p₀ = 100 kPa (760 mm Hg only when the problem is in mm Hg), R = 8,31 J/(mol·K), T = t + 273.
 // Numbers are chosen so that the answers are "nice": the vessel volume is often k·8,31 L, then R cancels (p = ν·T/k kPa).
 (function () {
   const { h } = Oyun;
@@ -47,7 +47,7 @@
         return R(100 + 10 * hh, "kPa", { text: `Gölün ${hh} m dərinliyində hava qabarcığı var. Qabarcığın içindəki havanın təzyiqi neçə kPa-dır? (Səthi gərilmə nəzərə alınmır; p₀ = 100 kPa, g = 10 m/s², ρ_su = 1000 kq/m³.)`,
           solution: `Qabarcıqdakı hava ətraf suyun təzyiqi ilə sıxılıb, onun təzyiqi həmin dərinlikdə suyun tam təzyiqinə bərabərdir: p = p₀ + ρgh = 100 + 1000·10·${hh}/1000 = ${100 + 10 * hh} kPa.` });
       } },
-    { id: "hal", ad: "pV = (m/M)·R·T", izah: "Hal tənliyi: pV = (m/M)·R·T = νRT, ν = m/M (mol), R = 8,31 C/(mol·K), T = t + 273. m — qazın kütləsi, M — molyar kütlə (kq/mol!). Hamısı SI ilə: V m³-lə, p Pa-la.",
+    { id: "hal", ad: "pV = (m/M)·R·T", izah: "Hal tənliyi: pV = (m/M)·R·T = νRT, ν = m/M (mol), R = 8,31 J/(mol·K), T = t + 273. m — qazın kütləsi, M — molyar kütlə (kq/mol!). Hamısı SI ilə: V m³-lə, p Pa-la.",
       gen() {
         const kind = pick(["mol", "p", "p", "T", "m", "rho", "nisbet"]);
         if (kind === "mol") {
@@ -58,22 +58,22 @@
         if (kind === "p") {
           let gs, nu, t, T, k, p; do { gs = pick(GAS); nu = pick([0.25, 0.5, 1, 1.5, 2, 2.5, 3, 4, 5]); [t, T] = pick(TT.concat([[27, 300], [127, 400], [-23, 250], [227, 500]])); k = pick([1, 2, 4, 5, 10]); p = nu * T / k; } while (!nice(p, 2));
           const m = nu * gs[2];
-          return R(p, "kPa", { text: `Həcmi ${F(8.31 * k)} L olan qapalı qabda kütləsi ${F(m)} q olan ${gs[0]} var, temperatur ${F(t)} °C-dir. Qazın təzyiqi neçə kPa-dır? (Qaz idealdır; R = 8,31 C/(mol·K), ${Mtxt(gs)})`,
+          return R(p, "kPa", { text: `Həcmi ${F(8.31 * k)} L olan qapalı qabda kütləsi ${F(m)} q olan ${gs[0]} var, temperatur ${F(t)} °C-dir. Qazın təzyiqi neçə kPa-dır? (Qaz idealdır; R = 8,31 J/(mol·K), ${Mtxt(gs)})`,
             solution: `ν = m/M = ${F(m / 1000)}/${F(gs[1])} = ${F(nu)} mol. T = ${F(t)} + 273 = ${T} K. V = ${F(8.31 * k)} L = ${F(0.00831 * k)} m³. p = νRT/V = ${F(nu)}·8,31·${T}/${F(0.00831 * k)} = ${F(p * 1000)} Pa = ${F(p)} kPa.` });
         }
         if (kind === "T") {
           let nu, t, T, k, p; do { nu = pick([0.5, 1, 2, 4, 5]); [t, T] = pick([[-73, 200], [-23, 250], [27, 300], [127, 400], [227, 500], [327, 600], [7, 280], [77, 350]]); k = pick([1, 2, 4, 5, 10]); p = nu * T / k; } while (!nice(p, 2));
-          return R(t, "°C", { text: `Həcmi ${F(8.31 * k)} L olan qapalı qabda ${F(nu)} mol ideal qaz var, təzyiqi ${F(p)} kPa-dır. Qazın temperaturu neçə °C-dir? (R = 8,31 C/(mol·K))`,
+          return R(t, "°C", { text: `Həcmi ${F(8.31 * k)} L olan qapalı qabda ${F(nu)} mol ideal qaz var, təzyiqi ${F(p)} kPa-dır. Qazın temperaturu neçə °C-dir? (R = 8,31 J/(mol·K))`,
             solution: `T = pV/(νR) = ${F(p * 1000)}·${F(0.00831 * k)}/(${F(nu)}·8,31) = ${T} K. t = T − 273 = ${T} − 273 = ${F(t)} °C.` });
         }
         if (kind === "m") {
           let gs, nu, t, T, k, p; do { gs = pick(GAS); nu = pick([0.5, 1, 2, 2.5, 4, 5, 10, 20]); [t, T] = pick([[27, 300], [127, 400], [-23, 250], [227, 500], [7, 280], [77, 350]]); k = pick([1, 2, 5, 10, 20]); p = nu * T / k; } while (!nice(p, 2) || p > 2000);
-          return R(nu * gs[2], "q", { text: `Həcmi ${F(8.31 * k)} L olan balonda ${gs[0]} var: təzyiqi ${F(p)} kPa, temperaturu ${F(t)} °C. Balondakı qazın kütləsi neçə qramdır? (Qaz idealdır; R = 8,31 C/(mol·K), ${Mtxt(gs)})`,
+          return R(nu * gs[2], "q", { text: `Həcmi ${F(8.31 * k)} L olan balonda ${gs[0]} var: təzyiqi ${F(p)} kPa, temperaturu ${F(t)} °C. Balondakı qazın kütləsi neçə qramdır? (Qaz idealdır; R = 8,31 J/(mol·K), ${Mtxt(gs)})`,
             solution: `pV = (m/M)RT → m = pVM/(RT). Əvvəl ν = pV/(RT) = ${F(p * 1000)}·${F(0.00831 * k)}/(8,31·${T}) = ${F(nu)} mol. m = νM = ${F(nu)}·${F(gs[1])} = ${F(nu * gs[1])} kq = ${F(nu * gs[2])} q.` });
         }
         if (kind === "rho") {
           let gs, a, t, T, c, rho; do { gs = pick(GAS); a = pick([1, 2, 3, 4, 5]); [t, T] = pick([[-73, 200], [-23, 250], [127, 400], [227, 500]]); c = a * 1e4 / T; rho = c * gs[1]; } while (!nice(rho, 3));
-          return R(rho, "kq/m³", { text: `${gs[0][0].toUpperCase() + gs[0].slice(1)} ${F(t)} °C temperaturda və ${F(8.31 * a)}·10⁴ Pa təzyiqdədir. Onun sıxlığı nə qədərdir? (Qaz idealdır; R = 8,31 C/(mol·K), ${Mtxt(gs)})`,
+          return R(rho, "kq/m³", { text: `${gs[0][0].toUpperCase() + gs[0].slice(1)} ${F(t)} °C temperaturda və ${F(8.31 * a)}·10⁴ Pa təzyiqdədir. Onun sıxlığı nə qədərdir? (Qaz idealdır; R = 8,31 J/(mol·K), ${Mtxt(gs)})`,
             solution: `pV = (m/M)RT → ρ = m/V = pM/(RT). T = ${F(t)} + 273 = ${T} K. ρ = ${F(8.31 * a)}·10⁴·${F(gs[1])}/(8,31·${T}) = ${F(c)}·${F(gs[1])} = ${F(rho)} kq/m³.` });
         }
         let g1, g2; do { g1 = pick(GAS); g2 = pick(GAS); } while (g1[2] <= g2[2] || !nice(g1[2] / g2[2], 3));   // g1 is the heavier gas
@@ -197,7 +197,7 @@
         } else {
           let gs, nu, t, T, k, p; do { gs = pick(GAS.filter(x => x[2] !== 29)); nu = pick([0.5, 1, 2, 4, 5]); [t, T] = pick(TT); k = pick([1, 2, 4, 5, 10]); p = nu * T / k; } while (!nice(p, 2));
           const m = nu * gs[2];
-          task = `Həcmi ${F(8.31 * k)} L olan qabda ${F(m)} q ${gs[0]} var, temperatur ${t} °C. Təzyiq neçə kPa-dır? (R = 8,31 C/(mol·K), ${Mtxt(gs)})`;
+          task = `Həcmi ${F(8.31 * k)} L olan qabda ${F(m)} q ${gs[0]} var, temperatur ${t} °C. Təzyiq neçə kPa-dır? (R = 8,31 J/(mol·K), ${Mtxt(gs)})`;
           steps = [`ν = m/M = ${F(m / 1000)} kq / ${F(gs[1])} kq/mol = ${F(nu)} mol.`, `T = t + 273 = ${t} + 273 = ${T} K.`, `V = ${F(0.00831 * k)} m³; p = νRT/V = ${F(nu)}·8,31·${T}/${F(0.00831 * k)} = ${F(p * 1000)} Pa = ${F(p)} kPa.`];
           if (bad === 0) { steps[0] = `ν = m/M = ${F(m)} / ${F(gs[1])} = ${F(nu * 1000)} mol.`; steps[2] = `V = ${F(0.00831 * k)} m³; p = νRT/V = ${F(nu * 1000)}·8,31·${T}/${F(0.00831 * k)} = ${F(p * 1e6)} Pa = ${F(p * 1000)} kPa.`; }
           if (bad === 1) { steps[1] = `T = t = ${t} K.`; steps[2] = `V = ${F(0.00831 * k)} m³; p = νRT/V = ${F(nu)}·8,31·${t}/${F(0.00831 * k)} = ${F(nu * t * 1000 / k)} Pa = ${F(nu * t / k)} kPa.`; }
@@ -388,7 +388,7 @@
       const gs = pick(GAS), nu = pick([0.25, 0.5, 1, 1.5, 2, 2.5, 3, 4, 5]), [t, T] = pick(TT), k = pick([1, 2, 4, 5, 10]), m = nu * gs[2];
       const right = nu * T / k, w = [nu * t / k, 1000 * nu * T / k, nu * T / k / 1000, T / (nu * k)];
       if (![right, ...w].every(x => ok2(x, 3))) return null;
-      return mc(ae(right, w, U_("kPa")), { svg: figBox([gs[0], "m = " + F(m) + " q", "V = " + F(8.31 * k) + " L", "t = " + t + " °C", "p = ?"]), text: `Həcmi ${F(8.31 * k)} L olan qapalı qabda kütləsi ${F(m)} q olan ${gs[0]} var, temperatur ${t} °C-dir (şəkil). Qazın təzyiqi nə qədərdir? (Qaz idealdır; R = 8,31 C/(mol·K), ${Mtxt(gs)})`,
+      return mc(ae(right, w, U_("kPa")), { svg: figBox([gs[0], "m = " + F(m) + " q", "V = " + F(8.31 * k) + " L", "t = " + t + " °C", "p = ?"]), text: `Həcmi ${F(8.31 * k)} L olan qapalı qabda kütləsi ${F(m)} q olan ${gs[0]} var, temperatur ${t} °C-dir (şəkil). Qazın təzyiqi nə qədərdir? (Qaz idealdır; R = 8,31 J/(mol·K), ${Mtxt(gs)})`,
         solution: `Hamısını SI-yə çevir: m = ${F(m / 1000)} kq, V = ${F(0.00831 * k)} m³, T = ${t} + 273 = ${T} K. ν = m/M = ${F(m / 1000)}/${F(gs[1])} = ${F(nu)} mol. p = νRT/V = ${F(nu)}·8,31·${T}/${F(0.00831 * k)} = ${F(right * 1000)} Pa = ${F(right)} kPa. Tələlər: temperaturu Selsi ilə yazmaq (${F(w[0])} kPa), kütləni qramla qoymaq (${F(w[1])} kPa), litri m³-ə çevirməmək (${F(w[2])} kPa), m/M əvəzinə M/m yazmaq (${F(w[3])} kPa).` });
     }) },
     // 5. density of a gas: ρ = pM/(RT)
@@ -397,7 +397,7 @@
       const w = [right * 1000, c, right / 1000, right * 8.31];
       if (![right, ...w].every(x => ok2(x, 4))) return null;
       const pS = F(8.31 * a) + "·10⁴ Pa";
-      return mc(ae(right, w, U_("kq/m³")), { svg: figBox([gs[0], "p = " + pS, "t = " + F(t) + " °C", "ρ = ?"]), text: `Qabda ${gs[0]} ${pS} təzyiqdə və ${F(t)} °C temperaturdadır (şəkil). Qazın sıxlığı nə qədərdir? (Qaz idealdır; R = 8,31 C/(mol·K), ${Mtxt(gs)})`,
+      return mc(ae(right, w, U_("kq/m³")), { svg: figBox([gs[0], "p = " + pS, "t = " + F(t) + " °C", "ρ = ?"]), text: `Qabda ${gs[0]} ${pS} təzyiqdə və ${F(t)} °C temperaturdadır (şəkil). Qazın sıxlığı nə qədərdir? (Qaz idealdır; R = 8,31 J/(mol·K), ${Mtxt(gs)})`,
         solution: `pV = (m/M)RT → ρ = m/V = pM/(RT). T = ${F(t)} + 273 = ${T} K. ρ = ${F(8.31 * a)}·10⁴·${F(gs[1])}/(8,31·${T}) = ${F(c)}·${F(gs[1])} = ${F(right)} kq/m³. Tələlər: M-i q/mol ilə yazmaq (${F(w[0])} kq/m³), M-i unutmaq: p/(RT) mol/m³-dir, sıxlıq deyil (${F(w[1])}), təzyiqi kPa ilə yazmaq (${F(w[2])} kq/m³), R-i unutmaq (${F(+w[3].toFixed(4))} kq/m³).` });
     }) },
     // 6. the combined gas law
@@ -453,7 +453,7 @@
     let game = null;
     game = Oyun.mount({
       key: "fiz-qaz", title: "Qazların təzyiqi və qaz qanunu", fenn: "fizika", link: "dersler/fiz-qaz.html",
-      format: "Cavab ədəddir, vahid yanında yazılıb (kPa, L, sm³, mm, °C, q). Onluq kəsr vergül və ya nöqtə ilə: 0,5. g = 10 m/s², ρ_su = 1000 kq/m³, p₀ = 100 kPa, R = 8,31 C/(mol·K), T = t + 273.",
+      format: "Cavab ədəddir, vahid yanında yazılıb (kPa, L, sm³, mm, °C, q). Onluq kəsr vergül və ya nöqtə ilə: 0,5. g = 10 m/s², ρ_su = 1000 kq/m³, p₀ = 100 kPa, R = 8,31 J/(mol·K), T = t + 273.",
       levels, imtahan: IMT, oyunEl, testEl, entryEl: document.getElementById("giris-root"),
       entry: { n: 8, min: 10 },
       test: { n: 10, pass: 8, from: ["derin", "derin", "hal", "hal", "qanun", "qanun", "olimp", "olimp", "olimp", "heyat"] },
