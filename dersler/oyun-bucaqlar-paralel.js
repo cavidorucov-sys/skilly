@@ -17,6 +17,15 @@
   const SEHV = ["1-ci addım", "2-ci addım", "3-cü addım"];
   const NOT90 = [...range(25, 80, 5), ...range(100, 155, 5)];
   const PARTH = [...range(40, 80, 5), ...range(100, 140, 5)]; // angles readable in the a ∥ b figure
+  // perpendicular and oblique lines (BSİ-3 list, 5 Dec 2026): whole-number triples h² + p² = m² (h — perpendicular,
+  // p — projection, m — oblique line); MAIL2: two obliques from one point (same h), projections p1 < p2
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const TRI = [];
+  for (let hh = 3; hh <= 40; hh++) for (let pp = 2; pp <= 60; pp++) { const m = Math.round(Math.hypot(hh, pp)); if (m * m === hh * hh + pp * pp) TRI.push([hh, pp, m]); }
+  const MAIL2 = [];
+  TRI.forEach(([h1, p1, m1]) => TRI.forEach(([h2, p2, m2]) => { if (h1 === h2 && p1 < p2 && m2 <= 70) MAIL2.push([h1, p1, m1, p2, m2]); }));
+  const kk = r => r === 1 ? "k" : r + "k";
+  const nC2 = n => n * (n - 1) / 2;
 
   // ---- figure: points in math coordinates (y up); random quarter-turn rotation and mirror
   // o: { poly?, segs:[[p,q,"ink"|"acc"|"dash"]], names:[...], place:{k:[[p,q..], ±1]}, right:[[v,p,q]], arcs:[[v,p,q,text,R,count,noArc]] }
@@ -101,9 +110,34 @@
   }
 
   const levels = [
-    { id: "qonsu", ad: "Qonşu və qarşılıqlı bucaqlar", izah: "Qonşu bucaqların cəmi 180°. Qarşılıqlı bucaqlar bərabərdir. Perpendikulyar düz xətlər arasındakı bucaq 90°-dir.",
+    { id: "qonsu", ad: "Qonşu və qarşılıqlı bucaqlar", izah: "Qonşu bucaqların cəmi 180°. Qarşılıqlı bucaqlar bərabərdir. Perpendikulyar düz xətlər arasındakı bucaq 90°-dir. Mail² = perpendikulyar² + proyeksiya².",
       gen() {
-        const kind = pick(["bir", "bir", "nisbet", "ferq", "kat", "cem", "uc", "perp", "perp"]), big = Math.random() < .5, W = big ? "böyüyünü" : "kiçiyini";
+        const kind = pick(["bir", "bir", "nisbet", "ferq", "kat", "cem", "uc", "perp", "perp", "mail", "mail2", "mailber"]), big = Math.random() < .5, W = big ? "böyüyünü" : "kiçiyini";
+        // perpendicular and oblique lines, projections (BSİ-3 list, 5 Dec 2026)
+        if (kind === "mail") {
+          const [hh, p, m] = pick(TRI), ask = pick(["m", "h", "p"]);
+          if (ask === "m") return { text: `A nöqtəsindən a düz xəttinə AH perpendikulyarı və AB maili çəkilib. AH = ${hh}, HB = ${p} (AB mailinin proyeksiyası). AB mailinin uzunluğunu tap.`, answer: m, show: String(m), tol: 0.01,
+            solution: `AHB üçbucağında ∠H = 90°, mail — hipotenuzdur: AB² = AH² + HB² = ${hh * hh} + ${p * p} = ${m * m} → AB = ${m}.` };
+          if (ask === "h") return { text: `A nöqtəsindən a düz xəttinə AB maili çəkilib, AB = ${m}. Bu mailin proyeksiyası HB = ${p}. A nöqtəsindən a düz xəttinə qədər məsafəni tap.`, answer: hh, show: String(hh), tol: 0.01,
+            solution: `Məsafə — AH perpendikulyarıdır. AH² = AB² − HB² = ${m * m} − ${p * p} = ${hh * hh} → AH = ${hh}.` };
+          return { text: `A nöqtəsindən a düz xəttinə AH perpendikulyarı və AB maili çəkilib. AH = ${hh}, AB = ${m}. AB mailinin proyeksiyasını tap.`, answer: p, show: String(p), tol: 0.01,
+            solution: `Proyeksiya — HB parçasıdır. HB² = AB² − AH² = ${m * m} − ${hh * hh} = ${p * p} → HB = ${p}.` };
+        }
+        if (kind === "mail2") {
+          const [hh, p1, m1, p2, m2] = pick(MAIL2), g = gcd(p1, p2), r1 = p1 / g, r2 = p2 / g, ask = pick(["h", "p1", "p2"]);
+          const sol = `Böyük mailin proyeksiyası böyükdür: proyeksiyalar ${kk(r1)} və ${kk(r2)}. AH ortaqdır: ${m1}² − (${kk(r1)})² = ${m2}² − (${kk(r2)})² → ${r2 * r2 - r1 * r1}k² = ${m2 * m2 - m1 * m1} → k² = ${g * g}, k = ${g}. Proyeksiyalar ${p1} və ${p2}.`;
+          const lead = `A nöqtəsindən a düz xəttinə uzunluqları ${m1} və ${m2} olan iki mail çəkilib. Onların proyeksiyalarının nisbəti ${r1} : ${r2} kimidir.`;
+          if (ask === "h") return { text: lead + ` A nöqtəsindən a düz xəttinə qədər məsafəni tap.`, answer: hh, show: String(hh), tol: 0.01, solution: sol + ` AH² = ${m1}² − ${p1}² = ${hh * hh} → AH = ${hh}.` };
+          const v = ask === "p1" ? p1 : p2;
+          return { text: lead + ` ${ask === "p1" ? "Kiçik" : "Böyük"} mailin proyeksiyasını tap.`, answer: v, show: String(v), tol: 0.01, solution: sol };
+        }
+        if (kind === "mailber") {
+          const [hh, p, m] = pick(TRI), ask = pick(["m", "h"]);
+          const lead = `AB və AC — A nöqtəsindən a düz xəttinə çəkilmiş bərabər maillərdir, AH — perpendikulyar; B və C nöqtələri H-ın müxtəlif tərəflərindədir. BC = ${2 * p}, `;
+          const sol = `Bərabər maillərin proyeksiyaları bərabərdir: HB = HC = ${2 * p} : 2 = ${p}. `;
+          if (ask === "m") return { text: lead + `AH = ${hh}. AB-nin uzunluğunu tap.`, answer: m, show: String(m), tol: 0.01, solution: sol + `AB² = AH² + HB² = ${hh * hh} + ${p * p} = ${m * m} → AB = ${m}.` };
+          return { text: lead + `AB = ${m}. A nöqtəsindən a düz xəttinə qədər məsafəni tap.`, answer: hh, show: String(hh), tol: 0.01, solution: sol + `AH² = AB² − HB² = ${m * m} − ${p * p} = ${hh * hh} → AH = ${hh}.` };
+        }
         if (kind === "bir") {
           const al = pick(NOT90), ask = pick(["BOC", "COD", "DOA"]), ans = ask === "COD" ? al : 180 - al;
           const arc = { BOC: ["O", "B", "C"], COD: ["O", "C", "D"], DOA: ["O", "D", "A"] }[ask];
@@ -145,9 +179,36 @@
           solution: ask === "COD" ? `∠AOC = 90° (OC ⊥ AB). ∠AOD = ∠AOC + ∠COD → ∠COD = ${x}° − 90° = ${ans}°.` : `∠AOD və ∠DOB qonşu bucaqlardır: ∠DOB = 180° − ${x}° = ${ans}°.` };
       } },
 
-    { id: "tenbolen", ad: "Bucağın tənböləni", izah: "Tənbölən bucağı iki bərabər hissəyə bölür. Çox vaxt qonşu bucaqla birlikdə işlənir.",
+    { id: "tenbolen", ad: "Bucağın tənböləni", izah: "Tənbölən bucağı iki bərabər hissəyə bölür. Çox vaxt qonşu bucaqla birlikdə işlənir. Aksiom: iki nöqtədən yalnız bir düz xətt keçir. Qurma: yalnız pərgar və bölgüsüz xətkeş.",
       gen() {
-        const kind = pick(["uzanti", "qonsu", "qonsu", "ic", "teref"]);
+        const kind = pick(["uzanti", "qonsu", "qonsu", "ic", "teref", "aksiom", "qurma"]);
+        // planimetry axioms and compass-and-straightedge constructions (BSİ-3 list, 5 Dec 2026)
+        if (kind === "aksiom") {
+          const n = rnd(4, 15), R = nC2(n), sub = pick(["xett", "kes", "geri", "parca", "sua"]);
+          if (sub === "xett") return { text: `Müstəvidə ${n} nöqtə qeyd olunub, onların heç üçü bir düz xətt üzərində deyil. Hər iki nöqtədən düz xətt çəkilir. Neçə düz xətt alınar?`, answer: R, show: String(R), tol: 0.01,
+            solution: `İki nöqtədən yalnız bir düz xətt keçir (aksiom). Hər nöqtə qalan ${n - 1} nöqtə ilə birləşir: ${n} · ${n - 1} = ${n * (n - 1)}. Hər düz xətt iki dəfə sayılıb: ${n * (n - 1)} : 2 = ${R}.` };
+          if (sub === "kes") return { text: `Müstəvidə ${n} düz xətt çəkilib: heç ikisi paralel deyil, heç üçü bir nöqtədən keçmir. Neçə kəsişmə nöqtəsi var?`, answer: R, show: String(R), tol: 0.01,
+            solution: `İki düz xətt yalnız bir nöqtədə kəsişir. Burada hər cüt kəsişir və nöqtələr üst-üstə düşmür, ona görə nöqtələr cütlər qədərdir: ${n} · ${n - 1} : 2 = ${R}.` };
+          if (sub === "geri") return { text: `Müstəvidə bir neçə nöqtə qeyd olunub, onların heç üçü bir düz xətt üzərində deyil. Hər iki nöqtədən düz xətt çəkiləndə ${R} düz xətt alındı. Neçə nöqtə qeyd olunmuşdu?`, answer: n, show: String(n), tol: 0.01,
+            solution: `n nöqtədən n(n − 1)/2 düz xətt keçir: n(n − 1)/2 = ${R} → n(n − 1) = ${2 * R} = ${n} · ${n - 1} → n = ${n}.` };
+          if (sub === "parca") return { text: `Düz xətt üzərində ${n} nöqtə qeyd olunub. Ucları bu nöqtələrdə olan neçə parça var?`, answer: R, show: String(R), tol: 0.01,
+            solution: `Hər parça iki nöqtə ilə təyin olunur. Hər nöqtə qalan ${n - 1} nöqtə ilə parça əmələ gətirir: ${n} · ${n - 1} = ${n * (n - 1)}, hər parça iki dəfə sayılıb: ${n * (n - 1)} : 2 = ${R}.` };
+          return { text: `Düz xətt üzərində ${n} nöqtə qeyd olunub. Bu düz xətt üzərində yatan və başlanğıcı bu nöqtələrdən birində olan neçə şüa var?`, answer: 2 * n, show: String(2 * n), tol: 0.01,
+            solution: `Düz xəttin üzərindəki nöqtə onu iki şüaya ayırır (aksiom). Hər nöqtədən iki şüa çıxır: ${n} · 2 = ${2 * n}.` };
+        }
+        if (kind === "qurma") {
+          if (Math.random() < .5) {
+            const [b, how] = pick([[60, "bərabərtərəfli üçbucağın bucağı kimi"], [90, "perpendikulyar çəkməklə"], [180, "açıq bucaq — düz xətt üzərində"]]), k = b === 180 ? rnd(2, 4) : rnd(1, 3), R = b / 2 ** k;
+            const chain = Array.from({ length: k + 1 }, (_, i) => num(b / 2 ** i) + "°").join(" → ");
+            return { text: `Pərgar və xətkeşlə ${b}° bucaq qurulub (${how}). Sonra tənböləni ardıcıl ${k} dəfə qururuq: hər dəfə son alınan bucağın tənbölənini. Sonda alınan bucaq neçə dərəcədir?`, answer: R, show: num(R) + "°", ...deg,
+              solution: `Hər tənbölən bucağı yarıya bölür: ${chain}.` };
+          }
+          const want = pick([0, 0, 1, 2]); // 0 — olar, 1 — a + b < c, 2 — a + b = c
+          let a, b, c; do { a = rnd(2, 12); b = rnd(a, 14); c = rnd(b, 26); } while ((a + b > c ? 0 : a + b < c ? 1 : 2) !== want);
+          const ch = ["Bəli, olar", "Xeyr: kiçik iki tərəfin cəmi böyük tərəfdən kiçikdir, qövslər kəsişmir", "Xeyr: kiçik iki tərəfin cəmi böyük tərəfə bərabərdir, qövslər parçanın üzərində toxunur"];
+          return { text: `Tərəfləri ${a} sm, ${b} sm və ${c} sm olan üçbucağı pərgar və xətkeşlə qurmaq olarmı?`, choices: ch, correct: want, show: ch[want],
+            solution: `${c} sm-lik parçanın uclarından ${a} sm və ${b} sm radiuslu qövslər çəkilir. ${a} + ${b} = ${a + b} ${[">", "<", "="][want]} ${c}: ` + ["qövslər kəsişir, üçüncü təpə var — qurmaq olar.", "qövslər kəsişmir — olmaz.", "qövslər parçanın üzərində toxunur, üçbucaq alınmır — olmaz."][want] };
+        }
         if (kind === "uzanti") {
           const al = pick(range(30, 170, 4)), ans = 180 - al / 2;
           const P = { O: [0, 0], A: [1, 0], D: [-1, 0], B: [Math.cos(rad(al)), Math.sin(rad(al))], C: [Math.cos(rad(al / 2)), Math.sin(rad(al / 2))] };
@@ -422,6 +483,29 @@
         solution: `1) ∠3 və ∠6 daxili çarpaz bucaqlardır, a ∥ b olduğuna görə bərabərdir: ${lx(p, q)} = ${lx(r, s)}. 2) ${solveX(p - r, s - q, x)}; ∠3 = ${th}°. 3) ∠3 və ∠4 qonşu bucaqlardır: ∠4 = 180° − ${th}° = ${a4}°. 4) Tənbölən ∠4-ü yarıya bölür: ${a4}° : 2 = ${R}°. Cavab: ${R}°. Həll yazılmadan yalnız cavab yazılsa, bal verilmir: tənlik, x, ∠4 və tənbölən addımları imtahanda ayrıca qiymətləndirilir.` };
     }) },
   ] };
+  // BSİ-3 list (5 Dec 2026): axioms (counting lines) join slot 1, obliques and projections join slot 6 — each slot asks
+  // its old or its new question half of the time, so the exam keeps its 6 + 3 + 1 shape.
+  const aksiomImt = () => again(() => {
+    const n = rnd(4, 12), sub = pick(["xett", "kes", "sua"]);
+    if (sub === "sua") return mc(ae(2 * n, [n, nC2(n), n * (n - 1), 2 * n - 2]), { text: `Düz xətt üzərində ${n} nöqtə qeyd olunub. Bu düz xətt üzərində yatan və başlanğıcı bu nöqtələrdən birində olan neçə şüa var?`,
+      solution: `Düz xəttin üzərindəki nöqtə onu iki şüaya ayırır: hər nöqtədən iki şüa, ${n} · 2 = ${2 * n}. Tələlər: hər nöqtəyə bir şüa saymaq (${n}); parçaları saymaq (${nC2(n)}) və ya ikiyə bölməyi unutmaq (${n * (n - 1)}); kənar nöqtələri bir şüalı saymaq (${2 * n - 2}).` });
+    const R = nC2(n), w = [n * (n - 1), n, n * (n + 1) / 2, n - 1];
+    if (sub === "xett") return mc(ae(R, w), { text: `Müstəvidə ${n} nöqtə qeyd olunub, onların heç üçü bir düz xətt üzərində deyil. Hər iki nöqtədən düz xətt çəkilir. Neçə düz xətt alınar?`,
+      solution: `İki nöqtədən yalnız bir düz xətt keçir: düz xətlər nöqtə cütləri qədərdir, ${n} · ${n - 1} : 2 = ${R}. Tələlər: 2-yə bölməyi unutmaq (${n * (n - 1)}); nöqtələrin sayını (${n}) və ya bir nöqtədən çıxan düz xətləri (${n - 1}) yazmaq; n(n + 1)/2 düsturu (${n * (n + 1) / 2}).` });
+    return mc(ae(R, w), { text: `Müstəvidə ${n} düz xətt çəkilib: heç ikisi paralel deyil, heç üçü bir nöqtədən keçmir. Kəsişmə nöqtələrinin sayı neçədir?`,
+      solution: `İki düz xətt yalnız bir nöqtədə kəsişir, hər cüt kəsişir və nöqtələr üst-üstə düşmür: ${n} · ${n - 1} : 2 = ${R}. Tələlər: 2-yə bölməyi unutmaq (${n * (n - 1)}); düz xətlərin sayını (${n}) və ya bir düz xəttin üzərindəki nöqtələri (${n - 1}) yazmaq; n(n + 1)/2 düsturu (${n * (n + 1) / 2}).` });
+  });
+  const mailImt = () => again(() => {
+    const [hh, p1, m1, p2, m2] = pick(MAIL2), g = gcd(p1, p2), r1 = p1 / g, r2 = p2 / g, ask = pick(["h", "p2"]);
+    const lead = `A nöqtəsindən düz xəttə uzunluqları ${m1} və ${m2} olan iki mail çəkilib. Onların proyeksiyalarının nisbəti ${r1} : ${r2} kimidir. `;
+    const sol = `Proyeksiyalar ${kk(r1)} və ${kk(r2)} (böyük mailin proyeksiyası böyükdür). Perpendikulyar ortaqdır: ${m1}² − (${kk(r1)})² = ${m2}² − (${kk(r2)})² → ${r2 * r2 - r1 * r1}k² = ${m2 * m2 - m1 * m1} → k = ${g}. Proyeksiyalar ${p1} və ${p2}.`;
+    if (ask === "h") return mc(ae(hh, [p1, p2, m2 - m1, p2 - p1]), { text: lead + "Nöqtədən düz xəttə qədər məsafəni tapın.",
+      solution: sol + ` Məsafə: ${m1}² − ${p1}² = ${hh * hh} → ${hh}. Tələlər: proyeksiyalardan birini yazmaq (${p1}, ${p2}); maillərin fərqini (${m2 - m1}) və ya proyeksiyaların fərqini (${p2 - p1}) yazmaq.` });
+    return mc(ae(p2, [p1, hh, r2, m2 - m1]), { text: lead + "Böyük mailin proyeksiyasını tapın.",
+      solution: sol + ` Tələlər: kiçik mailin proyeksiyasını (${p1}) və ya perpendikulyarı (${hh}) yazmaq; nisbətin hissəsini proyeksiya sanmaq (${r2}); maillərin fərqini yazmaq (${m2 - m1}).` });
+  });
+  const alt = (k, g) => { const old = IMT.suallar[k].gen; IMT.suallar[k].gen = () => Math.random() < .5 ? old() : g(); };
+  alt(0, aksiomImt); alt(5, mailImt);
   levels.push(Oyun.imtLevel(IMT));
   window.__imtahan = IMT;
 

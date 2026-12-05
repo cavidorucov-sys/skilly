@@ -38,7 +38,7 @@
 
   <!-- ===== DƏRS 1 ===== -->
   <section class="panel" role="tabpanel" id="d1" aria-labelledby="tb-d1" hidden>
-    <h2>Dərs 1. Bucaq, onun ölçüsü və tənböləni</h2>
+    <h2>Dərs 1. Bucaq, onun ölçüsü və tənböləni. Aksiomlar və qurma</h2>
     <article class="lesson">
       <h3><span class="st">1</span> Niyə lazımdır</h3>
       <p>Saatın əqrəbləri, qayçının tiyələri, açılan qapı — hamısı bucaqdır. Qapı nə qədər çox açılsa, bucaq o qədər böyükdür. Bucağı ölçmək üçün <b>dərəcə</b> işlədirik: tam dövrə 360°-dir.</p>
@@ -82,16 +82,77 @@ açıq bucaq:  α = 180°  (tərəflər bir düz xətt)</div>
       </div>
       </div>
 
+      <h3><span class="st">5</span> Planimetriyanın aksiomları</h3>
+      <p><b>Aksiom</b> — isbatsız qəbul olunan təklifdir. Teoremlər aksiomlara əsaslanıb isbat olunur. Əsas aksiomlar:</p>
+      <ol>
+        <li>İstənilən iki nöqtədən bir və yalnız bir düz xətt keçir.</li>
+        <li>Düz xəttin üzərindəki nöqtə onu iki şüaya ayırır; düz xətt müstəvini iki yarımmüstəviyə ayırır.</li>
+        <li>Hər parçanın müsbət uzunluğu var; C nöqtəsi AB parçasının daxilindədirsə, <span class="m">AB = AC + CB</span>.</li>
+        <li>Hər bucağın dərəcə ölçüsü var (açıq bucaq 180°); OC şüası ∠AOB-nin daxilindədirsə, <span class="m">∠AOB = ∠AOC + ∠COB</span>.</li>
+        <li>Verilmiş şüadan verilmiş yarımmüstəvidə verilmiş ölçülü bir və yalnız bir bucaq ayırmaq olar.</li>
+        <li><b>Paralellik aksiomu:</b> düz xəttin xaricindəki nöqtədən ona paralel yalnız bir düz xətt keçir (Dərs 3).</li>
+      </ol>
+      <p><b>Nəticə.</b> İki müxtəlif düz xətt ya kəsişmir, ya da yalnız bir nöqtədə kəsişir: iki ortaq nöqtə olsaydı, 1-ci aksiomla üst-üstə düşərdilər. Sayma məsələləri buradan çıxır. Heç ikisi paralel olmayan və heç üçü bir nöqtədən keçməyən n düz xətt də n(n − 1)/2 nöqtədə kəsişir.</p>
+      <div class="ex">Nümunə 3.  6 nöqtə verilib, heç üçü bir düz xətt üzərində deyil.
+Hər iki nöqtədən düz xətt çəkilir. Neçə düz xətt alınar?
+  Hər nöqtə qalan 5 nöqtə ilə birləşir: 6 · 5 = 30.
+  Hər düz xətt iki dəfə sayılıb (AB və BA): 30 : 2 = 15.
+  Cavab: 15   (ümumi düstur: n(n − 1)/2)
+
+Nümunə 4.  Düz xətt üzərində 5 nöqtə qeyd olunub. Ucları bu
+nöqtələrdə olan neçə parça, bu düz xətt üzərində yatan və başlanğıcı
+bu nöqtələrdə olan neçə şüa var?
+  Parçalar: 5 · 4 : 2 = 10.
+  Şüalar: hər nöqtədən iki şüa çıxır — 5 · 2 = 10.
+  Cavab: 10 parça, 10 şüa</div>
+
+      <h3><span class="st">6</span> Qurma məsələləri: pərgar və xətkeş</h3>
+      <p><b>Qurma məsələsində</b> fiqur yalnız iki alətlə çəkilir: <b>pərgar</b> çevrə (qövs) çəkir, <b>bölgüsüz xətkeş</b> iki nöqtədən düz xətt çəkir. Transportirlə bucaq, xətkeşin bölgüsü ilə uzunluq ölçmək olmaz.</p>
+      <p><b>Əsas qurmalar:</b></p>
+      <ol>
+        <li>verilmiş parçaya bərabər parça ayırmaq;</li>
+        <li>verilmiş bucağa bərabər bucaq qurmaq;</li>
+        <li>bucağın tənbölənini qurmaq;</li>
+        <li>parçanı yarıya bölmək (orta perpendikulyar);</li>
+        <li>nöqtədən düz xəttə perpendikulyar çəkmək;</li>
+        <li>üç tərəfinə görə üçbucaq qurmaq.</li>
+      </ol>
+      <div class="fig">
+        <svg viewBox="0 0 300 200" role="img" aria-label="Bucağın tənböləninin pərgar və xətkeşlə qurulması: O mərkəzli qövs tərəfləri M və N-də kəsir, M və N mərkəzli qövslər C-də kəsişir, OC — tənbölən">
+          <line x1="40" y1="170" x2="270" y2="170" stroke="var(--ink)" stroke-width="2"/>
+          <line x1="40" y1="170" x2="162" y2="24" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M130 170A90 90 0 0 0 97.9 101.1" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <path d="M179.5 120.5A70 70 0 0 0 153.9 104.2" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <path d="M167.6 95A70 70 0 0 1 163.6 125" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="40" y1="170" x2="248" y2="73" stroke="var(--vec)" stroke-width="2"/>
+          <circle cx="130" cy="170" r="3" fill="var(--ink)"/><circle cx="97.9" cy="101.1" r="3" fill="var(--ink)"/><circle cx="167.2" cy="110.7" r="3" fill="var(--ink)"/>
+          <text x="26" y="186" class="lbl">O</text><text x="126" y="188" class="lbl">M</text><text x="78" y="100" class="lbl">N</text><text x="172" y="134" class="lbl">C</text>
+        </svg>
+        <div class="cap"><p><b>Bucağın tənböləni.</b> 1) O mərkəzli istənilən qövs çək: tərəfləri M və N-də kəsir. 2) M və N mərkəzli, radiusu MN-in yarısından böyük olan eyni radiuslu iki qövs çək: bucağın daxilində C-də kəsişirlər. 3) OC şüası — tənbölən.</p><p>Niyə: OMC və ONC üçbucaqları üç tərəfə görə bərabərdir (OM = ON, MC = NC, OC ortaq), deməli ∠MOC = ∠NOC.</p></div>
+      </div>
+      <div class="ex">Nümunə 5.  Tərəfləri 3 sm, 4 sm və 8 sm olan üçbucaq qurmaq olarmı?
+  8 sm-lik parçanın uclarından 3 sm və 4 sm radiuslu qövslər çəkirik.
+  3 + 4 = 7 &lt; 8 — qövslər kəsişmir, üçüncü təpə yoxdur.
+  Cavab: olmaz (hər tərəf o biri ikisinin cəmindən kiçik olmalıdır)
+
+Nümunə 6.  Pərgar və xətkeşlə 15° bucaq necə qurulur?
+  Bərabərtərəfli üçbucaq qur — hər bucağı 60°.
+  60°-nin tənbölənini qur — 30°; 30°-nin tənbölənini qur — 15°.</div>
+
       <div class="life"><b>Həyatdan.</b> Pizzanı 8 bərabər dilimə kəsəndə hər dilimin bucağı 360° : 8 = 45° olur. Hər kəsik əvvəlki iki dilimin birləşdiyi bucağın tənbölənidir: 90°-lik dörddə biri yarıya bölürsən.</div>
 
       <div class="mist"><b>Tipik səhvlər</b><ul>
         <li>Bucağın adında təpəni ortaya yazmamaq: ∠AOB-də təpə O-dur, A yox.</li>
         <li>Tənbölənin yaratdığı bucağı bütün bucaqla qarışdırmaq: tənbölən tərəflə 35° əmələ gətirirsə, bucaq 70°-dir.</li>
         <li>180°-lik bucağı "bucaq deyil" saymaq. O, açıq bucaqdır — tərəfləri bir düz xətt üzərindədir.</li>
+        <li>n nöqtədən keçən düz xətləri n(n − 1) kimi saymaq. Hər düz xətt iki dəfə sayılır — 2-yə böl.</li>
+        <li>Qurma məsələsində transportir və ya xətkeşin bölgüsünü işlətmək. Yalnız pərgar və bölgüsüz xətkeş.</li>
       </ul></div>
       <div class="sum"><b>Yadda saxla</b><div class="ex">iti &lt; 90° = düz &lt; kor &lt; 180° = açıq
 Tənbölən: hər hissə = bucaq : 2
-∠AOB = ∠AOC + ∠COB (OC daxildədirsə)</div></div>
+∠AOB = ∠AOC + ∠COB (OC daxildədirsə)
+İki nöqtədən yalnız bir düz xətt;  n nöqtə (heç üçü bir düz xətt üzərində deyil) → n(n − 1)/2 düz xətt
+Qurma: yalnız pərgar və bölgüsüz xətkeş</div></div>
       <details class="check"><summary>Özünü yoxla: 3 sual</summary><ol>
         <li>Bucağın tənböləni tərəfi ilə 48° bucaq əmələ gətirir. Bucaq neçə dərəcədir? <span class="ans">2 · 48° = 96° — kor bucaq.</span></li>
         <li>OC şüası ∠AOB-nin daxilindədir, ∠AOC = 35°, ∠COB = 50°. ∠AOB = ? <span class="ans">35° + 50° = 85°.</span></li>
@@ -103,7 +164,7 @@ Tənbölən: hər hissə = bucaq : 2
 
   <!-- ===== DƏRS 2 ===== -->
   <section class="panel" role="tabpanel" id="d2" aria-labelledby="tb-d2" hidden>
-    <h2>Dərs 2. Qonşu və qarşılıqlı bucaqlar. Perpendikulyar düz xətlər</h2>
+    <h2>Dərs 2. Qonşu və qarşılıqlı bucaqlar. Perpendikulyar və maillər</h2>
     <article class="lesson">
       <h3><span class="st">1</span> Niyə lazımdır</h3>
       <p>İki yol kəsişəndə dörd bucaq alınır. Bunlardan birini bilsən, qalan üçünü dərhal tapırsan — ölçməyə ehtiyac yoxdur. Bunu iki sadə qayda edir.</p>
@@ -149,16 +210,49 @@ ikisinin cəmi 110°. Böyük bucaq?
       </div>
       </div>
 
+      <h3><span class="st">5</span> Perpendikulyar və maillər. Mailin proyeksiyası</h3>
+      <div class="fig">
+        <svg viewBox="0 0 300 200" role="img" aria-label="A nöqtəsindən a düz xəttinə AH perpendikulyarı, AB və AC mailləri; HB və HC — onların proyeksiyaları">
+          <line x1="20" y1="160" x2="280" y2="160" stroke="var(--ink)" stroke-width="2"/>
+          <line x1="130" y1="30" x2="130" y2="160" stroke="var(--ink)" stroke-width="2"/>
+          <line x1="130" y1="30" x2="70" y2="160" stroke="var(--accent)" stroke-width="2"/>
+          <line x1="130" y1="30" x2="250" y2="160" stroke="var(--vec)" stroke-width="2"/>
+          <path d="M130 150L140 150L140 160" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+          <circle cx="130" cy="30" r="3" fill="var(--ink)"/>
+          <text x="124" y="22" class="lbl">A</text><text x="124" y="180" class="lbl">H</text><text x="64" y="180" class="lbl">B</text><text x="244" y="180" class="lbl">C</text><text x="266" y="152" class="lbl">a</text>
+        </svg>
+        <div class="cap"><p><b>AH — perpendikulyar</b>: A-dan a düz xəttinə, H — onun oturacağı. <b>AB, AC — maillər</b>: A-nı a-nın H-dan başqa nöqtələri ilə birləşdirən parçalar. <b>HB, HC — maillərin proyeksiyaları</b>: mailin oturacağı ilə perpendikulyarın oturacağı arasındakı parça.</p></div>
+      </div>
+      <div class="fm">Perpendikulyar ən qısadır:  AH &lt; AB
+Bərabər maillər ⇔ bərabər proyeksiyalar:  AB = AC ⇔ HB = HC
+Böyük mail ⇔ böyük proyeksiya:  AC &gt; AB ⇔ HC &gt; HB
+Pifaqor teoremi:  AB² = AH² + HB²</div>
+      <p>AHB üçbucağı düzbucaqlıdır: mail — hipotenuz, perpendikulyar və proyeksiya — katetlər. Ona görə hər məsələ Pifaqor teoreminə gəlir. Bir nöqtədən çəkilmiş iki mailin perpendikulyarı ortaqdır — tənliyi elə buradan qururuq.</p>
+      <div class="ex">Nümunə 4.  A nöqtəsindən düz xəttə uzunluqları 10 və 17 olan iki mail
+çəkilib. Proyeksiyalarının nisbəti 2 : 5-dir. A-dan düz xəttə məsafəni tap.
+  Proyeksiyalar 2k və 5k (böyük mailin proyeksiyası böyükdür).
+  AH² = 10² − (2k)² = 17² − (5k)²
+  100 − 4k² = 289 − 25k²  →  21k² = 189  →  k = 3
+  Proyeksiyalar 6 və 15.  AH² = 100 − 36 = 64  →  AH = 8
+  Cavab: 8</div>
+      <div class="ex">Nümunə 5.  AB və AC — bərabər maillər, B və C H-ın müxtəlif
+tərəflərindədir. BC = 24, AH = 5. AB = ?
+  Bərabər maillərin proyeksiyaları bərabərdir: HB = HC = 24 : 2 = 12
+  AB² = 5² + 12² = 169  →  AB = 13
+  Cavab: 13</div>
+
       <div class="life"><b>Həyatdan.</b> Qayçının tiyələri qarşılıqlı bucaqlar kimi işləyir: dəstəkləri 40° açanda tiyələr də düz 40° açılır. Dəstəklər ilə tiyə arasındakı bucaq isə 180° − 40° = 140°-dir.</div>
 
       <div class="mist"><b>Tipik səhvlər</b><ul>
         <li>Ortaq təpəsi olan hər iki bucağı "qonşu" saymaq. Qonşu bucaqların o biri tərəfləri bir düz xətt əmələ gətirməlidir.</li>
         <li>"İki bucağın cəmi 110°" görüb qonşu sanmaq. Qonşuların cəmi həmişə 180°-dir, deməli 110° yalnız qarşılıqlılarda ola bilər.</li>
         <li>Nöqtədən düz xəttə məsafə kimi maili parçanı götürmək. Məsafə — yalnız perpendikulyarın uzunluğudur.</li>
+        <li>Mailin proyeksiyasını mailin özü ilə qarışdırmaq. Proyeksiya düz xətt üzərindəki parçadır (HB), həmişə maildən qısadır.</li>
       </ul></div>
       <div class="sum"><b>Yadda saxla</b><div class="ex">Qonşu: cəmi 180°.   Qarşılıqlı: bərabər.
 Kəsişmədə: iki cüt bərabər bucaq, cəmi 360°.
-a ⊥ b: dörd bucağın hamısı 90°.</div></div>
+a ⊥ b: dörd bucağın hamısı 90°.
+Mail² = perpendikulyar² + proyeksiya²;  bərabər maillər ⇔ bərabər proyeksiyalar.</div></div>
       <details class="check"><summary>Özünü yoxla: 3 sual</summary><ol>
         <li>Qonşu bucaqlardan biri digərindən 4 dəfə böyükdür. Kiçiyi? <span class="ans">x + 4x = 180° → x = 36°.</span></li>
         <li>İki düz xətt kəsişəndə alınan bucaqlardan üçünün cəmi 290°. Dördüncü? <span class="ans">360° − 290° = 70°.</span></li>

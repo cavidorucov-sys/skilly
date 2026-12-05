@@ -38,7 +38,17 @@
   const PRIMES = [53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251];
   const TRICKY = [49, 51, 57, 87, 91, 93, 111, 117, 119, 121, 133, 143, 161, 169, 187, 203, 209, 217, 221, 247, 253, 259, 287, 289, 299, 301, 319, 323, 341, 361, 377, 391];
   const smallest = n => { for (let d = 2; d * d <= n; d++) if (n % d === 0) return d; return n; };
-  const why = n => isPrime(n) ? `${n} sadədir (√${Ab(n)} kiçik heç bir sadə ədədə bölünmür)` : `${n} = ${smallest(n)} · ${n / smallest(n)}`;
+  // Roman numerals (BSİ-3 list, 5 Dec 2026). By place: units, tens, hundreds, thousands (up to 3999).
+  const RM = [["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"], ["", "X", "XX", "XXX", "XL", "L", "LX", "LXX", "LXXX", "XC"], ["", "C", "CC", "CCC", "CD", "D", "DC", "DCC", "DCCC", "CM"], ["", "M", "MM", "MMM"]];
+  const RADD = [["", "I", "II", "III", "IIII", "V", "VI", "VII", "VIII", "VIIII"], ["", "X", "XX", "XXX", "XXXX", "L", "LX", "LXX", "LXXX", "LXXXX"], ["", "C", "CC", "CCC", "CCCC", "D", "DC", "DCC", "DCCC", "DCCCC"], ["", "M", "MM", "MMM"]]; // the "add everything" mistake
+  const dig = (n, p) => Math.floor(n / 10 ** p) % 10;
+  // f(p, d) → the text of one place, undefined = the right one
+  const roman = (n, f) => [3, 2, 1, 0].map(p => (f && f(p, dig(n, p))) ?? RM[p][dig(n, p)]).join("");
+  const romVal = s => { const V = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 }; let t = 0; for (let i = 0; i < s.length; i++) { const v = V[s[i]], nx = V[s[i + 1]] || 0; t += v < nx ? -v : v; } return t; };
+  const romParts = n => [3, 2, 1, 0].filter(p => dig(n, p)).map(p => `${RM[p][dig(n, p)]} = ${dig(n, p) * 10 ** p}`).join(", ");
+  const subPlaces = n => [2, 1, 0].filter(p => dig(n, p) === 4 || dig(n, p) === 9); // places written with a subtracted sign (IV, XC, …)
+  const romPairs = n => subPlaces(n).map(p => RM[p][dig(n, p)]).join(", ");
+  const why = n => isPrime(n) ?`${n} sadədir (√${Ab(n)} kiçik heç bir sadə ədədə bölünmür)` : `${n} = ${smallest(n)} · ${n / smallest(n)}`;
 
   const levels = [
     { id: "elamet", ad: "Bölünmə əlamətləri", izah: "Ədəddə bir rəqəm a hərfi ilə gizlədilib (ədədin üstündə xətt). Əlamətlə tap: hansı rəqəmlər yazıla bilər?",
@@ -101,7 +111,7 @@
         return { text: wantPrime ? "Bu ədədlərdən hansı sadədir?" : "Bu ədədlərdən hansı mürəkkəbdir?", choices: ch.map(String), correct, show: String(target),
           solution: ch.map(why).join("; ") + "." };
       } },
-    { id: "vuruq", ad: "Sadə vuruqlar", izah: "Ədədi sadə vuruqlara ayır: bölənlərin sayı = (üst + 1)-lərin hasili.",
+    { id: "vuruq", ad: "Sadə vuruqlar", izah: "Ədədi sadə vuruqlara ayır: bölənlərin sayı = (üst + 1)-lərin hasili. Tək bölən 2-ni heç götürmür, cüt bölən ən azı bir dəfə götürür.",
       gen() {
         let f, n;
         for (;;) {
@@ -110,8 +120,23 @@
           n = f.reduce((s, [p, k]) => s * p ** k, 1);
           if (n >= 40 && n <= 3000 && f.some(([, k]) => k > 1)) break;
         }
-        const kind = pick(["count", "count", "sum", "max"]);
+        let kind = pick(["count", "count", "sum", "max", "tek", "cut", "ust"]);
         const fs = `${n} = ${fstr(f)}.`;
+        // odd / even divisors, and the unknown exponent (BSİ-3 list, 5 Dec 2026)
+        if ((kind === "tek" || kind === "cut") && (f[0][0] !== 2 || f.length < 2)) kind = "count";
+        if (kind === "tek" || kind === "cut") {
+          const odd = f.slice(1), O = odd.reduce((s, [, k]) => s * (k + 1), 1), a = f[0][1], oddS = odd.map(([, k]) => "(" + k + " + 1)").join(" · ");
+          if (kind === "tek") return { text: `${n} ədədinin neçə tək natural böləni var?`, answer: O, show: String(O), tol: 0.01,
+            solution: `${fs} Tək bölən 2 vuruğunu heç götürmür (2⁰), qalan vuruqlar üçün seçimlər: ${oddS} = ${O}.` };
+          return { text: `${n} ədədinin neçə cüt natural böləni var?`, answer: a * O, show: String(a * O), tol: 0.01,
+            solution: `${fs} Cüt bölən 2 vuruğunu ən azı bir dəfə götürür: 2-nin üstü ${a === 1 ? "yalnız 1" : "1, …, " + a} — ${a} seçim. Qalan vuruqlar: ${oddS} = ${O}. Cüt bölənlər: ${a} · ${O} = ${a * O}.` };
+        }
+        if (kind === "ust") {
+          const i = rnd(0, f.length - 1), a = f[i][1], rest = f.filter((_, j) => j !== i), rp = rest.reduce((s, [, k]) => s * (k + 1), 1), K = (a + 1) * rp;
+          const expr = f.map(([p, k], j) => j === i ? p + "ᵃ" : p + sup(k)).join(" · ");
+          return { text: `${expr} ədədinin ${K} natural böləni var. a = ?`, answer: a, show: String(a), tol: 0.01,
+            solution: `Bölənlərin sayı: (a + 1) · ${rest.map(([, k]) => "(" + k + " + 1)").join(" · ")} = ${K}, yəni (a + 1) · ${rp} = ${K} → a + 1 = ${a + 1} → a = ${a}.` };
+        }
         if (kind === "count") {
           const c = f.reduce((s, [, k]) => s * (k + 1), 1);
           return { text: `${n} ədədinin neçə natural böləni var?`, answer: c, show: String(c), tol: 0.01,
@@ -144,9 +169,29 @@
         return { text: `ƏKOB(${x}; ${y}; ${z}) = ?`, answer: L3, show: String(L3), tol: 0.01,
           solution: `${x} = ${fstr(factor(x))}, ${y} = ${fstr(factor(y))}, ${z} = ${fstr(factor(z))}. Hər sadə vuruq ən böyük üstlə: ƏKOB = ${eq(L3)}.` };
       } },
-    { id: "heyat", ad: "Həyatdan", izah: "Əvvəl qərar ver: ƏBOB-mu, ƏKOB-mu? \"Ən çox, bərabər böl\" → ƏBOB; \"yenidən birlikdə, ən az\" → ƏKOB.",
+    { id: "heyat", ad: "Həyatdan", izah: "Əvvəl qərar ver: ƏBOB-mu, ƏKOB-mu? \"Ən çox, bərabər böl\" → ƏBOB; \"yenidən birlikdə, ən az\" → ƏKOB. Roma rəqəmləri: kiçik işarə böyüyün solundadırsa, çıxılır (IX = 9, XC = 90).",
       gen() {
-        const kind = pick(["bus", "gift", "giftEach", "tile", "rows", "gear"]);
+        const kind = pick(["bus", "gift", "giftEach", "tile", "rows", "gear", "roma", "romaY"]);
+        // Roman numerals (BSİ-3 list, 5 Dec 2026)
+        if (kind === "roma") {
+          const [say, lo, hi] = pick([["il", 1700, 2026], ["fəsil", 14, 99], ["ədəd", 100, 3999]]);
+          let n; do n = rnd(lo, hi); while (!subPlaces(n).length);
+          const R = roman(n); if (romVal(R) !== n) throw new Error("roman " + n + " " + R);
+          const text = say === "il" ? `Binanın üzərində tikilmə ili Roma rəqəmləri ilə yazılıb: ${R}. Bu hansı ildir?`
+            : say === "fəsil" ? `Kitabda fəslin nömrəsi Roma rəqəmləri ilə yazılıb: ${R}. Bu, neçənci fəsildir?` : `Roma rəqəmləri ilə ${R} yazılıb. Bu hansı ədəddir?`;
+          return { text, answer: n, show: String(n), tol: 0.01,
+            solution: `Mərtəbə-mərtəbə oxu: ${romParts(n)}. Kiçik işarə böyüyün solunda durursa, çıxılır (${romPairs(n)}). Cəmi ${n}.` };
+        }
+        if (kind === "romaY") {
+          for (;;) {
+            const n = rnd(14, 3999), sp = subPlaces(n); if (sp.length < 2) continue;
+            const right = roman(n), opts = [right, roman(n, (p, d) => RADD[p][d]), roman(n, (p, d) => p === sp[0] ? RADD[p][d] : undefined), roman(n, (p, d) => p === sp[1] ? [...RM[p][d]].reverse().join("") : undefined)];
+            if (new Set(opts).size !== 4 || romVal(right) !== n) continue;
+            const ch = shuffle(opts);
+            return { text: `${n} ədədi Roma rəqəmləri ilə necə yazılır?`, choices: ch, correct: ch.indexOf(right), show: right,
+              solution: `Mərtəbə-mərtəbə yaz: ${romParts(n)} → ${right}. 4 və 9 çıxma ilə yazılır (${romPairs(n)}); eyni işarə ardıcıl ən çox üç dəfə gəlir, ona görə IIII, XXXX, VIIII olmaz. Cütün yerini dəyişsən, başqa ədəd alınar: XL = 40, LX = 60.` };
+          }
+        }
         if (kind === "bus") {
           let a, b; do { [a, b] = shuffle([6, 8, 9, 10, 12, 15, 18, 20, 24]).slice(0, 2); } while (gcd(a, b) === 1);
           const L = lcm(a, b);
@@ -314,6 +359,39 @@
         solution: `1) Plitənin tərəfi ${a} və ${b} ədədlərinin ortaq böləni olmalıdır, ən böyüyü — ƏBOB: ${a} = ${fstr(fa)}, ${b} = ${fstr(fb)}, ƏBOB = ${G} sm. 2) Uzunluq boyu ${a} : ${G} = ${m}, en boyu ${b} : ${G} = ${n} plitə. 3) ${m} · ${n} = ${R}. Həll yazılmadan yalnız cavab — bal verilmir.` };
     }) },
   ] };
+  // BSİ-3 list (5 Dec 2026): Roman numerals join slot 1, odd / even divisors and the unknown exponent join slot 3 —
+  // each slot asks its old or its new question half of the time, so the exam keeps its 6 + 3 + 1 shape.
+  const romaImt = () => again(() => {
+    if (Math.random() < .5) { // the value of a numeral with three subtracted pairs (CM / CD, XC / XL, IX / IV)
+      const n = rnd(1, 3) * 1000 + pick([4, 9]) * 100 + pick([4, 9]) * 10 + pick([4, 9]), R = roman(n);
+      if (romVal(R) !== n) throw new Error("natural-ededler roma " + n);
+      const pl = [2, 1, 0], w = [n + 222, ...pl.map(p => n + 2 * 10 ** p)];
+      const trap = pl.map(p => { const s = RM[p][dig(n, p)], v = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 }; return `${s} = ${v[s[0]] + v[s[1]]} saymaq (${n + 2 * 10 ** p})`; });
+      return mc(ae(n, w), { text: `${R} Roma rəqəmləri ilə yazılmış ədəddir. Bu hansı ədəddir?`,
+        solution: `Mərtəbə-mərtəbə oxu: ${romParts(n)}; cəmi ${n}. Kiçik işarə böyüyün solunda durursa, çıxılır. Tələlər: bütün işarələri toplamaq (${n + 222}); ${trap.join("; ")}.` });
+    }
+    const n = rnd(14, 3999), sp = subPlaces(n); if (sp.length < 2) return null;
+    const right = roman(n), rev = p => roman(n, (q, d) => q === p ? [...RM[q][d]].reverse().join("") : undefined);
+    const w = [roman(n, (p, d) => RADD[p][d]), roman(n, (p, d) => p === sp[0] ? RADD[p][d] : undefined), rev(sp[0]), rev(sp[1])];
+    return mc(ae(right, w), { text: `${n} ədədi Roma rəqəmləri ilə necə yazılır?`,
+      solution: `Mərtəbə-mərtəbə yaz: ${romParts(n)} → ${right}. Tələlər: 4 və 9-u toplama ilə yazmaq (${w[0]}, ${w[1]}) — eyni işarə ardıcıl ən çox üç dəfə gəlir, IIII, VIIII olmaz; çıxma cütünün yerini dəyişmək (${w[2]}, ${w[3]}) — onda başqa ədəd alınır (${romVal(w[2])}, ${romVal(w[3])}).` });
+  });
+  const bolenImt = () => again(() => {
+    const odd = shuffle([3, 5, 7]).slice(0, pick([1, 2])).sort((p, q) => p - q), a = rnd(1, 4), es = odd.map(() => rnd(1, 3)), N = 2 ** a * prod(odd.map((p, j) => p ** es[j]));
+    if (N < 40 || N > 3000) return null;
+    const f = factor(N), O = prod(es.map(e => e + 1)), T = (a + 1) * O, E = a * O, oddS = es.map(e => `(${e} + 1)`).join(" · "), ask = pick(["tek", "cut", "ust"]);
+    if (ask === "tek") return mc(ae(O, [T, E, O - 1, prod(es)]), { text: `${N} ədədinin neçə tək natural böləni var?`,
+      solution: `${N} = ${fstr(f)}. Tək bölən 2 vuruğunu heç götürmür: ${oddS} = ${O}. Tələlər: bütün bölənləri saymaq (${T}), cüt bölənləri saymaq (${E}), 1-i bölən saymamaq (${O - 1}), üstləri vurmaq (${prod(es)}).` });
+    if (ask === "cut") return mc(ae(E, [T, O, (a + 1) * prod(es), a * prod(es)]), { text: `${N} ədədinin neçə cüt natural böləni var?`,
+      solution: `${N} = ${fstr(f)}. Cüt bölən 2-ni ən azı bir dəfə götürür: 2-nin üstü üçün ${a} seçim, qalan vuruqlar üçün ${oddS} = ${O}. Cüt bölənlər: ${a} · ${O} = ${E}. Tələlər: bütün bölənləri (${T}) və ya tək bölənləri (${O}) saymaq; tək sadə vuruqların üstlərinə 1 əlavə etməmək (${a * prod(es)}), üstəlik 2⁰-ı da saymaq (${(a + 1) * prod(es)}).` });
+    const P = prod(es), Se = sumA(es), wP = T / P - 1, wS = T - Se;
+    if (!Number.isInteger(wP) || wP < 1 || wS < 1) return null;
+    const expr = ["2ᵃ", ...odd.map((p, j) => p + sup(es[j]))].join(" · ");
+    return mc(ae(a, [a + 1, T - O - 1, wP, wS]), { text: `${expr} ədədinin ${T} natural böləni var. a = ?`,
+      solution: `Bölənlərin sayı: (a + 1) · ${oddS} = (a + 1) · ${O} = ${T} → a + 1 = ${a + 1} → a = ${a}. Tələlər: a + 1-i cavab yazmaq (${a + 1}); vurmaq əvəzinə toplamaq: (a + 1) + ${O} = ${T} (${T - O - 1}); tək vuruqların üstlərinə 1 əlavə etməmək: (a + 1) · ${P} = ${T} (${wP}); üstləri toplamaq: a + ${Se} = ${T} (${wS}).` });
+  });
+  const alt = (k, g) => { const old = IMT.suallar[k].gen; IMT.suallar[k].gen = () => Math.random() < .5 ? old() : g(); };
+  alt(0, romaImt); alt(2, bolenImt);
   levels.push(Oyun.imtLevel(IMT));
   window.__imtahan = IMT;
 
