@@ -98,7 +98,8 @@ w.pop("novbeti", None)
 saatlar = [{"kat": "math", "ad": "Riyaziyyat (buraxılış)", "saat": 4.5}, {"kat": "phys", "ad": "Fizika (evdə; FRİTL ayrıca)", "saat": 9},
            {"kat": "lang", "ad": "Azərbaycan dili (qrammatika)", "saat": 2}]
 for x in weeks: x.update(qeyd=w["qeyd"], saatlar=saatlar)
-w["hefteler"] = weeks
+# keep the weeks before FROM (past days stay in the calendar and the current week stays on the home page)
+w["hefteler"] = [h for h in w.get("hefteler", []) if h["gunler"][0]["tarix"] < str(FROM)] + weeks
 json.dump(w, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 left = {tr: [x["ad"] for x in q] for tr, q in queue.items()}
 print(f"{len(weeks)} həftə: {weeks[0]['hefte']} … {weeks[-1]['hefte']}")
