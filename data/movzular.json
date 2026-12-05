@@ -288,6 +288,30 @@
    "imt": true
   },
   {
+   "bolme": "Statistika, çoxluqlar, ehtimal",
+   "ad": "Çoxluqlar, Eyler-Venn diaqramı",
+   "status": "yox",
+   "menbe": "DİM: Ölçmə. Statistika. Çoxluqlar…",
+   "ders": "dersler/coxluqlar.html",
+   "on": [
+    "riyaziyyat:Tam və rasional ədədlər, ədəd oxu, modul"
+   ],
+   "hefte": "2026-12-07",
+   "imt": true
+  },
+  {
+   "bolme": "Tənliklər",
+   "ad": "Viyet teoremi",
+   "status": "yox",
+   "menbe": "DİM: Birdəyişənli tənliklər",
+   "ders": "dersler/viyet.html",
+   "on": [
+    "riyaziyyat:Kvadrat tənlik, diskriminant"
+   ],
+   "hefte": "2026-12-07",
+   "imt": true
+  },
+  {
    "bolme": "Köklər və qüvvətlər",
    "ad": "Tam üstlü qüvvət, ədədin standart şəkli",
    "status": "yox",
@@ -296,7 +320,7 @@
    "on": [
     "riyaziyyat:Tam və rasional ədədlər, ədəd oxu, modul"
    ],
-   "hefte": "2026-12-07",
+   "hefte": "2026-12-14",
    "imt": true
   },
   {
@@ -309,7 +333,7 @@
     "riyaziyyat:Adi və onluq kəsrlər, dövri kəsrlər",
     "riyaziyyat:Faiz"
    ],
-   "hefte": "2026-12-07",
+   "hefte": "2026-12-14",
    "imt": true
   },
   {
@@ -337,7 +361,7 @@
     "riyaziyyat:Rasional ifadələrin çevrilməsi, DMQ",
     "riyaziyyat:Kvadrat tənlik, diskriminant"
    ],
-   "hefte": "2026-12-14",
+   "hefte": "2026-12-21",
    "imt": true
   },
   {
@@ -354,18 +378,6 @@
   },
   {
    "bolme": "Statistika, çoxluqlar, ehtimal",
-   "ad": "Çoxluqlar, Eyler-Venn diaqramı",
-   "status": "yox",
-   "menbe": "DİM: Ölçmə. Statistika. Çoxluqlar…",
-   "ders": "dersler/coxluqlar.html",
-   "on": [
-    "riyaziyyat:Tam və rasional ədədlər, ədəd oxu, modul"
-   ],
-   "hefte": "2026-12-21",
-   "imt": true
-  },
-  {
-   "bolme": "Statistika, çoxluqlar, ehtimal",
    "ad": "Ehtimal: toplama və vurma prinsipləri, hadisənin ehtimalı",
    "status": "yox",
    "menbe": "DİM: …Ehtimal nəzəriyyəsinin elementləri",
@@ -373,18 +385,6 @@
    "on": [
     "riyaziyyat:Çoxluqlar, Eyler-Venn diaqramı",
     "riyaziyyat:Adi və onluq kəsrlər, dövri kəsrlər"
-   ],
-   "hefte": "2026-12-21",
-   "imt": true
-  },
-  {
-   "bolme": "Tənliklər",
-   "ad": "Viyet teoremi",
-   "status": "yox",
-   "menbe": "DİM: Birdəyişənli tənliklər",
-   "ders": "dersler/viyet.html",
-   "on": [
-    "riyaziyyat:Kvadrat tənlik, diskriminant"
    ],
    "hefte": "2026-12-28",
    "imt": true
@@ -1284,6 +1284,19 @@
    "imt": true
   },
   {
+   "bolme": "Kinematika",
+   "ad": "Nisbi hərəkət: sürətlərin və təcillərin toplanması",
+   "status": "yox",
+   "menbe": "RFO fiz (aşağı): 1.1 Kinematika",
+   "ders": "dersler/fiz-nisbi-herekat.html",
+   "imt": true,
+   "on": [
+    "fizika:Vektorlar: proyeksiya və toplanma",
+    "fizika:Bərabərsürətli və bərabərtəcilli hərəkət, qrafiklər"
+   ],
+   "hefte": "2026-12-14"
+  },
+  {
    "bolme": "Molekulyar və istilik fizikası",
    "ad": "Temperatur, istidən genişlənmə, istilik miqdarı",
    "status": "yox",
@@ -1307,7 +1320,7 @@
     "fizika:Enerjinin saxlanması",
     "riyaziyyat:Faiz"
    ],
-   "hefte": "2026-12-14",
+   "hefte": "2026-12-21",
    "ders": "dersler/fiz-istilik-balansi.html",
    "imt": true
   },
@@ -1348,7 +1361,7 @@
     "riyaziyyat:Adi və onluq kəsrlər, dövri kəsrlər",
     "riyaziyyat:Xətti tənliklər"
    ],
-   "hefte": "2026-12-21",
+   "hefte": "2026-12-28",
    "ders": "dersler/fiz-om.html",
    "imt": true
   },
@@ -1416,21 +1429,8 @@
     "fizika:Temperatur, istidən genişlənmə, istilik miqdarı",
     "riyaziyyat:Tam üstlü qüvvət, ədədin standart şəkli"
    ],
-   "hefte": "2026-12-28",
+   "hefte": "2027-01-04",
    "imt": true
-  },
-  {
-   "bolme": "Kinematika",
-   "ad": "Nisbi hərəkət: sürətlərin və təcillərin toplanması",
-   "status": "yox",
-   "menbe": "RFO fiz (aşağı): 1.1 Kinematika",
-   "ders": "dersler/fiz-nisbi-herekat.html",
-   "imt": true,
-   "on": [
-    "fizika:Vektorlar: proyeksiya və toplanma",
-    "fizika:Bərabərsürətli və bərabərtəcilli hərəkət, qrafiklər"
-   ],
-   "hefte": "2027-01-04"
   },
   {
    "bolme": "Dinamika",

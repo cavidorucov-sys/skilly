@@ -84,10 +84,14 @@ for r, t in enumerate(x for x in d["fizika"] if x["status"] != "bag"):
     for key in closure(["fizika:" + t["ad"]]): PHYS_NEED.setdefault(key, r)
 # topics in progress (taught at school now) stay open and keep their week; what they build on is closed first
 ISL_NEED = closure([k + ":" + t["ad"] for k in d for t in d[k] if t["status"] == "isl"])
+# Buraxılış sınağı 3 (20 Dec 2026): its topic list has Çoxluqlar and Viyet, not Ehtimal (father, 5 Dec 2026):
+# those two come first in the math track, Ehtimal does not start before the week after the exam
+SINAQ_FIRST = {"Çoxluqlar, Eyler-Venn diaqramı", "Viyet teoremi"}
+NOT_BEFORE = {"riyaziyyat:Ehtimal: toplama və vurma prinsipləri, hadisənin ehtimalı": dt.date(2026, 12, 21)}
 def prio(k, i, t):  # lower = earlier
     urgent = -2 if t["status"] == "isl" else -1 if k + ":" + t["ad"] in ISL_NEED else 0
     if k == "olimpiada": return (urgent, 0 if (t["bolme"] in OLY_CORE or t["ad"] in OLY_CORE_TOPICS or t["status"] == "isl") else 1, i)
-    if k == "riyaziyyat": return (urgent, PHYS_NEED.get(k + ":" + t["ad"], 99), i)
+    if k == "riyaziyyat": return (urgent, -1 if t["ad"] in SINAQ_FIRST else PHYS_NEED.get(k + ":" + t["ad"], 99), i)
     if k == "azdili": return (urgent, i)
     return (urgent, 0 if t["ad"] in RAYON_FIRST else 1, i)
 # continuous time per track (in weeks). A topic starts when its track is free and all its prerequisites are FINISHED
@@ -129,7 +133,7 @@ while any(queue.values()):
         for kk, i in cands:
             t = d[kk][i]; pre = [] if t["status"] == "isl" else [p for p in t.get("on", []) if p.split(":", 1)[0] in d and (p.split(":", 1)[0] not in PAUSED or p in FR_KEYS)]
             if any(p not in end_at for p in pre): continue
-            s0 = max([clock[k]] + [end_at[p] for p in pre])
+            s0 = max([clock[k]] + [end_at[p] for p in pre] + ([(NOT_BEFORE[kk + ":" + t["ad"]] - start).days / 7] if kk + ":" + t["ad"] in NOT_BEFORE else []))
             r = rank.get((kk, i), 10**6)
             if best is None or s0 < best[0] - 1e-9 or (abs(s0 - best[0]) <= 1e-9 and r < best[3]): best = (s0, kk, i, r)
         if best is None: continue

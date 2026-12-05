@@ -55,6 +55,13 @@ for k in TRACKS:
         if t.get("ders") in QISMEN and t.get("imt"):  # only topics whose exam-format part is on the site
             tr = track(k, t)
             queue[tr].append({"hefte": "0000", "n": i, "ad": "İmtahan formatlı sınaq: " + t["ad"], "link": t["ders"], "left": H_IMT * 60, "began": False})
+# Buraxılış sınağı 3 (20 Dec 2026, father 5 Dec): before it, the new topics on its list come first, then the
+# exam-format tests of topics on its list; the exam-format tests of topics not on it wait until after the exam
+SINAQ3_NEW = ["Kvadrat tənlik, diskriminant", "Viyet teoremi", "Çoxluqlar, Eyler-Venn diaqramı"]
+SINAQ3_LATER = {"İmtahan formatlı sınaq: Xətti bərabərsizliklər", "İmtahan formatlı sınaq: Kvadrat funksiya, parabola"}
+for x in queue["math"]:
+    if x["ad"] in SINAQ3_NEW: x["hefte"], x["n"] = "0000", -100 + SINAQ3_NEW.index(x["ad"])
+    elif x["ad"] in SINAQ3_LATER: x["hefte"] = "2026-12-21"
 for q in queue.values(): q.sort(key=lambda x: (x["hefte"], x["n"]))
 last = max(x["hefte"] for q in queue.values() for x in q)
 UNTIL = dt.date.fromisoformat(sys.argv[3]) if len(sys.argv) > 3 else dt.date.fromisoformat(last)
