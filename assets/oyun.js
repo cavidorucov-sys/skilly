@@ -467,10 +467,27 @@
     }
 
     // a wrong answer from the final test or a review goes to the error journal
+    // the question as text for the error journal, keeping what the page shows: a marked (underlined / bold) word
+    // between ⟦ ⟧ and a block line on a new line (the journal draws them again; plain textContent lost both)
+    function marked(el) {
+      let out = "";
+      const walk = n => {
+        if (n.nodeType === 3) { out += n.nodeValue; return; }
+        if (n.nodeType !== 1) return;
+        const block = (n.style && n.style.display === "block") || /^(DIV|P|BR|LI)$/.test(n.tagName);
+        if (block && out && !out.endsWith("\n")) out += "\n";
+        if (/^(U|B|STRONG|MARK|EM)$/.test(n.tagName)) { out += "⟦" + n.textContent + "⟧"; return; }
+        n.childNodes.forEach(walk);
+        if (block) out += "\n";
+      };
+      walk(el);
+      return out.replace(/\n{2,}/g, "\n").trim();
+    }
     function logWrong(where, id, q, val) {
       if (!window.Skilly) return;
       Skilly.sehv({ id: cfg.key + "-" + id, fenn: cfg.fenn, movzu: cfg.title, menbe: cfg.title + " — " + where,
-        sual: typeof q.text === "string" ? q.text : q.text.textContent,
+        sual: typeof q.text === "string" ? q.text : marked(q.text).replace(/[⟦⟧]/g, ""),
+        ...(typeof q.text !== "string" && /[⟦\n]/.test(marked(q.text)) ? { sualM: marked(q.text) } : {}),
         cavab: valText(q, val), duz: q.show, link: cfg.link,
         // enough of the question to ask it again in the journal, checked the same way (the answer is never shown there)
         q2: { choices: q.choices || null, correct: q.correct ?? null, answer: q.answer ?? null, tol: tolOf(q) ?? null, unit: q.unit || "", svg: q.svg && q.svg.outerHTML ? q.svg.outerHTML : "",

@@ -630,8 +630,16 @@ function errHead(e) {
   const [kat, ad] = FENN[e.fenn] || ["misc", e.fenn];
   return el("div", { class: "e-meta" }, el("span", { class: "badge " + KAT[kat].cls }, ad), el("span", {}, e.menbe || e.movzu), el("span", {}, dmy(e.tarix)));
 }
+// the question text of a journal entry: lines, and the marked word (⟦ ⟧) underlined and bold, as in the game
+function errQ(e) {
+  // an older entry (before 7 Dec 2026) kept the text only: the marked word is lost there, so say so
+  if (!e.sualM) return el("p", { class: "e-q" }, (e.sual || "(sual mətni yoxdur)").replace(/([?:])(?=\S)/g, "$1 "),
+    /fərqləndiril|xətt çəkil|qalın hərf|tünd-qara/i.test(e.sual || "") ? el("small", { style: "display:block;margin-top:6px;opacity:.75" }, "Bu qeyddə fərqləndirilmiş söz saxlanmayıb — sualı mövzunun oyununda yenidən gör.") : null);
+  return el("p", { class: "e-q" }, ...e.sualM.split("\n").map((ln, i) => el("span", i ? { style: "display:block;margin-top:6px" } : {},
+    ...ln.split(/[⟦⟧]/).map((part, j) => j % 2 ? el("u", {}, el("b", {}, part)) : part))));
+}
 function errBody(e) {
-  return el("div", {}, el("p", { class: "e-q" }, e.sual || "(sual mətni yoxdur)"),
+  return el("div", {}, errQ(e),
     e.opts ? el("ol", { class: "e-opts", type: "A" }, ...e.opts.map(o => el("li", {}, o))) : null);
 }
 
@@ -673,7 +681,7 @@ function redoCard(e, redraw) {
   });
   act.append(btn);
   const fig = el("div", { class: "e-fig" }); if (q.svg) fig.innerHTML = q.svg;
-  return el("div", { class: "e-card fade" }, errHead(e), el("p", { class: "e-q" }, e.sual || "(sual mətni yoxdur)"), q.svg ? fig : null,
+  return el("div", { class: "e-card fade" }, errHead(e), errQ(e), q.svg ? fig : null,
     el("div", { class: "e-lbl" }, "Kağızda yenidən həll et, sonra cavabı yaz" + (q.unit ? " (" + q.unit + ")" : "")), input, out, act);
 }
 
