@@ -480,6 +480,18 @@ async function pageTests() {
         el("p", { class: "count" }, "9-cu sinif və aşağı yaş qrupu (8–9-cu siniflər). Rayon və yarımfinal üçün cavab açarı dərc olunmayıb; 2019–2024-cü illərin fizika sınaqları ümumiyyətlə dərc olunmayıb."),
         ...list.map(x => row("FileText", "phys", `${x.il} · ${MER[x.merhele]}`, `${x.qrup === "AYQ" ? "8–9-cu siniflər" : "9-cu sinif"} · ${NOV[x.nov]}`,
           el("a", { class: "go", href: x.url, target: "_blank", rel: "noopener" }, "PDF →")))]))).catch(() => {});
+      // RFO 2014–2017 with the book's solutions (father, 14 Dec 2026): a private author's book, so the list and the sets
+      // are encrypted and show only for the two signed-in accounts
+      const MER2 = { rayon: "Rayon (şəhər)", yarimfinal: "Yarımfinal", final: "Final" };
+      (window.Skilly ? Skilly.ready.then(() => Skilly.gizli("rfo-arxiv")) : Promise.resolve(null)).then(list => {
+        if (!list || !list.length) return;
+        const res = (() => { try { return JSON.parse(localStorage.getItem("skilly-netice") || "[]"); } catch (e) { return []; } })();
+        body.append(sec("RFO 2014–2017 · həlləri ilə", [
+          el("p", { class: "count" }, "9-cu sinif. Kitabdakı real suallar, vaxtla; bitəndən sonra hər sualın cavabı və həlli açılır. Yalnız bu iki hesab üçündür."),
+          ...list.map(x => { const done = res.filter(r => String(r.id).startsWith("rfoa-" + x.id + "@")).sort((a, b) => String(b.id).localeCompare(String(a.id)))[0];
+            return row("ClipboardCheck", "phys", `${x.ad}`, `${x.nov === "test" ? x.say + " sual" : x.say + " yazılı məsələ"} · ${x.deqiqe} dəqiqə` + (done ? " · son: " + (done.qeyd || "").split(" · ")[0] : ""),
+              el("a", { class: "go", href: "ders.html?p=rfo-arxiv&s=" + encodeURIComponent(x.id) }, "Aç →")); })]));
+      }).catch(() => {});
     }
   });
 }
@@ -749,7 +761,8 @@ async function pageLesson() {
   }
   if (me && miss.length && !isClosed(me)) wrap.prepend(el("div", { class: "gate-note" },
     el("p", {}, "Bu mövzu bunlara əsaslanır. Dərs açıqdır, amma bunları da bağla — boşluq qalmasın:"), el("div", { class: "list" }, ...miss.map(missRow))));
-  frame.src = "dersler/" + name + ".html" + location.hash;
+  const sub = new URLSearchParams(location.search).get("s"); // a sub-page of the lesson (e.g. one past RFO set)
+  frame.src = "dersler/" + name + ".html" + (sub && /^[a-z0-9-]+$/.test(sub) ? "?s=" + sub : "") + location.hash;
   frame.addEventListener("load", () => {
     const d = frame.contentDocument; if (!d) return;
     document.title = d.title.replace(/ dərsi$/, "") + " · Skilly";

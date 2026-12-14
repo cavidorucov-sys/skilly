@@ -3,7 +3,7 @@
 // Back/Next — so the page is short. The step reached is remembered per lesson on this device.
 (function () {
   const name = location.pathname.split("/").pop().replace(/\.html$/, "");
-  if (window.top === window.self) { location.replace("../ders.html?p=" + encodeURIComponent(name) + location.hash); return; }
+  if (window.top === window.self) { location.replace("../ders.html?p=" + encodeURIComponent(name) + (new URLSearchParams(location.search).get("s") ? "&s=" + encodeURIComponent(new URLSearchParams(location.search).get("s")) : "") + location.hash); return; }
   document.documentElement.classList.add("in-frame");
 
   // Vector notation: the combining arrow (a + U+20D7) has no glyph in our fonts and shows as a box.
