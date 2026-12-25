@@ -518,7 +518,22 @@
         cəzb: ["Bərkidilmiş +Q yükündən aralıda mənfi yüklü kiçik zərrəcik sükunətdən buraxılır. Toxunana qədərki hərəkətə baxırıq.", ["artır", "artır"], "Zərrəcik cəzb olunub yaxınlaşır: sürət artır. Məsafə azaldıqca F = kQq/r² böyüyür, təcil də artır."] }[k];
       return q(deyis(["v", "a"], T[1]), { svg: f.svg(), text: `${T[0]} Sürətin modulu v və təcilin modulu a zamanla necə dəyişir? (Ağırlıq qüvvəsi və müqavimət nəzərə alınmır.)`, solution: T[2] }); };
 
-    return [elektroskop, induksiya, toxunma, kulon, saplar, istiqamet, sifir, hereket];
+    // 9. charging with grounding
+    const torpaq = () => { const s = pick([1, -1]), sag = Math.random() < .5, erken = Math.random() < .5, sg = x => x > 0 ? "+" : x < 0 ? "−" : "0", f = fig("Yüklü X cismi, bir-birinə toxunan K və L metal cisimləri; biri yerlə birləşdirilib");
+      const x0 = 80; ["K", "L"].forEach((a, i) => { const x = x0 + i * 44; f.poly([[x, 20], [x + 44, 20], [x + 44, 50], [x, 50]], { fill: FC.wat, close: true }).text(x + 22, 40, a); }); f.circle(sag ? 214 : 30, 35, 20).text(sag ? 214 : 30, 40, sg(s).repeat(2), "middle", FC.vec).text(sag ? 214 : 30, 6, "X");
+      const g = sag ? 95 : 153; f.line(g, 50, g, 80).line(g - 14, 80, g + 14, 80).line(g - 9, 85, g + 9, 85).line(g - 4, 90, g + 4, 90);
+      const y = erken ? [0, 0] : [-s, -s], fmt = v => `K: ${sg(v[0])}, L: ${sg(v[1])}`, all = [[1, 1], [-1, -1], [0, 0], [1, -1], [-1, 1]].map(fmt);
+      return q(besh(fmt(y), all), { svg: f.svg(), text: `İzolyator dayaqlarda duran neytral K və L metal cisimləri bir-birinə toxunur, ${sag ? "K" : "L"} naqillə yerlə birləşdirilib. ${s > 0 ? "Müsbət" : "Mənfi"} yüklü X cismini onlara toxundurmadan yaxınlaşdırırlar (şəkil). ${erken ? "Əvvəlcə X cismini tam uzaqlaşdırırlar, sonra yerlə əlaqəni kəsirlər" : "Əvvəlcə yerlə əlaqəni kəsirlər, sonra X cismini tam uzaqlaşdırırlar"}, axırda K ilə L-i bir-birindən ayırırlar. Son yüklərinin işarələri necədir? (0 — neytral)`,
+        solution: erken ? "X yaxın olanda yerdən gələn (və ya yerə gedən) elektronlar cisimləri yükləyir. Amma X uzaqlaşanda əlaqə hələ var: artıq yük yerə qayıdır, cisimlər neytrallaşır. Sonra əlaqəni kəsmək heç nəyi dəyişmir. Tələ: əməliyyatların ardıcıllığına fikir verməmək." : `X yaxın olanda ${s > 0 ? "elektronlar yerdən cisimlərə keçir" : "elektronlar cisimlərdən yerə gedir"}. Əlaqə X yerində ikən kəsilir, ona görə bu yük cisimlərdə qalır. X uzaqlaşandan sonra yük hər iki cismə yayılır: ikisi də X ilə əks işarəli yüklənir. Tələ: torpaqlama olanda da K və L-in müxtəlif işarəli yükləndiyini düşünmək.` }); };
+
+    // 10. contact from inside a hollow conductor
+    const icindən = () => Oyun.again(() => { const a = pick([-6, -4, -2, 2, 4, 6]), b = pick([-8, -4, -2, 0, 2, 4, 8]), c = pick([-8, -4, 4, 8, 12]), y = x => x ? (x > 0 ? "+" : "−") + String(Math.abs(x)).replace(".", ",") + "q" : "0", F = v => `X: ${y(v[0])}, Y: ${y(v[1])}, Z: ${y(v[2])}`, t = a + b;
+      const o = Oyun.ae([c / 2, t, c / 2], [[(t / 2 + c) / 2, t / 2, (t / 2 + c) / 2], [0, t, c], [(a + c) / 2, b, (a + c) / 2], [(t + c) / 2, 0, (t + c) / 2]], F); if (!o || !t) return null;
+      const f = fig("İçiboş Y metal kürəsi, kiçik X və Z metal kürələri, yükləri yazılıb"), P = []; for (let g = -52; g <= 232; g += 5) P.push([50 + 58 * Math.cos(g * Math.PI / 180), 70 + 58 * Math.sin(g * Math.PI / 180)]); f.poly(P, { w: 5 }).text(50, 75, y(b)).text(50, 150, "Y"); f.circle(155, 70, 23).text(155, 75, y(a)).text(155, 111, "X").circle(225, 70, 23).text(225, 75, y(c)).text(225, 111, "Z");
+      return q(o, { svg: f.svg(), text: "X və Z eyni kiçik metal kürələrdir, Y isə kiçik dəliyi olan içiboş metal kürədir. Başlanğıc yüklər şəkildə yazılıb (q > 0), kürələr bir-birindən uzaqdır. Əvvəlcə X-i dəlikdən salıb Y-in iç səthinə toxundurur və çıxarırlar. Sonra X-i Z-ə toxundurub ayırırlar. Kürələrin son yükləri nə qədərdir?",
+        solution: `İçəridən toxunanda X ilə Y bir naqil olur, naqilin bütün yükü xarici səthə, yəni Y-ə keçir: X-də 0, Y-də ${y(a)} ilə ${y(b)} yükünün cəmi, ${y(t)} qalır. Sonra eyni X və Z kürələri Z-in ${y(c)} yükünü yarı bölür: hərəsində ${y(c / 2)}. Tələ: içəridən toxunanda da yükün bərabər bölündüyünü düşünmək.` }); });
+
+    return [elektroskop, induksiya, toxunma, kulon, saplar, istiqamet, sifir, hereket, torpaq, icindən];
   })();
   IMT.anlama = ANLAMA;
   // ==anlama-end==
