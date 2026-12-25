@@ -448,6 +448,80 @@
         solution: `Hər qüvvənin modulu eynidir: F₀ = 90·${a}·${c}/${sd}² = ${F(F0)} N. ${same ? "q_A və q_B eyni işarəlidir: hər ikisi C-ni itələyir (və ya hər ikisi çəkir), qüvvələr arasındakı bucaq 60°-dir: F = 2F₀·cos30° = F₀√3 = " + r3(F0, "√3") : "q_A və q_B əks işarəlidir: biri C-ni itələyir, o biri çəkir, qüvvələr arasındakı bucaq 120°-dir: F = 2F₀·cos60° = F₀ = " + F(F0) + " N"}. Tələlər: modulları toplamaq (${F(2 * F0)} N), bucağı səhv götürmək (${same ? "120° → " + F(F0) + " N" : "60° → " + r3(F0, "√3")}; 90° → ${r3(F0, "√2")}), qüvvələrin bir-birini ləğv etdiyini düşünmək (0).` });
     }) },
   ] };
+  // ==anlama-begin==
+  // ---- "anlama" questions (father, 25 Dec 2026; ideas of the TYT question book used at FRİTL, own texts and figures)
+  const ANLAMA = (() => {
+    const { pick, FC, fig, deyis, sira, siraYaz, besh, hokm, bendli, mixed } = Oyun.anl;
+    const q = (o, rest) => ({ ...rest, choices: o.choices, correct: o.correct, show: o.choices[o.correct] });
+    const kure = (f, x, y, r, t, ad) => { f.circle(x, y, r).text(x, y + 5, t); return ad ? f.text(x, y + r + 16, ad, "middle", FC.ink, 12) : f; };
+
+    // 1. electroscope: approach / touch
+    const elektroskop = () => { const s = pick([1, -1]), k = pick(["eyni", "əks", "neytral", "toxun"]), f = fig("Yüklü elektroskop və ona yaxınlaşdırılan çubuq"), sg = x => x > 0 ? "+" : "−";
+      f.circle(70, 70, 34).line(70, 0, 70, 62, FC.ink, 3).circle(70, -8, 12, FC.pap).line(70, 60, 56, 88, FC.vec, 2.5).line(70, 60, 84, 88, FC.vec, 2.5).poly([[45, 120], [54, 104], [86, 104], [95, 120]], { close: true, fill: FC.pap }).text(70, -3.5, sg(s), "middle", FC.vec, 14).text(48, 78, sg(s), "middle", FC.vec).text(92, 78, sg(s), "middle", FC.vec);
+      const x = k === "toxun" ? 83 : 108, y = -8; f.poly([[x, y - 11], [x + 62, y - 11], [x + 62, y + 11], [x, y + 11]], { fill: FC.pap, close: true }); f.text(x + 31, y + (k === "neytral" || k === "toxun" ? 2.8 : 4), k === "eyni" ? sg(s).repeat(4) : k === "əks" ? sg(-s).repeat(2) : "neytral", "middle", FC.ink, 11);
+      const Y = s > 0 ? "müsbət" : "mənfi", N = s > 0 ? "mənfi" : "müsbət";
+      const T = { eyni: [`Onun başlığına ${Y} yüklü çubuğu toxundurmadan yaxınlaşdırırlar`, ["artır", "dəyişmir"], `Eyniadlı yüklər itələnir: elektroskopun ${Y} yükünün bir hissəsi başlıqdan ləçəklərə keçir, ləçəklər daha çox aralanır.`],
+        əks: [`Onun başlığına zəif ${N} yüklü çubuğu toxundurmadan bir az yaxınlaşdırırlar, ləçəklər tam bağlanmır`, ["azalır", "dəyişmir"], `Müxtəlifadlı yüklər cəzb olunur: ${Y} yükün bir hissəsi ləçəklərdən başlığa toplanır, ləçəklər bir-birinə yaxınlaşır.`],
+        neytral: ["Onun başlığına neytral metal çubuğu toxundurmadan yaxınlaşdırırlar", ["azalır", "dəyişmir"], `Neytral metalda yüklər ayrılır (induksiya): başlığa yaxın ucda ${N} yük toplanır və elektroskopun yükünün bir hissəsini başlığa çəkir. Ləçəklər bir az yaxınlaşır.`],
+        toxun: ["Onun başlığına əllə tutulmayan, izolyasiya edilmiş neytral metal çubuq toxundurub götürürlər", ["azalır", "azalır"], "Yükün bir hissəsi çubuğa keçir və onunla gedir: elektroskopun yükü azalır, ləçəklər yaxınlaşır."] }[k];
+      return q(deyis(["α", "|q|"], T[1]), { svg: f.svg(), text: `Elektroskop ${Y} yüklüdür. ${T[0]}. Ləçəklər arasındakı bucaq α və elektroskopun ümumi yükünün modulu |q| necə dəyişir?`, solution: T[2] + (k === "toxun" ? "" : " Toxunma yoxdur, ona görə elektroskopun ümumi yükü dəyişmir. Tələ: yaxınlaşdırma ilə toxundurmanı qarışdırmaq.") }); };
+
+    // 2. charging by induction: separate first or take the body away first
+    const induksiya = () => { const s = pick([1, -1]), sag = Math.random() < .5, uc = Math.random() < .5, tərs = Math.random() < .25, ad = uc ? ["K", "L", "M"] : ["K", "L"], n = ad.length, f = fig(`Yüklü X cismi və bir-birinə toxunan ${ad.join(", ")} metal cisimləri`), sg = x => x > 0 ? "+" : x < 0 ? "−" : "0", x0 = 80;
+      ad.forEach((a, i) => { const x = x0 + i * 40; f.poly([[x, 20], [x + 40, 20], [x + 40, 50], [x, 50]], { fill: FC.wat, close: true }).text(x + 20, 40, a).line(x + 20, 50, x + 20, 78, FC.mut, 3); }); const X = sag ? x0 + n * 40 + 48 : 30; f.circle(X, 35, 20).text(X, 40, sg(s).repeat(2), "middle", FC.vec).text(X, 8, "X"); f.line(x0 - 70, 80, x0 + n * 40 + 70, 80, FC.mut, 2);
+      const y = ad.map((_, i) => { const yaxin = sag ? i === n - 1 : i === 0, uzaq = sag ? i === 0 : i === n - 1; return tərs ? 0 : yaxin ? -s : uzaq ? s : 0; }), fmt = v => v.map((a, i) => ad[i] + ": " + sg(a)).join(", ");
+      const all = [[-1, 1], [1, -1], [1, 1], [-1, -1], [0, 0], [1, 0], [0, 1], [-1, 0], [0, -1]].map(p => uc ? [p[0], 0, p[1]] : p).concat(uc ? [[-1, 1, -1], [1, -1, 1], [1, 1, 1], [-1, -1, -1]] : []).map(fmt);
+      return q(besh(fmt(y), all), { svg: f.svg(), text: `İzolyator dayaqlar üstündə ${n === 2 ? "iki" : "üç"} eyni neytral metal cisim bir-birinə toxunur (şəkil). Onlara ${s > 0 ? "müsbət" : "mənfi"} yüklü X cismini toxundurmadan yaxınlaşdırırlar. ${tərs ? "Əvvəlcə X cismini tam uzaqlaşdırır, sonra metal cisimləri bir-birindən ayırırlar" : "X yerində ikən metal cisimləri bir-birindən ayırır, sonra X cismini uzaqlaşdırırlar"}. Cisimlərin son yüklərinin işarələri necədir? (0 — neytral)`,
+        solution: `${tərs ? "X uzaqlaşdırılanda cisimlər hələ toxunur, ayrılmış yüklər geri qayıdıb bir-birini neytrallaşdırır. Sonra ayırmaq heç nəyi dəyişmir: hamısı neytraldır." : `X yaxın olanda elektronlar metal cisimlərin içində yerini dəyişir: X-ə yaxın cisim əks işarəli, ən uzaq cisim X ilə eyni işarəli yüklənir${uc ? ", ortadakı neytral qalır" : ""}. X yerində ikən ayırdıqda yüklər geri qayıda bilmir.`} Tələ: ${tərs ? "ayırma ilə uzaqlaşdırmanın ardıcıllığına fikir verməmək" : "yaxın cismin X ilə eyni işarəli yükləndiyini düşünmək"}.` }); };
+
+    // 3. identical spheres touched one after another
+    const toxunma = () => { let ilk, a, b, v; do { ilk = pick([[4, 0, 0], [0, 4, 0], [0, 0, 4], [4, 0, 4], [8, 0, -4], [4, -4, 0], [0, 8, 4]]); [a, b] = mixed([[0, 1], [1, 2], [0, 2]]); v = ilk.slice(); const t = ([i, j]) => { v[i] = v[j] = (v[i] + v[j]) / 2; }; t(a); t(b); } while (new Set(v).size === 1);
+      const f = fig("Üç eyni metal kürə, yükləri yazılıb"), y = x => x ? (x > 0 ? "+" : "−") + Math.abs(x) + "q" : "0"; ilk.forEach((x, i) => kure(f, 30 + i * 80, 30, 24, y(x), String(i + 1)));
+      const c = p => `${p[0] + 1}-ci ilə ${p[1] + 1}-ci`.replace("3-ci", "3-cü").replace("3-ci", "3-cü");
+      return q(sira("q", v), { svg: f.svg(), text: `Üç eyni metal kürənin yükləri şəkildə göstərilib (q > 0). Əvvəlcə ${c(a)} kürəni bir-birinə toxundurub ayırırlar, sonra ${c(b)} kürəni toxundurub ayırırlar. Son yükləri (işarəsi nəzərə alınmaqla) müqayisə et.`,
+        solution: `Eyni kürələr toxunanda ümumi yük yarıya bölünür. Son yüklər: q₁ = ${y(v[0])}, q₂ = ${y(v[1])}, q₃ = ${y(v[2])}. Deməli ${siraYaz("q", v)}. Tələ: iki toxunuşu bir anda olmuş kimi hesablayıb yükü üç yerə bölmək.` }); };
+
+    // 4. which actions change the size of the force
+    const kulon = () => { const f = fig("Bir-birindən r məsafədə iki nöqtəvi yük"); f.circle(30, 30, 16).text(30, 35, "q₁", "middle", FC.ink, 12).circle(170, 30, 16).text(170, 35, "q₂", "middle", FC.ink, 12).dash(46, 30, 154, 30).dim(30, 62, 170, 62).text(100, 56, "r");
+      const o = hokm([["hər iki yükü 2 dəfə, məsafəni də 2 dəfə artırmaq", false, "4 dəfə artır, 4 dəfə azalır."], ["yüklərdən birini 4 dəfə, məsafəni 2 dəfə artırmaq", false, "4 dəfə artır, 4 dəfə azalır."], ["yalnız bir yükün işarəsini dəyişmək", false, "istiqamət dəyişir, modul eyni qalır."], ["hər iki yükün işarəsini dəyişmək", false, "nə modul, nə də istiqamət dəyişir."],
+        ["yükləri həmin məsafədə saxlayıb havadan yağa keçirmək", true, "mühitdə qüvvə ε dəfə azalır."], ["yüklərdən birini 2 dəfə, məsafəni də 2 dəfə azaltmaq", true, "2 dəfə azalır, 4 dəfə artır: nəticədə 2 dəfə artır."], ["hər iki yükü 2 dəfə azaldıb məsafəni saxlamaq", true, "4 dəfə azalır."], ["yalnız məsafəni 2 dəfə artırmaq", true, "4 dəfə azalır."]]);
+      return q(o, { svg: f.svg(), text: bendli("İki nöqtəvi yük havada bir-birinə elektrik qüvvəsi ilə təsir edir. Hər dəfə başlanğıc vəziyyətdən yalnız bir əməliyyat edilir:", o.bend, "Bunlardan hansılar qüvvənin modulunu dəyişir?"), solution: "F = k|q₁q₂|/(εr²). " + o.niye.replace(/doğrudur/g, "dəyişir").replace(/yanlışdır/g, "dəyişmir") }); };
+
+    // 5. two charged balls on threads at different angles
+    const saplar = () => { const sol = Math.random() < .5, cəzb = Math.random() < .4, f = fig("İki kiçik yüklü kürə saplardan asılıb, meyl bucaqları fərqlidir"), a = sol ? 22 : 40, b = sol ? 40 : 22, H = 112, t = d => Math.tan(d * Math.PI / 180) * H, z = cəzb ? -1 : 1, xa = cəzb ? 0 : 80, xb = cəzb ? 200 : 110;
+      f.line(-40, 0, cəzb ? 240 : 230, 0, FC.ink, 4); [[xa, -z * t(a), "1", "α₁", -z], [xb, z * t(b), "2", "α₂", z]].forEach(([x, d, n, al, side]) => { f.dash(x, 2, x, 104).line(x, 1, x + d, H, FC.ink, 1.5).circle(x + d, H, 12).text(x + d, H + 4.5, n, "middle", FC.ink, 12).text(x + d * .39, 92, al, "middle", FC.ink, 12); });
+      const az = sol ? 1 : 2, bö = sol ? 2 : 1, c = n => n + "-ci";
+      const o = hokm([[cəzb ? "Kürələrin yükləri müxtəlifadlıdır." : "Kürələrin yükləri eyniadlıdır.", true, cəzb ? "kürələr cəzb olunur." : "kürələr itələnir."], [`${c(az)} kürənin kütləsi daha böyükdür.`, true, `tgα = F/mg, F eynidir: α₁ ${sol ? "<" : ">"} α₂, kiçik bucaq böyük kütlə deməkdir.`], ["Kürələrə təsir edən elektrik qüvvələrinin modulları bərabərdir.", true, "Nyutonun üçüncü qanunu."],
+        [`${c(bö)} kürənin yükünün modulu daha böyükdür.`, false, "hər iki kürəyə eyni qüvvə təsir edir, bucaqlardan yüklərin hansının böyük olduğunu bilmək olmur."], [`${c(bö)} kürəyə təsir edən elektrik qüvvəsi daha böyükdür.`, false, "qüvvələrin modulları bərabərdir."], [`${c(bö)} kürənin kütləsi daha böyükdür.`, false, "böyük bucaq kiçik kütlə deməkdir."]]);
+      return q(o, { svg: f.svg(), text: bendli(`Yüklü iki kiçik kürə izolyator saplardan asılıb və eyni hündürlükdə sükunətdədir (sapların uzunluğu fərqlidir). Sapların şaquldan meyl bucaqları: α₁ ${sol ? "<" : ">"} α₂.`, o.bend, "Bu fikirlərdən hansılar mütləq doğrudur?"), solution: o.niye }); };
+
+    // 6. direction of the field at three points of the line
+    const istiqamet = () => { const [s1, s2] = pick([[1, -1], [-1, 1], [1, 1], [-1, -1]]), f = fig("Bir düz xətt üzərində iki yük və A, B, C nöqtələri"), sg = x => x > 0 ? "+q" : "−q"; f.dash(0, 30, 280, 30); f.circle(80, 30, 18).text(80, 35, sg(s1), "middle", FC.vec).circle(200, 30, 18).text(200, 35, sg(s2), "middle", FC.vec);
+      const P = [["A", 25], ["B", 122], ["C", 255]]; P.forEach(([a, x]) => f.circle(x, 30, 3.5, FC.ink, FC.ink, 0).text(x, 18, a));
+      const E = x => s1 * Math.sign(x - 80) / (x - 80) ** 2 + s2 * Math.sign(x - 200) / (x - 200) ** 2, y = P.map(p => E(p[1]) > 0), fmt = v => v.map((r, i) => "ABC"[i] + " — " + (r ? "sağa" : "sola")).join(", "), all = []; for (let i = 0; i < 8; i++) all.push(fmt([!!(i & 4), !!(i & 2), !!(i & 1)]));
+      return q(besh(fmt(y), all), { svg: f.svg(), text: "Modulları bərabər olan iki nöqtəvi yük şəkildə göstərilib. B nöqtəsi soldakı yükə daha yaxındır. A, B və C nöqtələrində yekun elektrik sahəsinin intensivliyi hansı tərəfə yönəlib?",
+        solution: `Müsbət yükün sahəsi yükdən kənara, mənfi yükünki yükə doğru yönəlir; yaxındakı yükün sahəsi daha güclüdür. A və B nöqtələrinə soldakı yük, C nöqtəsinə sağdakı yük daha yaxındır${s1 !== s2 ? " (B nöqtəsində hər iki sahə eyni tərəfə yönəlib)" : ""}. Nəticə: ${fmt(y)}. Tələ: yalnız bir yükün sahəsinə baxmaq və ya mənfi yükün sahəsinin istiqamətini səhv götürmək.` }); };
+
+    // 7. where the field can be zero
+    const sifir = () => { const eyni = Math.random() < .5, m = pick(eyni ? [-1, 0, 1] : [-1, 1]), s = pick([1, -1]), sg = x => x > 0 ? "+" : "−", a = m < 0 ? "q" : m > 0 ? "4q" : "q", b = m < 0 ? "4q" : "q", f = fig("İki nöqtəvi yük və xəttin üç hissəsi: I, II, III"); f.dash(0, 30, 280, 30).circle(80, 30, 21).text(80, 34.5, sg(s) + a, "middle", FC.vec, 12).circle(200, 30, 21).text(200, 34.5, sg(eyni ? s : -s) + b, "middle", FC.vec, 12).text(30, 20, "I").text(140, 20, "II").text(250, 20, "III").text(80, 70, "1").text(200, 70, "2");
+      const V = ["I hissədə", "II hissədə, 1-ci yükə yaxın", "II hissədə, tam ortada", "II hissədə, 2-ci yükə yaxın", "III hissədə"], d = eyni ? V[m < 0 ? 1 : m > 0 ? 3 : 2] : V[m < 0 ? 0 : 4];
+      return q(besh(d, V), { svg: f.svg(), text: "Yüklər bir düz xətt üzərində bərkidilib (şəkil; I hissə — 1-ci yükdən solda, II — yüklərin arasında, III — 2-ci yükdən sağda). Bu xəttin harasında yekun elektrik sahəsinin intensivliyi sıfırdır? (Sonsuzluq nəzərə alınmır.)",
+        solution: `İki sahə bir-birini yalnız əks istiqamətli olanda söndürə bilər: ${eyni ? "eyniadlı yüklər üçün bu, yüklərin arasıdır" : "müxtəlifadlı yüklər üçün bu, yüklərin arasında yox, xaricindədir"}. ${m === 0 ? "Yüklər bərabərdir, ona görə nöqtə tam ortadadır." : `Modulların da bərabər olması üçün nöqtə kiçik yükə daha yaxın olmalıdır: ${d}.`} Tələ: ${eyni ? "nöqtəni böyük yükün yanında axtarmaq" : "nöqtəni yüklərin arasında axtarmaq"}.` }); };
+
+    // 8. motion of a charged particle: speed and acceleration
+    const hereket = () => { const k = pick(["bircins", "əks", "itələ", "cəzb"]), f = fig("Yüklü zərrəciyin elektrik sahəsində hərəkəti"), p = (x, y, t) => f.circle(x, y, 11).text(x, y + 4.5, t, "middle", FC.vec, 13);
+      if (k === "bircins" || k === "əks") { [10, 40, 70].forEach(y => f.arrow(0, y, 170, y, FC.mut)); f.text(180, 44, "E", "start"); if (k === "bircins") p(40, 55, "+"); else { p(130, 55, "+"); f.arrow(118, 55, 80, 55).text(98, 86, "v", "middle", FC.vec); } }
+      else { f.circle(30, 40, 20).text(30, 46, "+Q").dash(50, 40, 190, 40); if (k === "itələ") { p(75, 40, "+"); } else p(170, 40, "−"); }
+      const T = { bircins: ["Müsbət yüklü zərrəcik bircins elektrik sahəsində sükunətdən buraxılır.", ["artır", "dəyişmir"], "Bircins sahədə F = qE sabitdir, ona görə təcil dəyişmir, sürət isə bərabər artır. Tələ: sürət artırsa, təcilin də artdığını düşünmək."],
+        əks: ["Müsbət yüklü zərrəcik bircins elektrik sahəsində sahənin əksinə hərəkət edir. Dayanana qədərki hərəkətə baxırıq.", ["azalır", "dəyişmir"], "Qüvvə sahə boyunca, yəni hərəkətin əksinə yönəlib: zərrəcik yavaşıyır. F = qE sabitdir, təcilin modulu dəyişmir."],
+        itələ: ["Bərkidilmiş +Q yükünün yanından müsbət yüklü kiçik zərrəcik sükunətdən buraxılır.", ["artır", "azalır"], "Zərrəcik itələnib uzaqlaşır: qüvvə hərəkət istiqamətindədir, sürət artır. Məsafə artdıqca F = kQq/r² kiçilir, təcil azalır."],
+        cəzb: ["Bərkidilmiş +Q yükündən aralıda mənfi yüklü kiçik zərrəcik sükunətdən buraxılır. Toxunana qədərki hərəkətə baxırıq.", ["artır", "artır"], "Zərrəcik cəzb olunub yaxınlaşır: sürət artır. Məsafə azaldıqca F = kQq/r² böyüyür, təcil də artır."] }[k];
+      return q(deyis(["v", "a"], T[1]), { svg: f.svg(), text: `${T[0]} Sürətin modulu v və təcilin modulu a zamanla necə dəyişir? (Ağırlıq qüvvəsi və müqavimət nəzərə alınmır.)`, solution: T[2] }); };
+
+    return [elektroskop, induksiya, toxunma, kulon, saplar, istiqamet, sifir, hereket];
+  })();
+  IMT.anlama = ANLAMA;
+  // ==anlama-end==
   levels.push(Oyun.imtLevel(IMT));
   window.__imtahan = IMT;
 

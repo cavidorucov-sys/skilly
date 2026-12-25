@@ -409,6 +409,77 @@ const CK = (() => {
         solution: `R ∝ l: qövslərin müqaviməti ${F(Rr * al)} Ω və ${F(Rr * (1 - al))} Ω. Onlar A və B arasında paraleldir: R = ${F(Rr * al)}·${F(Rr * (1 - al))}/${Rr} = ${F(right)} Ω. Tələ: yalnız qısa qövsü götürmək (${F(Rr * al)} Ω).` });
     }) },
   ] };
+  // ==anlama-begin==
+  // ---- "anlama" questions (father, 25 Dec 2026; ideas of the TYT question book used at FRİTL, own texts and figures)
+  const ANLAMA = (() => {
+    const { pick, FC, fig, deyis, sira, siraYaz, besh, hokm, bendli, mixed } = Oyun.anl;
+    const q = (o, rest) => ({ ...rest, choices: o.choices, correct: o.correct, show: o.choices[o.correct] });
+    const tel = (f, x, y, L, S) => { const r = 5 * Math.sqrt(S); return f.poly([[x, y - r], [x + L * 34, y - r], [x + L * 34, y + r], [x, y + r]], { fill: FC.wat, close: true }); };
+    const say = n => (n > 1 ? n : "");
+
+    // 1. rheostat in series
+    const reostat = () => { const art = Math.random() < .5, vR = Math.random() < .5, f = fig("Mənbə, ampermetr, rezistor və reostat ardıcıl qoşulub, voltmetr biri ilə paraleldir"); f.poly([[0, 40], [220, 40], [220, 120], [0, 120]], { close: true }).rez(70, 40, "R₀", 21).reostat(155, 40, "R").cihaz(50, 120, "A").menbe(130, 120);
+      vR ? f.poly([[40, 40], [40, 0], [100, 0], [100, 40]]).cihaz(70, 0, "V") : f.poly([[125, 40], [125, -10], [195, -10], [195, 40]]).cihaz(160, -10, "V");
+      return q(deyis(["I", "U"], [art ? "azalır" : "artır", vR === art ? "azalır" : "artır"]), { svg: f.svg(), text: `Reostatın müqavimətini ${art ? "artırırlar" : "azaldırlar"}. Ampermetrin göstərişi I və ${vR ? "R₀ rezistoruna" : "reostata"} paralel qoşulmuş voltmetrin göstərişi U necə dəyişir? (Cihazlar və mənbə idealdır.)`,
+        solution: `Ümumi müqavimət ${art ? "artır, cərəyan azalır" : "azalır, cərəyan artır"}. R₀-da gərginlik U₀ = I·R₀ cərəyanla birlikdə ${art ? "azalır" : "artır"}; reostatda isə qalan gərginlik U − U₀ ${art ? "artır" : "azalır"}. Tələ: cərəyan ${art ? "azalırsa, bütün gərginliklərin azaldığını" : "artırsa, bütün gərginliklərin artdığını"} düşünmək.` }); };
+
+    // 2. a switch closes a parallel branch
+    const acarP = () => { const bag = Math.random() < .5, v1 = Math.random() < .5, f = fig("R₁ rezistoru ardıcıl, R₂ və açarlı R₃ qolları paralel qoşulub"); f.poly([[130, 40], [0, 40], [0, 130], [250, 130], [250, 40], [225, 40]]).poly([[130, 15], [225, 15], [225, 70], [130, 70]], { close: true }).rez(62, 40, "R₁", 21).rez(177, 15, "R₂").rez(158, 70, "R₃", 21).cihaz(60, 130, "A").menbe(150, 130);
+      bag ? f.acar(202, 70) : f.circle(190, 70, 2.5, FC.ink).circle(214, 70, 2.5, FC.ink).text(202, 62, "K", "middle", FC.vec, 12); v1 ? f.poly([[32, 40], [32, 5], [92, 5], [92, 40]]).cihaz(62, 5, "V") : f.poly([[142, 15], [142, -26], [212, -26], [212, 15]]).cihaz(177, -26, "V");
+      return q(deyis(["I", "U"], [bag ? "artır" : "azalır", v1 === bag ? "artır" : "azalır"]), { svg: f.svg(), text: `K açarı ${bag ? "açıqdır, onu bağlayırlar" : "bağlıdır, onu açırlar"}. Ampermetrin göstərişi I və ${v1 ? "R₁" : "R₂"} rezistoruna qoşulmuş voltmetrin göstərişi U necə dəyişir? (Cihazlar və mənbə idealdır.)`,
+        solution: `${bag ? "R₃ paralel qoşulur, ümumi müqavimət azalır, ümumi cərəyan artır" : "R₃ dövrədən çıxır, ümumi müqavimət artır, ümumi cərəyan azalır"}. R₁-də gərginlik I·R₁ ${bag ? "artır, ona görə paralel hissəyə az qalır" : "azalır, ona görə R₂-yə çox qalır"}. Tələ: yeni qol qoşulanda müqavimətin artdığını düşünmək.` }); };
+
+    // 3. a switch short-circuits a resistor
+    const qisa = () => { const v1 = Math.random() < .5, f = fig("R₁ və R₂ ardıcıl qoşulub, R₂-yə paralel açar var"); f.poly([[0, 40], [220, 40], [220, 120], [0, 120]], { close: true }).rez(60, 40, "R₁", 21).rez(155, 40, "R₂", 21).poly([[125, 40], [125, 5], [185, 5], [185, 40]]).acar(155, 5).cihaz(50, 120, "A").menbe(130, 120); v1 ? f.poly([[30, 40], [30, 2], [90, 2], [90, 40]]).cihaz(60, 2, "V") : f.poly([[132, 40], [132, 84], [178, 84], [178, 40]]).cihaz(155, 84, "V");
+      return q(deyis(["I", "U"], ["artır", v1 ? "artır" : "azalır"]), { svg: f.svg(), text: `Açıq olan K açarını bağlayırlar. Ampermetrin göstərişi I və ${v1 ? "R₁" : "R₂"} rezistoruna qoşulmuş voltmetrin göstərişi U necə dəyişir? (Cihazlar və mənbə idealdır, açarın müqaviməti yoxdur.)`,
+        solution: `Bağlı açar R₂-ni qısa qapayır: cərəyan R₂-dən yox, açardan keçir. Ümumi müqavimət azalır, I artır. R₂-də gərginlik sıfır olur, mənbənin bütün gərginliyi R₁-ə düşür.` }); };
+
+    // 4. the same resistors, three circuits
+    const ucDovre = () => { const POOL = [[1], [2], [3], [1, 1], [2, 1], [1, 1, 1], [2, 2]], G = c => c.reduce((s, k) => s + 1 / k, 0); let c, v; do { c = mixed(POOL).slice(0, 3); v = c.map(G); } while (new Set(v.map(x => x.toFixed(4))).size === 1);
+      const R = Math.random() < .4, f = fig("Eyni rezistorlardan qurulmuş üç dövrə"); let x = 0; c.forEach((qol, i) => { const w = Math.max(...qol) * 58, h0 = 28 * (qol.length - 1); qol.forEach((k, j) => { const y = 30 + j * 28; f.line(x, y, x + w, y); for (let n = 0; n < k; n++) f.rez(x + w * (n + .5) / k, y); }); f.poly([[x, 30], [x, 126], [x + w, 126], [x + w, 30]]).menbe(x + w / 2 - 8, 126, "U").text(x + w / 2, 162, String(i + 1)); x += w + 34; });
+      const S = R ? "R" : "I", val = R ? v.map(g => 1 / g) : v;
+      return q(sira(S, val), { svg: f.svg(), text: `Bütün rezistorlar eynidir, mənbələr də eynidir və idealdır. Dövrələrin ${R ? "ümumi müqavimətlərini" : "mənbədən keçən cərəyanlarını"} müqayisə et.`,
+        solution: `Ümumi müqavimətlər (bir rezistor R): ${c.map((qol, i) => `R₍${i + 1}₎`.replace("₍1₎", "₁").replace("₍2₎", "₂").replace("₍3₎", "₃") + " = " + { "1": "R", "2": "2R", "3": "3R", "1,1": "R/2", "2,1": "2R/3", "1,1,1": "R/3", "2,2": "R" }[qol.join()]).join(", ")}. ${R ? "" : "I = U/R: müqavimət kiçik olan dövrədə cərəyan böyükdür. "}${siraYaz(S, val)}. Tələ: rezistorların sayı çox olan dövrədə müqaviməti həmişə böyük saymaq.` }); };
+
+    // 5. wires of different length and thickness
+    const teller = () => { let w, v; do { w = [0, 0, 0].map(() => [pick([1, 2, 3]), pick([1, 2, 4])]); v = w.map(([l, s]) => l / s); } while (new Set(w.map(String)).size < 3 || new Set(v).size === 1); const f = fig("Eyni materialdan üç silindrik naqil, uzunluqları və en kəsikləri yazılıb");
+      w.forEach(([l, s], i) => { const y = 20 + i * 48; f.text(-14, y + 5, String(i + 1)); tel(f, 0, y, l, s).text(l * 34 + 12, y + 5, `${say(l)}L, ${say(s)}S`, "start", FC.ink, 12); });
+      return q(sira("R", v), { svg: f.svg(), text: "Eyni materialdan üç naqilin uzunluğu və en kəsiyinin sahəsi şəkildə yazılıb. Naqillərin müqavimətlərini müqayisə et.",
+        solution: `R = ρL/S: naqil uzun və nazikdirsə, müqaviməti böyükdür. Nisbətlər L/S: ${w.map(([l, s], i) => `${i + 1}) ${l}/${s}`).join(", ")}. ${siraYaz("R", v)}. Tələ: yalnız uzunluğa və ya yalnız qalınlığa baxmaq.` }); };
+
+    // 6. what is done to a wire
+    const naqil = () => { const T = pick([["Naqili dartıb uzadırlar, həcmi dəyişmir", ["artır", "dəyişmir"], "Uzunluq artır, en kəsiyi kiçilir: R = ρL/S iki səbəbdən artır.", 1], ["Naqili ortadan iki qat edib yarılarını yan-yana sıxırlar; bir kontakt qatlanma yerində, o biri kontakt birləşdirilmiş açıq uclardadır", ["azalır", "dəyişmir"], "Uzunluq 2 dəfə azalır, en kəsiyi 2 dəfə artır: müqavimət 4 dəfə azalır.", 0], ["Naqilin yarısını kəsib atırlar", ["azalır", "dəyişmir"], "Uzunluq 2 dəfə azalır, müqavimət də 2 dəfə azalır.", 0], ["Metal naqili qızdırırlar (ölçülərinin dəyişmədiyi qəbul edilir)", ["artır", "artır"], "Metalın xüsusi müqaviməti temperaturla artır, ona görə R = ρL/S də artır.", 2]]);
+      const f = fig("Bircins silindrik naqil: uzunluğu L, en kəsiyinin sahəsi S"); tel(f, 0, 20, 5, 2.5).text(85, 2, "R, ρ").dim(0, 46, 170, 46).text(85, 62, "L", "middle", FC.mut).text(182, 25, "S", "start", FC.mut);
+      return q(deyis(["R", "ρ"], T[1]), { svg: f.svg(), text: `Bircins metal naqilin müqaviməti R, materialının xüsusi müqaviməti ρ-dur. ${T[0]}. R və ρ necə dəyişir?`, solution: T[2] + (T[3] === 2 ? "" : " Xüsusi müqavimət materialın xassəsidir, naqilin ölçülərindən asılı deyil.") }); };
+
+    // 7. I–U graph
+    const qrafik = () => { const k = mixed([.35, .75, 1.5]), S = Math.random() < .5, f = fig("Üç naqil üçün cərəyan şiddətinin gərginlikdən asılılıq qrafiki"); f.arrow(0, 120, 150, 120, FC.ink).arrow(0, 120, 0, 0, FC.ink).text(-10, 6, "I", "end").text(150, 136, "U"); k.forEach((m, i) => { const x = Math.min(125, 100 / m), y = 120 - x * m; f.line(0, 120, x, y, FC.vec, 2.5).text(x + 8, y + 4, String(i + 1), "start"); });
+      const v = S ? k : k.map(m => 1 / m), A = S ? "S" : "R";
+      return q(sira(A, v), { svg: f.svg(), text: `Qrafikdə üç naqil üçün cərəyan şiddətinin gərginlikdən asılılığı göstərilib. ${S ? "Naqillərin materialı və uzunluğu eynidir. Onların en kəsiklərinin sahələrini" : "Naqillərin müqavimətlərini"} müqayisə et.`,
+        solution: `Eyni gərginlikdə cərəyan böyük olan naqilin müqaviməti kiçikdir: R = U/I. Şaquli oxda I olduğu üçün dik xətt kiçik müqavimət deməkdir. ${S ? "R = ρL/S: müqaviməti kiçik olan naqil qalındır. " : ""}${siraYaz(A, v)}. Tələ: dik xətti böyük müqavimət saymaq (bu, U–I qrafikində düzgün olardı).` }); };
+
+    // 8. currents and voltages in a mixed circuit
+    const qarisiq = () => { const U = Math.random() < .5; let r, I, V; do { r = [0, 0, 0].map(() => pick([1, 2, 3])); const p = r[1] * r[2] / (r[1] + r[2]); I = [1, p / r[1], p / r[2]]; V = [r[0], p, p]; } while (r[1] === r[2] && r[0] === r[1] && Math.random() < .6);
+      const f = fig("R₁ rezistoru ardıcıl, R₂ və R₃ paralel qoşulub"), t = i => `${i + 1}) ${say(r[i])}R`; f.poly([[120, 40], [0, 40], [0, 120], [225, 120], [225, 40], [205, 40]]).poly([[120, 15], [205, 15], [205, 65], [120, 65]], { close: true }).rez(60, 40, t(0), -16).rez(162, 15, t(1), -16).rez(162, 65, t(2), -16).menbe(110, 120);
+      const v = U ? V : I, A = U ? "U" : "I";
+      return q(sira(A, v), { svg: f.svg(), text: `Sxemdə rezistorların nömrələri və müqavimətləri yazılıb. ${U ? "Rezistorlardakı gərginlikləri" : "Rezistorlardan keçən cərəyanları"} müqayisə et.`,
+        solution: U ? `Paralel rezistorlarda gərginlik eynidir: U₂ = U₃. Onların birgə müqaviməti ${+(V[1]).toFixed(2)}R`.replace(".", ",") + `, 1-cininki ${say(r[0])}R-dir; ardıcıl hissələrdən böyük müqavimətə böyük gərginlik düşür. ${siraYaz(A, v)}. Tələ: gərginliyi hər rezistorun öz müqavimətinə görə müqayisə etmək.`
+          : `Bütün cərəyan 1-ci rezistordan keçir, sonra qollara bölünür: I₁ = I₂ + I₃, yəni I₁ ən böyükdür. Paralel qollarda müqaviməti kiçik olandan böyük cərəyan keçir. ${siraYaz(A, v)}. Tələ: cərəyanı yalnız rezistorun müqavimətinə görə müqayisə etmək.` }); };
+
+    // 9. a voltmeter connected in series
+    const sehvQosma = () => { const f = fig("İdeal voltmetr rezistorla ardıcıl qoşulub"); f.poly([[0, 30], [190, 30], [190, 105], [0, 105]], { close: true }).rez(55, 30, "R").cihaz(135, 30, "V").menbe(90, 105);
+      const o = hokm([["Dövrədə cərəyan sıfırdır.", true, "ideal voltmetrin müqaviməti sonsuz böyükdür."], ["Voltmetr mənbənin gərginliyini göstərir.", true, "cərəyan yoxdur, R-də gərginlik sıfırdır, bütün gərginlik voltmetrə düşür."], ["Rezistordakı gərginlik mənbənin gərginliyinə bərabərdir.", false, "I = 0 olduğu üçün IR = 0."], ["Rezistordan U/R cərəyanı keçir.", false, "voltmetr cərəyan buraxmır."], ["R müqavimətini 2 dəfə artırsaq, voltmetrin göstərişi dəyişməz.", true, "cərəyan yenə sıfırdır."], ["Voltmetrin yerinə ideal ampermetr qoyulsa, o, U/R cərəyanını göstərər.", true, "ampermetrin müqaviməti sıfırdır."], ["Voltmetr sıfır göstərir.", false, "mənbənin gərginliyini göstərir."]]);
+      return q(o, { svg: f.svg(), text: bendli("Şagird ideal voltmetri səhvən R rezistoru ilə ardıcıl qoşub (şəkil). Mənbə idealdır, gərginliyi U-dur.", o.bend, "Bu fikirlərdən hansılar doğrudur?"), solution: o.niye }); };
+
+    // 10. one more resistor in parallel with an ideal source
+    const elave = () => { const f = fig("İdeal mənbəyə iki paralel rezistor qoşulub, ikincinin qolunda açar var"), ümumi = Math.random() < .5; f.poly([[0, 20], [190, 20], [190, 130], [0, 130]], { close: true }).line(0, 72, 190, 72).rez(120, 20, "R₁", 21).rez(120, 72, "R₂", 21).acar(60, 72).menbe(120, 130); if (ümumi) f.cihaz(50, 130, "A"); else f.cihaz(50, 20, "A");
+      return q(deyis(["R", "I"], ["azalır", ümumi ? "artır" : "dəyişmir"]), { svg: f.svg(), text: "Açıq olan K açarını bağlayırlar. Dövrənin ümumi müqaviməti R və ampermetrin göstərişi I necə dəyişir? (Ampermetr və mənbə idealdır.)",
+        solution: `R₂ paralel qoşulur, ümumi müqavimət azalır. ${ümumi ? "Ampermetr ümumi cərəyanı ölçür: I = U/R artır." : "Ampermetr yalnız R₁-in cərəyanını ölçür: mənbə ideal olduğu üçün R₁-də gərginlik U qalır, I₁ = U/R₁ dəyişmir."} Tələ: ampermetrin hansı hissədə durduğuna baxmamaq.` }); };
+
+    return [reostat, acarP, qisa, ucDovre, teller, naqil, qrafik, qarisiq, sehvQosma, elave];
+  })();
+  IMT.anlama = ANLAMA;
+  // ==anlama-end==
   levels.push(Oyun.imtLevel(IMT));
   window.__imtahan = IMT;
 

@@ -537,6 +537,107 @@
     OLD[8],
     OLD[9],
   ] };
+  // ==anlama-begin==
+  // ---- "anlama" questions (father, 25 Dec 2026; ideas of the TYT question book used at FRİTL, own texts and figures)
+  const ANLAMA = (() => {
+    const { pick, FC, fig, deyis, sira, siraYaz, besh, hokm, bendli, mixed } = Oyun.anl;
+    const q = (o, rest) => ({ ...rest, choices: o.choices, correct: o.correct, show: o.choices[o.correct] });
+    // open vessel x…x+w standing on y, water level at yw
+    const qab = (f, x, w, y, yt, yw, fill = FC.wat) => f.poly([[x, y], [x + w, y], [x + w, yw], [x, yw]], { fill, w: 0, close: true }).line(x, yw, x + w, yw, FC.acc).poly([[x, yt], [x, y], [x + w, y], [x + w, yt]]);
+    const blok = (f, x, y, w, hh, t = "") => { f.poly([[x, y], [x + w, y], [x + w, y + hh], [x, y + hh]], { fill: FC.pap, close: true }); return t ? f.text(x + w / 2, y + hh / 2 + 4.5, t, "middle", FC.ink, 12) : f; };
+    const tavan = (f, a, b, y) => f.line(a, y, b, y, FC.ink, 4), ip = (f, x, a, b) => f.line(x, a, x, b, FC.vec, 1.8);
+
+    // 1. three bodies: floating, suspended, on the bottom
+    const uc = () => { const st = mixed(["üz", "as", "dib"]), kut = Math.random() < .5, S = pick(kut ? ["F", "V", "ρ"] : ["F", "m", "ρ"]), f = fig("Suda üç cisim: biri səthdə üzür, biri suyun içində asılı qalır, biri dibdədir");
+      qab(f, 0, 230, 140, 25, 50); st.forEach((s, i) => { const x = 45 + 70 * i, y = s === "üz" ? 50 : s === "as" ? 90 : 124; f.circle(x, y, 15).text(x, y + 5, String(i + 1)); });
+      const R = { üz: 1, as: 2, dib: 3 }, v = st.map(s => S === "ρ" || S === "m" ? R[s] : S === "V" ? 4 - R[s] : kut ? (s === "dib" ? 1 : 2) : (s === "üz" ? 1 : 2));
+      const nə = { F: "Cisimlərə təsir edən Arximed qüvvələrini", V: "Cisimlərin həcmlərini", m: "Cisimlərin kütlələrini", ρ: "Cisimlərin sıxlıqlarını" }[S];
+      return q(sira(S, v), { svg: f.svg(), text: `${kut ? "Kütlələri" : "Həcmləri"} eyni olan üç bircins cisim suda sükunətdədir: biri səthdə üzür, biri suyun içində (dibə toxunmadan) qalır, biri dibə batıb, amma altına su keçir (şəkildə ölçülər şərtidir). ${nə} müqayisə et.`,
+        solution: `Üzən cismin sıxlığı suyunkundan kiçik, asılı qalanınkı suyunkuna bərabər, batanınkı böyükdür. ${S === "ρ" ? "" : S === "m" ? "Həcmlər eynidirsə, m = ρV ən sıx cisimdə ən böyükdür." : S === "V" ? "Kütlələr eynidirsə, V = m/ρ ən sıx cisimdə ən kiçikdir." : kut ? "Üzən və asılı qalan cisimdə Arximed qüvvəsi ağırlıq qüvvəsinə bərabərdir (kütlələr eynidir), batan cisimdə isə ondan kiçikdir." : "Asılı qalan və batan cisim tam sudadır, itələnən suyun həcmi eynidir. Üzən cisim yalnız qismən batıb, ona təsir edən qüvvə ən kiçikdir."} ${siraYaz(S, v)}. Tələ: dərində olan cismə daha böyük Arximed qüvvəsi təsir etdiyini düşünmək.` }); };
+
+    // 2. the liquid under a floating body changes
+    const maye = () => { const cox = Math.random() < .5, f = fig("Blok mayenin səthində üzür"); qab(f, 0, 130, 110, 15, 45); blok(f, 40, 28, 50, 38);
+      return q(deyis(["V", "F"], [cox ? "azalır" : "artır", "dəyişmir"]), { svg: f.svg(), text: `Blok suda üzür. ${cox ? "Suya duz atıb həll edirlər, mayenin sıxlığı artır" : "Suya onunla qarışan, sıxlığı daha kiçik olan maye (spirt) əlavə edib qarışdırırlar; blok yenə üzür"}. Blokun mayedə olan hissəsinin həcmi V və ona təsir edən Arximed qüvvəsi F necə dəyişir?`,
+        solution: `Blok əvvəl də, sonra da üzür: F = mg, qüvvə dəyişmir. F = ρ_maye·g·V olduğu üçün mayenin sıxlığı ${cox ? "artanda batan həcm azalır" : "azalanda batan həcm artır"}. Tələ: sıxlıq dəyişdi deyə Arximed qüvvəsinin də dəyişdiyini düşünmək.` }); };
+
+    // 3. ice melts
+    const buz = () => { const k = pick(["sadə", "daş", "alt", "üst"]), f = fig("Tərəzinin üstündəki stəkanda su və buz"); if (k === "üst") tavan(f, 30, 100, -28);
+      qab(f, 0, 130, 110, 5, 45); if (k === "üst") { ip(f, 65, -26, 30); blok(f, 42, 30, 46, 34, "buz"); } else if (k === "alt") { ip(f, 65, 88, 110); blok(f, 42, 54, 46, 34, "buz"); } else { blok(f, 38, 39, 54, 46, k === "daş" ? "" : "buz"); if (k === "daş") f.circle(65, 74, 7, FC.mut).text(65, 55, "buz", "middle", FC.ink, 12); }
+      f.poly([[-8, 113], [138, 113], [138, 133], [-8, 133]], { fill: FC.pap, close: true }).text(65, 127, "tərəzi", "middle", FC.mut, 11);
+      const T = { sadə: ["Suyun səthində buz parçası üzür.", ["dəyişmir", "dəyişmir"], "Üzən buz öz kütləsi qədər su itələyir; əriyəndə məhz o qədər su əmələ gəlir. Səviyyə dəyişmir, kütlə də dəyişmir."],
+        daş: ["İçində daş olan buz parçası suda üzür. Buz əriyəndən sonra daş dibə batır.", ["azalır", "dəyişmir"], "Buzun içində daş öz kütləsi qədər su itələyirdi, dibdə isə yalnız öz həcmi qədər itələyir. Daş sudan sıxdır, ona görə səviyyə düşür. Ümumi kütlə dəyişmir."],
+        alt: ["Buz parçası stəkanın dibinə nazik iplə bağlanıb və tam suyun içindədir, ip dartılıb.", ["azalır", "dəyişmir"], "Tam batmış buz öz həcmi qədər su itələyir. Buz əriyəndə suyun həcmi buzun həcmindən kiçik olur, səviyyə düşür. Ümumi kütlə dəyişmir."],
+        üst: ["Buz parçası tavandan nazik iplə asılıb və qismən suya batıb, ip dartılıb.", ["artır", "artır"], "İp buzun çəkisinin bir hissəsini saxlayır: buz öz kütləsindən az su itələyir. Əriyəndə bütün kütləsi suya keçir, səviyyə qalxır. İp daha heç nə saxlamır, tərəzinin göstərişi də artır."] }[k];
+      return q(deyis(["h", "P"], T[1]), { svg: f.svg(), text: `Tərəzinin üstündəki stəkanda su var. ${T[0]} Buz tam əriyir, su daşmır və buxarlanmır, əriyən su stəkanda qalır. Stəkanda suyun səviyyəsi h və tərəzinin göstərişi P necə dəyişir? (Suyun sıxlığı sabit sayılır.)`, solution: T[2] }); };
+
+    // 4. boat in a pool
+    const qayiq = () => { const k = pick(["daş", "taxta", "ip"]), f = fig("Hovuzda üzən qayıq, qayığın içində yük"); qab(f, 0, 200, 120, 25, 55); f.poly([[55, 38], [68, 74], [132, 74], [145, 38]], { fill: FC.pap, close: false }).line(55, 38, 145, 38); f.poly([[86, 52], [114, 52], [114, 72], [86, 72]], { fill: k === "taxta" ? FC.pap : FC.mut, close: true }).text(100, 28, k === "taxta" ? "taxta" : "daş", "middle", FC.ink, 12);
+      const T = { daş: ["Daşı qayıqdan suya atırlar, daş dibə batır.", ["azalır", "azalır"], "Daş qayıqda ikən öz kütləsi qədər su itələyirdi, dibdə isə yalnız öz həcmi qədər itələyir. Daş sudan sıxdır, ona görə hovuzda səviyyə düşür. Qayıq yüngülləşir və sudan qalxır."],
+        taxta: ["Taxta tiri qayıqdan suya atırlar, tir suda üzür.", ["dəyişmir", "azalır"], "Tir qayıqda da, suda da öz kütləsi qədər su itələyir: səviyyə dəyişmir. Qayıq isə yüngülləşir və sudan qalxır."],
+        ip: ["Daşı qayığın altından nazik iplə asırlar; daş tam sudadır və dibə toxunmur.", ["dəyişmir", "azalır"], "Qayıqla daş birlikdə yenə üzür, birgə itələdikləri suyun kütləsi dəyişmir: səviyyə eynidir. İndi suyun bir hissəsini daş özü itələyir, ona görə qayıq əvvəlkindən az batır."] }[k];
+      return q(deyis(["h", "x"], T[1]), { svg: f.svg(), text: `Kiçik hovuzda içində ${k === "taxta" ? "taxta tir" : "daş"} olan qayıq üzür. ${T[0]} Hovuzda suyun səviyyəsi h və qayığın suya batma dərinliyi x necə dəyişir?`, solution: T[2] }); };
+
+    // 5. the thread is cut
+    const kes = () => { const k = pick(["dib", "tam", "yarım"]), f = fig("Suda iplə bağlı cisim"); if (k !== "dib") tavan(f, 30, 100, -28); qab(f, 0, 130, 115, 5, 45);
+      if (k === "dib") { ip(f, 65, 86, 115); blok(f, 46, 56, 38, 30); } else if (k === "tam") { ip(f, 65, -26, 60); blok(f, 46, 60, 38, 30); } else { ip(f, 65, -26, 30); blok(f, 46, 30, 38, 30); }
+      const T = { dib: ["Cisim qabın dibinə iplə bağlanıb, tam suyun içindədir, ip dartılıb.", "Cisim sakitləşəndən sonra", ["azalır", "azalır"], "İp cismi aşağı dartırdı, deməli cismin sıxlığı suyunkundan kiçikdir. İp kəsiləndə cisim qalxır və üzür: batan həcm kiçilir, ona görə həm Arximed qüvvəsi, həm də suyun səviyyəsi azalır."],
+        tam: ["Cisim tavandan iplə asılıb, tam suyun içindədir, ip dartılıb.", "Cisim dibə batandan sonra", ["dəyişmir", "dəyişmir"], "Cisim əvvəl də, sonra da tam suyun içindədir: itələnən suyun həcmi dəyişmir. Ona görə nə səviyyə, nə də Arximed qüvvəsi dəyişir. Tələ: dərinliklə Arximed qüvvəsinin artdığını düşünmək."],
+        yarım: ["Sıxlığı suyunkundan böyük olan cisim tavandan iplə asılıb, qismən suya batıb.", "Cisim dibə batıb tam suyun altında qalandan sonra", ["artır", "artır"], "Cisim qismən batmışdı, indi tam batıb: itələnən suyun həcmi böyüyür, həm səviyyə, həm də Arximed qüvvəsi artır."] }[k];
+      return q(deyis(["h", "F"], T[2]), { svg: f.svg(), text: `${T[0]} İpi kəsirlər. ${T[1]} suyun səviyyəsi h və cismə təsir edən Arximed qüvvəsi F əvvəlkinə nisbətən necə dəyişmiş olur? (Su daşmır; cisim dibə kip yapışmır, altına su keçir.)`, solution: T[3] }); };
+
+    // 6. dynamometer above, balance below
+    const tərəzi = () => { const k = pick(["endir", "dərin", "qaldır"]), f = fig("Dinamometrdən asılmış metal silindr tərəzinin üstündəki stəkana salınıb"), y = k === "dərin" ? 60 : 32;
+      f.poly([[53, -50], [77, -50], [77, -14], [53, -14]], { fill: FC.pap, close: true }).text(84, -28, "dinamometr", "start", FC.mut, 11).line(58, -42, 72, -42, FC.mut, 1).line(58, -34, 72, -34, FC.mut, 1).line(58, -26, 72, -26, FC.mut, 1); qab(f, 0, 130, 120, 10, 46); ip(f, 65, -14, y); blok(f, 48, y, 34, 36);
+      f.poly([[-8, 123], [138, 123], [138, 143], [-8, 143]], { fill: FC.pap, close: true }).text(65, 137, "tərəzi", "middle", FC.mut, 11); k === "qaldır" ? f.arrow(104, 84, 104, 58) : f.arrow(104, 58, 104, 84);
+      const T = { endir: ["qismən suya batıb. Onu bir az da aşağı endirirlər, amma hələ tam batmır", ["azalır", "artır"], "Batan həcm artır, Arximed qüvvəsi böyüyür: dinamometr az göstərir. Nyutonun üçüncü qanununa görə silindr suyu eyni qüvvə ilə aşağı itələyir, ona görə tərəzi çox göstərir."],
+        dərin: ["tam suyun içindədir. Onu bir az da aşağı endirirlər, dibə toxunmur", ["dəyişmir", "dəyişmir"], "Silindr tam batıb, itələnən suyun həcmi dərinlikdən asılı deyil. Arximed qüvvəsi dəyişmir, ona görə hər iki göstəriş əvvəlki kimi qalır. Tələ: dərinlikdə Arximed qüvvəsinin böyüdüyünü düşünmək."],
+        qaldır: ["qismən suya batıb. Onu bir az yuxarı qaldırırlar, amma sudan tam çıxmır", ["artır", "azalır"], "Batan həcm azalır, Arximed qüvvəsi kiçilir: dinamometr çox göstərir. Silindr suyu daha az qüvvə ilə aşağı itələyir, ona görə tərəzi az göstərir."] }[k];
+      return q(deyis(["T", "P"], T[1]), { svg: f.svg(), text: `Dinamometrdən asılmış metal silindr tərəzinin üstündəki stəkanda ${T[0]}. Dinamometrin göstərişi T və tərəzinin göstərişi P necə dəyişir? (Hərəkət çox yavaşdır, su daşmır.)`, solution: T[2] }); };
+
+    // 7. oil on top of the water around a floating block
+    const yag = () => { const tök = Math.random() < .5, f = fig(tök ? "Blok suda üzür" : "Blok su ilə yağın sərhədində üzür, yağ onu üstdən örtür");
+      qab(f, 0, 130, 115, 0, 55); if (!tök) f.poly([[0, 55], [130, 55], [130, 18], [0, 18]], { fill: FC.vec, w: 0, close: true, op: .25 }).line(0, 18, 130, 18, FC.vec, 1.5).poly([[0, 0], [0, 115], [130, 115], [130, 0]]).text(18, 40, "yağ", "middle", FC.ink, 12);
+      f.text(18, 90, "su", "middle", FC.ink, 12); blok(f, 45, tök ? 38 : 28, 44, 40);
+      return q(deyis(["V", "F"], [tök ? "azalır" : "artır", "dəyişmir"]), { svg: f.svg(), text: `${tök ? "Blok suda üzür. Suyun üstünə su ilə qarışmayan, sıxlığı blokunkundan da kiçik olan yağ tökürlər: yağ bloku tam örtür" : "Blok su ilə yağın sərhədində üzür, yağ onu üstdən tam örtür (yağın sıxlığı blokunkundan kiçikdir). Yağı ehtiyatla tam yığıb götürürlər"}. Blokun suda olan hissəsinin həcmi V və bloka təsir edən ümumi Arximed qüvvəsi F necə dəyişir?`,
+        solution: `Blok hər iki halda tarazlıqdadır: ümumi Arximed qüvvəsi ağırlıq qüvvəsinə bərabərdir, dəyişmir. Yağ olanda qüvvənin bir hissəsini yağ yaradır, suyun payına az qalır. ${tök ? "Ona görə yağ töküləndən sonra blok qalxır, sudakı həcm azalır." : "Ona görə yağ götürüləndən sonra bütün qüvvəni su yaratmalıdır: blok aşağı düşür, sudakı həcm artır."} Tələ: yağın bloku yuxarıdan basıb suya batırdığını düşünmək.` }); };
+
+    // 8. graph: buoyant force while a body is lowered into water
+    const qrafik = () => { const FO = { "silindr (oxu şaquli)": t => t, "təpəsi aşağı olan konus": t => t ** 3, "təpəsi yuxarı olan konus": t => 1 - (1 - t) ** 3, "kürə": t => 3 * t * t - 2 * t ** 3, "iki pilləli silindr: aşağısı enli, yuxarısı ensiz": t => t < .5 ? 1.7 * t : .85 + .3 * (t - .5), "iki pilləli silindr: aşağısı ensiz, yuxarısı enli": t => t < .5 ? .3 * t : .15 + 1.7 * (t - .5) };
+      const ad = pick(Object.keys(FO)), f = fig("Arximed qüvvəsinin cismin batma dərinliyindən asılılıq qrafiki"), N = 40, P = []; for (let i = 0; i <= N; i++) P.push([i / N * 105, 110 - 85 * FO[ad](i / N)]); P.push([150, 25]);
+      f.line(0, 110, 165, 110).line(0, 110, 0, 5).arrow(150, 110, 172, 110, FC.ink).arrow(0, 12, 0, -8, FC.ink).text(10, 0, "F", "start").text(172, 126, "x").text(-10, 124, "0").dash(105, 25, 105, 110).dash(0, 25, 105, 25).poly(P, { col: FC.vec, w: 2.5 }).text(105, 126, "tam batıb", "middle", FC.mut, 11);
+      return q(besh(ad, Object.keys(FO)), { svg: f.svg(), text: "Cismi yavaş-yavaş suya salırlar. Qrafikdə ona təsir edən Arximed qüvvəsinin batma dərinliyindən (x, cismin ən aşağı nöqtəsindən suyun səthinə qədər) asılılığı göstərilib. Bu hansı cisimdir?",
+        solution: `F = ρgV_batan: qrafik batan həcmin necə artdığını göstərir. Suyun səthinə enli hissə girəndə F tez artır (dik xətt), ensiz hissə girəndə yavaş artır. Tam batandan sonra F sabit qalır. Burada düzgün cavab: ${ad}.` }); };
+
+    // 9. overflow vessel on a balance
+    const dasma = () => { const uz = Math.random() < .5, f = fig(uz ? "Ağzına qədər dolu novlu qabda cisim üzür" : "Ağzına qədər dolu novlu qabda cisim dibə batıb");
+      f.poly([[0, 120], [120, 120], [120, 40], [0, 40]], { fill: FC.wat, w: 0, close: true }).line(0, 40, 120, 40, FC.acc).poly([[0, 20], [0, 120], [120, 120], [120, 48], [146, 60]]).poly([[120, 20], [120, 40], [146, 52]]); f.circle(60, uz ? 40 : 101, 18).poly([[136, 88], [136, 120], [172, 120], [172, 88]]).poly([[-8, 123], [126, 123], [126, 143], [-8, 143]], { fill: FC.pap, close: true }).text(59, 137, "tərəzi", "middle", FC.mut, 11);
+      const o = hokm(uz ? [["Daşan suyun kütləsi cismin kütləsinə bərabərdir.", true, "üzən cisim öz kütləsi qədər su itələyir."], ["Daşan suyun həcmi cismin həcminə bərabərdir.", false, "yalnız batan hissənin həcmi qədər su daşır."], ["Tərəzinin göstərişi dəyişmir.", true, "daşan suyun kütləsi cismin kütləsinə bərabərdir."], ["Suyun qabın dibinə təzyiqi artır.", false, "suyun səviyyəsi eynidir, ρgh dəyişmir."], ["Daşan suyun çəkisi cismə təsir edən Arximed qüvvəsinə bərabərdir.", true, "bu, Arximed qanunudur."], ["Tərəzinin göstərişi cismin çəkisi qədər artır.", false, "cisim qədər su daşıb getdi."]]
+        : [["Daşan suyun kütləsi cismin kütləsinə bərabərdir.", false, "batan cisim sudan sıxdır, daşan suyun kütləsi cisminkindən azdır."], ["Daşan suyun həcmi cismin həcminə bərabərdir.", true, "cisim tam batıb."], ["Tərəzinin göstərişi dəyişmir.", false, "cismin kütləsi daşan suyun kütləsindən böyükdür, göstəriş artır."], ["Suyun qabın dibinə təzyiqi dəyişmir.", true, "suyun səviyyəsi eynidir, ρgh dəyişmir."], ["Daşan suyun çəkisi cismə təsir edən Arximed qüvvəsinə bərabərdir.", true, "bu, Arximed qanunudur."], ["Tərəzinin göstərişi artır.", true, "cismin kütləsi daşan suyun kütləsindən böyükdür."]]);
+      return q(o, { svg: f.svg(), text: bendli(`Tərəzinin üstündəki novlu qab nova qədər su ilə doludur. Suya ehtiyatla bircins cisim salırlar: ${uz ? "cisim üzür" : "cisim dibə batır, altına su keçir"}. Daşan su ayrı qaba tökülür. Cisim salınandan əvvəlki və sonrakı vəziyyət müqayisə olunur:`, o.bend, "Bu fikirlərdən hansılar doğrudur?"), solution: o.niye }); };
+
+    // 10. equal-arm lever, both bodies put into water
+    const ling = () => { const ey = Math.random() < .5, f = fig("Bərabərqollu lingdən asılmış iki cisim, altda su dolu iki qab"); tavan(f, 70, 130, -40); f.line(100, -38, 100, -18).line(30, -18, 170, -18, FC.ink, 4); ip(f, 30, -16, 8); ip(f, 170, -16, 8);
+      if (ey) { blok(f, 14, 8, 32, 24, "1"); blok(f, 154, 8, 32, 24, "2"); } else { blok(f, 10, 8, 40, 36, "1"); blok(f, 158, 8, 24, 20, "2"); } qab(f, 0, 60, 120, 52, 64); qab(f, 140, 60, 120, 52, 64);
+      const o = hokm(ey ? [["Hər iki cisim tam suya batırılanda ling tarazlıqda qalır.", true, "həcmlər eynidir, Arximed qüvvələri də eynidir."], ["Cisimlərin sıxlıqları eynidir.", true, "kütlələr və həcmlər eynidir."], ["Yalnız 1-ci cisim suya batırılsa, 2-ci cisim aşağı düşür.", true, "1-ci tərəfdə ipi dartan qüvvə azalır."], ["Hər ikisi suya batırılanda ipləri dartan qüvvələr dəyişmir.", false, "hər iki ipdə dartılma eyni qədər azalır."], ["1-ci cisim suya, 2-ci cisim yağa tam batırılsa (ρ_yağ < ρ_su), 1-ci cisim aşağı düşür.", false, "suda Arximed qüvvəsi böyükdür, 1-ci cisim yuxarı qalxır."]]
+        : [["Cisimlərin kütlələri eynidir.", true, "qollar bərabərdir, ling havada tarazlıqdadır."], ["2-ci cismin sıxlığı 1-cininkindən böyükdür.", true, "kütlələr eynidir, 2-cinin həcmi kiçikdir."], ["Hər iki cisim tam suya batırılanda 2-ci cisim aşağı düşür.", true, "1-ci cismin həcmi böyükdür, ona təsir edən Arximed qüvvəsi də böyükdür."], ["Hər iki cisim tam suya batırılanda ling tarazlıqda qalır.", false, "Arximed qüvvələri fərqlidir."], ["Suda hər iki cismə təsir edən Arximed qüvvəsi eynidir, çünki kütlələr eynidir.", false, "Arximed qüvvəsi kütlədən yox, batan həcmdən asılıdır."]]);
+      return q(o, { svg: f.svg(), text: bendli(`Bərabərqollu lingdən iki bircins metal cisim asılıb, ling havada tarazlıqdadır. ${ey ? "Cisimlərin həcmləri eynidir" : "1-ci cismin həcmi 2-cininkindən böyükdür"}, hər ikisi sudan sıxdır. Sonra qabları qaldırıb cisimləri mayeyə batırırlar, cisimlər dibə toxunmur. (Havanın itələməsi nəzərə alınmır.)`, o.bend, "Bu fikirlərdən hansılar doğrudur?"), solution: o.niye }); };
+
+    // 11. the same block in three liquids
+    const ucMaye = () => { let k; do k = [0, 0, 0].map(() => pick([1, 2, 3])); while (new Set(k).size < 2); const F = Math.random() < .35, f = fig("Eyni blok üç mayedə: blokun hansı hissəsinin batdığı şəkildə görünür");
+      k.forEach((n, i) => { const x = i * 105, top = 60 - (4 - n) * 13; qab(f, x, 85, 125, 5, 60); for (let j = 0; j < 4; j++) f.poly([[x + 27, top + j * 13], [x + 58, top + j * 13], [x + 58, top + (j + 1) * 13], [x + 27, top + (j + 1) * 13]], { fill: FC.pap, close: true, w: 1.6 }); f.line(x, 60, x + 27, 60, FC.acc).line(x + 58, 60, x + 85, 60, FC.acc).text(x + 42, 145, String(i + 1)); });
+      const v = F ? [1, 1, 1] : k.map(n => 1 / n), S = F ? "F" : "ρ";
+      return q(sira(S, v), { svg: f.svg(), text: `Dörd bərabər hissəyə bölünmüş eyni blok üç müxtəlif mayedə üzür (şəkil). ${F ? "Bloka təsir edən Arximed qüvvələrini" : "Mayelərin sıxlıqlarını"} müqayisə et.`,
+        solution: `Blok hər üç mayedə üzür, ona görə Arximed qüvvəsi hər yerdə blokun ağırlıq qüvvəsinə bərabərdir: F₁ = F₂ = F₃. ${F ? "Tələ: çox batan blokda qüvvəni böyük saymaq. Çox batıbsa, mayenin sıxlığı kiçikdir." : `ρ_maye·V_batan sabitdir: blok az batan mayenin sıxlığı böyükdür. ${siraYaz("ρ", v)}. Tələ: çox batan hissəni sıx maye ilə əlaqələndirmək.`}` }); };
+
+    // 12. what the buoyant force depends on
+    const asili = () => { const f = fig("Tam suyun içində, ipdən asılmış cisim"); tavan(f, 30, 100, -28); qab(f, 0, 130, 115, 5, 35); ip(f, 65, -26, 58); f.circle(65, 74, 16); 
+      const o = hokm([["cismi daha dərinə endirmək (yenə dibə toxunmur)", false, "batan həcm eynidir."], ["eyni həcmli, daha ağır cisim götürmək", false, "qüvvə cismin kütləsindən asılı deyil."], ["eyni materialdan həcmi böyük cisim götürmək", true, "itələnən suyun həcmi artır."], ["suyun yerinə duzlu su götürmək", true, "mayenin sıxlığı artır."], ["cismin xarici həcmini saxlayıb formasını dəyişmək", false, "itələnən suyun həcmi eynidir."], ["cismin xarici ölçülərini saxlayıb içini boş düzəltmək (su içinə girmir, cisim yenə batır)", false, "itələnən suyun həcmi eynidir."], ["cismi yarıya qədər sudan çıxarmaq", true, "batan həcm azalır."]]);
+      return q(o, { svg: f.svg(), text: bendli("Sudan sıx cisim ipdən asılıb və tam suyun içindədir. Hər dəfə yalnız bir şey dəyişdirilir:", o.bend, "Bunlardan hansılar cismə təsir edən Arximed qüvvəsini dəyişir?"), solution: "F = ρ_maye·g·V_batan. " + o.niye.replace(/doğrudur/g, "dəyişir").replace(/yanlışdır/g, "dəyişmir") }); };
+
+    return [uc, maye, buz, qayiq, kes, tərəzi, yag, qrafik, dasma, ling, ucMaye, asili];
+  })();
+  IMT.anlama = ANLAMA;
+  // ==anlama-end==
   levels.push(Oyun.imtLevel(IMT));
   window.__imtahan = IMT;
 

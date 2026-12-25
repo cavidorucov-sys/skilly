@@ -485,6 +485,116 @@
   // 10 exam questions; since 4 Dec 2026 slots 5 and 6 draw from a pool (old problem + FRİTL manometer / stacked-liquid problem)
   const one = (...fs) => () => pick(fs)();
   const IMT = { fenn: "fizika", vaxt: 60, suallar: IMT0.map((q, i) => i === 4 ? { tip: "qapali", gen: one(q.gen, qTwoMano) } : i === 5 ? { tip: "qapali", minVariety: 10, gen: one(q.gen, qStackU) } : q) };
+  // ==anlama-begin==
+  // ---- "anlama" questions (father, 25 Dec 2026; ideas of the TYT question book used at FRİTL, own texts and figures)
+  const ANLAMA = (() => {
+    const { FC, fig, deyis, sira, siraYaz, besh, hokm, bendli, mixed } = Oyun.anl;
+    const q = (o, rest) => ({ ...rest, choices: o.choices, correct: o.correct, show: o.choices[o.correct] });
+    const masa = (f, a, b, y) => f.line(a, y, b, y, FC.ink, 3);
+    const SH = { duz: [30, 30], gen: [30, 54], dar: [30, 14] }; // half-widths: bottom, top (height 90)
+    const yar = (sh, t) => SH[sh][0] + (SH[sh][1] - SH[sh][0]) * t; // half-width at relative height t
+    const qab = (f, cx, y, sh, lv) => { // open vessel, water up to relative height lv
+      const [b, u] = SH[sh], H = 90;
+      if (lv) f.poly([[cx - b, y], [cx + b, y], [cx + yar(sh, lv), y - H * lv], [cx - yar(sh, lv), y - H * lv]], { fill: FC.wat, w: 0, close: true }).line(cx - yar(sh, lv), y - H * lv, cx + yar(sh, lv), y - H * lv, FC.acc);
+      f.poly([[cx - u, y - H], [cx - b, y], [cx + b, y], [cx + u, y - H]]);
+    };
+    const AD = { duz: "düz (silindrik)", gen: "yuxarıya doğru genişlənən", dar: "yuxarıya doğru daralan" };
+
+    // 1. solid frustum turned over
+    const ters = () => { const enli = Math.random() < .5, f = fig("Kəsik konus şəkilli cisim masanın üstündə, əvvəl və çevriləndən sonra"), P = (cx, b, u) => f.poly([[cx - b, 100], [cx + b, 100], [cx + u, 40], [cx - u, 40]], { fill: FC.wat, close: true });
+      const [b, u] = enli ? [46, 22] : [22, 46]; P(60, b, u); P(210, u, b); masa(f, 0, 270, 101.5); f.arrow(118, 70, 150, 70, FC.mut).text(60, 122, "əvvəl", "middle", FC.mut, 12).text(210, 122, "sonra", "middle", FC.mut, 12);
+      return q(deyis(["p", "F"], [enli ? "artır" : "azalır", "dəyişmir"]), { svg: f.svg(), text: `Bərk cisim masanın üstündə ${enli ? "enli" : "ensiz"} oturacağı ilə durur. Onu çevirib ${enli ? "ensiz" : "enli"} oturacağı üstünə qoyurlar. Cismin masaya göstərdiyi təzyiq p və təzyiq qüvvəsi F necə dəyişir?`,
+        solution: `Təzyiq qüvvəsi cismin çəkisinə bərabərdir, çevirəndə çəki dəyişmir: F dəyişmir. p = F/S: oturacaq ${enli ? "kiçilir, təzyiq artır" : "böyüyür, təzyiq azalır"}. Tələ: təzyiqlə təzyiq qüvvəsini eyni şey saymaq.` }); };
+
+    // 2. closed vessel with water turned over
+    const tersQab = () => { const enli = Math.random() < .5, f = fig("İçində bir az su olan bağlı qab, əvvəl və çevriləndən sonra");
+      const Q = (cx, b, u, lv) => { const m = b + (u - b) * lv; f.poly([[cx - b, 110], [cx + b, 110], [cx + m, 110 - 80 * lv], [cx - m, 110 - 80 * lv]], { fill: FC.wat, w: 0, close: true }).line(cx - m, 110 - 80 * lv, cx + m, 110 - 80 * lv, FC.acc).poly([[cx - b, 110], [cx + b, 110], [cx + u, 30], [cx - u, 30]], { close: true }); };
+      const [b, u] = enli ? [48, 20] : [20, 48], V = (b, u, t) => { const m = b + (u - b) * t; return t * (b * b + b * m + m * m); }, lv = .45; let t2 = 0; while (V(u, b, t2) < V(b, u, lv)) t2 += .002;
+      Q(60, b, u, lv); Q(215, u, b, t2); masa(f, 0, 275, 111.5); f.arrow(122, 70, 152, 70, FC.mut).text(60, 132, "əvvəl", "middle", FC.mut, 12).text(215, 132, "sonra", "middle", FC.mut, 12);
+      return q(deyis(["p", "F"], [enli ? "artır" : "azalır", "dəyişmir"]), { svg: f.svg(), text: `Bağlı qabda bir az su var. Qabı çevirib o biri oturacağı üstünə qoyurlar (şəkil). Suyun qabın aşağı oturacağına hidrostatik təzyiqi p və qabın masaya təzyiq qüvvəsi F necə dəyişir?`,
+        solution: `Suyun miqdarı eynidir, aşağıda qab ${enli ? "ensizləşir, ona görə su sütunu hündürləşir" : "enliləşir, ona görə su sütunu alçalır"}: p = ρgh ${enli ? "artır" : "azalır"}. Masaya təsir edən qüvvə qabın və suyun birgə çəkisidir, çəki dəyişmir. Tələ: maye təzyiqini çəkiyə görə müəyyən etmək. Maye təzyiqi yalnız ρ, g və h-dan asılıdır.` }); };
+
+    // 3–4. three vessels with equal bottoms: the same level, or the same mass of water
+    const ucQab = () => { const sh = mixed(["duz", "gen", "dar"]), kut = Math.random() < .5, tez = Math.random() < .5, f = fig("Dibinin sahəsi eyni olan üç qab: " + sh.map(s => AD[s]).join(", "));
+      sh.forEach((s, i) => { const cx = 55 + i * 125; qab(f, cx, 110, s, kut ? 0 : .7); f.text(cx, 132, String(i + 1)); }); masa(f, -5, 365, 111.5);
+      const say = v => v === "gen" ? 1 : v === "duz" ? 2 : 3;
+      if (kut) return q(sira("p", sh.map(say)), { svg: f.svg(), text: "Üç qabın dibinin sahəsi eynidir. Onlara eyni kütlədə su tökürlər, su heç birindən daşmır. Suyun qabların dibinə təzyiqlərini müqayisə et.",
+        solution: `Eyni miqdarda su genişlənən qabda ən alçaq, daralan qabda ən hündür səviyyəyə qalxır. p = ρgh olduğu üçün təzyiq daralan qabda ən böyük, genişlənən qabda ən kiçikdir: ${siraYaz("p", sh.map(say))}. Tələ: suyun kütləsi eynidirsə, təzyiqi də eyni saymaq.` });
+      if (tez) return q(sira("F", [1, 1, 1]), { svg: f.svg(), text: "Üç qabın dibinin sahəsi eynidir, suyun səviyyəsi də eynidir. Suyun qabların dibinə təzyiq qüvvələrini müqayisə et.",
+        solution: "Dibdə p = ρgh hər üç qabda eynidir. F = pS, sahələr də eynidir: F₁ = F₂ = F₃. Qabın forması və suyun miqdarı bu qüvvəyə təsir etmir. Tələ: çox su olan qabda dibə daha böyük qüvvə düşdüyünü düşünmək (hidrostatik paradoks)." });
+      const c = sh.map(s => 4 - say(s));
+      return q(sira("F", c), { svg: f.svg(), text: "Üç qabın dibinin sahəsi eynidir, suyun səviyyəsi də eynidir. Qabların öz kütləsi nəzərə alınmır. Qabların masaya təzyiq qüvvələrini müqayisə et.",
+        solution: `Masaya təsir edən qüvvə qabdakı suyun çəkisidir. Səviyyə eyni olanda genişlənən qabda su ən çox, daralan qabda ən azdır: ${siraYaz("F", c)}. Tələ: bunu suyun qabın dibinə təzyiq qüvvəsi ilə qarışdırmaq (o, üç qabda eynidir).` }); };
+
+    // 5. tap between two arms of different width
+    const kran = () => { const [a, b] = pick([[1, 2], [2, 1], [1, 3], [3, 1], [1, 1]]), sol = Math.random() < .5, w = k => 26 + 18 * k, A = w(a), B = w(b), f = fig("Kranla birləşmiş iki qab, suyun səviyyələri fərqlidir"), yL = sol ? 45 : 95, yR = sol ? 95 : 45, x2 = A + 60;
+      f.poly([[0, yL], [A, yL], [A, 130], [0, 130]], { fill: FC.wat, w: 0, close: true }).poly([[x2, yR], [x2 + B, yR], [x2 + B, 130], [x2, 130]], { fill: FC.wat, w: 0, close: true }).poly([[A, 118], [x2, 118], [x2, 130], [A, 130]], { fill: FC.wat, w: 0, close: true });
+      f.line(0, yL, A, yL, FC.acc).line(x2, yR, x2 + B, yR, FC.acc).poly([[0, 20], [0, 130], [x2 + B, 130], [x2 + B, 20]]).poly([[A, 20], [A, 118], [x2, 118], [x2, 20]]).line(A + 30, 108, A + 30, 134, FC.vec, 4).text(A + 30, 102, "K", "middle", FC.vec).text(A / 2, 148, "sol").text(x2 + B / 2, 148, "sağ");
+      const o = (d, m) => `${d ? "solda düşür, sağda qalxır" : "solda qalxır, sağda düşür"}; ${m === 0 ? "dəyişmələr bərabərdir" : m > 0 ? "sol qabda dəyişmə böyükdür" : "sağ qabda dəyişmə böyükdür"}`;
+      const all = [true, false].flatMap(d => [-1, 0, 1].map(m => o(d, m))), m = Math.sign(b - a);
+      return q(besh(o(sol, m), all), { svg: f.svg(), text: `Silindrik iki qab K kranı olan nazik boru ilə birləşib, kran bağlıdır. ${a === b ? "Qabların en kəsiyi eynidir." : a < b ? `Sağ qabın en kəsiyinin sahəsi sol qabınkından ${b / a} dəfə böyükdür.` : `Sol qabın en kəsiyinin sahəsi sağ qabınkından ${a / b} dəfə böyükdür.`} Kranı açırlar. Tarazlıq yaranana qədər suyun səviyyələri necə dəyişir? (Borunun həcmi nəzərə alınmır.)`,
+        solution: `Su səviyyəsi hündür olan qabdan alçaq olana axır və səviyyələr bərabərləşir: ${sol ? "solda düşür, sağda qalxır" : "solda qalxır, sağda düşür"}. Bir qabdan çıxan həcm o birinə girən həcmə bərabərdir: S₁·Δh₁ = S₂·Δh₂. ${m ? "Ona görə ensiz qabda səviyyə daha çox dəyişir." : "Sahələr eynidir, ona görə dəyişmələr də bərabərdir."}` }); };
+
+    // 6. gas closed in one arm, water added to / taken from the open arm
+    const qazQol = () => { const acHund = Math.random() < .5, tok = Math.random() < .5, f = fig("Sol qolu bağlı, içində qaz olan U-şəkilli qab, sağ qolu açıqdır"), yL = acHund ? 100 : 65, yR = acHund ? 60 : 100;
+      f.poly([[0, yL], [50, yL], [50, 128], [110, 128], [110, yR], [160, yR], [160, 145], [0, 145]], { fill: FC.wat, w: 0, close: true }).line(0, yL, 50, yL, FC.acc).line(110, yR, 160, yR, FC.acc).poly([[160, 20], [160, 145], [0, 145], [0, 20], [50, 20], [50, 128], [110, 128], [110, 20]])
+        .text(25, 45, "qaz").dash(50, yL, 190, yL).dash(160, yR, 190, yR).dim(182, Math.min(yL, yR), 182, Math.max(yL, yR)).text(190, (yL + yR) / 2 + 4, "h", "start").arrow(135, tok ? 0 : 50, 135, tok ? 30 : 18);
+      const p = tok ? "artır" : "azalır", dh = acHund === tok ? "artır" : "azalır";
+      return q(deyis(["p", "h"], [p, dh]), { svg: f.svg(), text: `Qabın sol qolu bağlıdır və orada qaz var, sağ qolu açıqdır. ${acHund ? "Açıq qolda" : "Qaz olan qolda"} suyun səviyyəsi o biri qoldakından h qədər yuxarıdır. ${tok ? "Açıq qola bir az su əlavə edirlər" : "Açıq qoldan bir az su götürürlər, amma qolların hansında suyun hündür olması dəyişmir"}${tok && !acHund ? "; qaz olan qolda su yenə hündür qalır" : ""}. Temperatur sabitdir. Qazın təzyiqi p və səviyyələr fərqi h necə dəyişir?`,
+        solution: `${tok ? "Su əlavə olunanda qaz sıxılır: həcmi azalır, təzyiqi artır" : "Su götürüləndə qaz genişlənir: həcmi artır, təzyiqi azalır"}. ${acHund ? "Açıq qolda su hündürdürsə, p = p₀ + ρgh, yəni h = (p − p₀)/ρg" : "Qaz tərəfdə su hündürdürsə, p = p₀ − ρgh, yəni h = (p₀ − p)/ρg"}: p ${p}sa, h ${dh}. Tələ: h-in həmişə p ilə eyni istiqamətdə dəyişdiyini düşünmək.` }); };
+
+    // 7. Torricelli tube: which actions change the height of the mercury column
+    const torr = () => { const f = fig("Torriçelli borusu: civə qabına salınmış boru, civə sütununun hündürlüyü h, yuxarıda vakuum");
+      f.poly([[20, 125], [160, 125], [160, 150], [20, 150]], { fill: FC.mut, w: 0, close: true, op: .5 }).poly([[82, 45], [98, 45], [98, 138], [82, 138]], { fill: FC.mut, w: 0, close: true, op: .5 }).poly([[20, 108], [20, 150], [160, 150], [160, 108]]).poly([[82, 138], [82, 10], [98, 10], [98, 138]]).line(82, 45, 98, 45, FC.mut)
+        .dash(98, 45, 135, 45).dim(128, 45, 128, 125).text(136, 90, "h", "start").text(106, 24, "vakuum", "start", FC.mut, 11).text(45, 142, "civə", "middle", FC.ink, 12);
+      const o = hokm([["borunu şaquldan bir az əymək", false, "şaquli hündürlük eyni qalır, yalnız borudakı civənin uzunluğu artır."], ["daha enli boru götürmək", false, "hündürlük borunun en kəsiyindən asılı deyil."], ["cihazı hündür dağa qaldırmaq", true, "atmosfer təzyiqi azalır, h kiçilir."], ["cihazı dərin şaxtaya endirmək", true, "atmosfer təzyiqi artır, h böyüyür."],
+        ["borunun yuxarısına bir az hava buraxmaq", true, "hava civəni aşağı itələyir, h kiçilir."], ["qaba bir az civə əlavə etmək", false, "h qabdakı civənin səthindən ölçülür və yalnız atmosfer təzyiqi ilə müəyyən olunur."], ["civənin yerinə sıxlığı kiçik maye götürmək (boru kifayət qədər uzundur)", true, "h = p₀/ρg: sıxlıq kiçikdirsə, sütun hündürdür."]]);
+      return q(o, { svg: f.svg(), text: bendli("Torriçelli təcrübəsində boruda civə sütununun qabdakı civənin səthindən hündürlüyü h-dır, yuxarıda vakuum var. Hər dəfə yalnız bir şey dəyişdirilir:", o.bend, "Bunlardan hansılar h hündürlüyünü dəyişir?"), solution: "p₀ = ρgh, yəni h yalnız atmosfer təzyiqindən və mayenin sıxlığından asılıdır (yuxarıda vakuum qalanda). " + o.niye.replace(/doğrudur/g, "dəyişir").replace(/yanlışdır/g, "dəyişmir") }); };
+
+    // 8. two layers mixed in vessels of different shape
+    const qarisiq = () => { const s = pick(["duz", "gen", "dar"]), f = fig("Qabda iki qat maye: üstdə sıxlığı ρ, altda 2ρ; X nöqtəsi sərhəddə, Y nöqtəsi dibdə"), cx = 60, y = 110, a = .4, b = .8, X = t => yar(s, t);
+      f.poly([[cx - X(0), y], [cx + X(0), y], [cx + X(a), y - 90 * a], [cx - X(a), y - 90 * a]], { fill: FC.acc, w: 0, close: true, op: .35 }).poly([[cx - X(a), y - 90 * a], [cx + X(a), y - 90 * a], [cx + X(b), y - 90 * b], [cx - X(b), y - 90 * b]], { fill: FC.wat, w: 0, close: true })
+        .line(cx - X(a), y - 90 * a, cx + X(a), y - 90 * a, FC.acc, 1.5).line(cx - X(b), y - 90 * b, cx + X(b), y - 90 * b, FC.acc); qab(f, cx, y, s, 0);
+      f.text(cx, y - 48, "ρ").text(cx, y - 12, "2ρ").circle(cx + X(a), y - 90 * a, 3.5, FC.vec, FC.vec, 0).circle(cx + X(0) - 8, y - 3, 3.5, FC.vec, FC.vec, 0).text(cx + X(a) + 9, y - 90 * a + 4, "X", "start", FC.vec).text(cx + X(0) + 9, y + 2, "Y", "start", FC.vec);
+      const Y = { duz: "dəyişmir", gen: "azalır", dar: "artır" }[s];
+      return q(deyis(["X-də", "Y-də"], ["artır", Y]), { svg: f.svg(), text: `${AD[s][0].toUpperCase() + AD[s].slice(1)} qabda bir-birinin üstündə iki maye qatı var: üstdə sıxlığı ρ, altda sıxlığı 2ρ olan maye. Qatların hündürlüyü eynidir. Mayelər qarışdırılıb bircins edilir, ümumi həcm dəyişmir. Mayenin X (sərhəddə) və Y (dibdə) nöqtələrindəki təzyiqi necə dəyişir?`,
+        solution: `Qarışığın sıxlığı ρ ilə 2ρ arasındadır. X-in üstündə əvvəl ρ sıxlıqlı maye vardı, indi daha sıx qarışıqdır: X-də təzyiq artır. Dibdə əvvəl təzyiq ρgh + 2ρgh = 3ρgh idi. ${s === "duz" ? "Düz qabda mayelərin həcmləri eynidir, qarışığın sıxlığı 1,5ρ olur: 1,5ρ·g·2h = 3ρgh, dəyişmir." : s === "gen" ? "Genişlənən qabda yüngül mayenin həcmi böyükdür, qarışığın sıxlığı 1,5ρ-dan kiçikdir: dibdə təzyiq azalır." : "Daralan qabda ağır mayenin həcmi böyükdür, qarışığın sıxlığı 1,5ρ-dan böyükdür: dibdə təzyiq artır."} Tələ: kütlə dəyişmir deyə dibdəki təzyiqin həmişə eyni qaldığını düşünmək.` }); };
+
+    // 9. pressure at the bottom while a vessel is filled at a constant rate: find the vessel
+    const qrafik = () => { const FO = { "silindr": () => 1, "yuxarıya doğru rəvan genişlənən qab": t => (0.5 + 1.1 * t) ** 2, "yuxarıya doğru rəvan daralan qab": t => (1.6 - 1.2 * t) ** 2, "iki pilləli qab: aşağısı enli, yuxarısı ensiz": t => t < .5 ? 2.2 : .6, "iki pilləli qab: aşağısı ensiz, yuxarısı enli": t => t < .5 ? .6 : 2.2 };
+      const ad = pick(Object.keys(FO)), S = FO[ad], f = fig("Suyun qabın dibinə təzyiqinin zamandan asılılıq qrafiki"), N = 60, v = [0]; for (let i = 0; i < N; i++) v.push(v[i] + S((i + .5) / N));
+      f.line(0, 110, 165, 110).line(0, 110, 0, 0).arrow(150, 110, 172, 110, FC.ink).arrow(0, 12, 0, -8, FC.ink).text(10, 0, "p", "start").text(172, 126, "t").text(-10, 124, "0").poly(v.map((x, i) => [x / v[N] * 145, 110 - i / N * 95]), { col: FC.vec, w: 2.5 });
+      return q(besh(ad, Object.keys(FO)), { svg: f.svg(), text: "Boş qaba su tökürlər, hər saniyədə eyni həcmdə su əlavə olunur. Qrafikdə suyun qabın dibinə təzyiqinin zamandan asılılığı göstərilib. Qabın forması hansıdır?",
+        solution: `p = ρgh, ona görə qrafik suyun səviyyəsinin necə qalxdığını göstərir. Qab ensiz olan yerdə səviyyə tez qalxır (qrafik dik), enli olan yerdə yavaş qalxır (qrafik yatıq). Əyri xətt formanın rəvan, sınıq xətt isə birdən dəyişdiyini göstərir. Burada düzgün cavab: ${ad}.` }); };
+
+    // 10. bodies built of equal cubes
+    const kublar = () => { const POOL = [[1], [1, 1], [2], [2, 1], [1, 2, 1], [3], [2, 2], [3, 1], [1, 1, 1], [2, 1, 1], [3, 2, 1], [2, 2, 2], [1, 3], [2, 1, 3]], t = Math.random() < .6;
+      let c, v; do { c = mixed(POOL).slice(0, 3); v = c.map(a => a.reduce((x, y) => x + y, 0) / (t ? a.length : 1)); } while (new Set(v.map(x => x.toFixed(6))).size === 1 && Math.random() < .8);
+      const f = fig("Eyni kublardan yığılmış üç cisim"), a = 22; let x = 0; c.forEach((k, i) => { k.forEach((n, j) => { for (let r = 0; r < n; r++) f.poly([[x + j * a, 90 - r * a], [x + (j + 1) * a, 90 - r * a], [x + (j + 1) * a, 90 - (r + 1) * a], [x + j * a, 90 - (r + 1) * a]], { fill: FC.wat, close: true }); }); f.text(x + k.length * a / 2, 112, String(i + 1)); x += k.length * a + 38; }); masa(f, -12, x - 26, 91.5);
+      const S = t ? "p" : "F";
+      return q(sira(S, v), { svg: f.svg(), text: `Eyni bircins kublardan üç cisim yığılıb (şəkildə bütün kublar görünür, hər sütun masaya söykənir). Cisimlərin masaya ${t ? "orta təzyiqlərini" : "təzyiq qüvvələrini"} müqayisə et.`,
+        solution: `${t ? "p = F/S: kubların sayını aşağı sıradakı kubların sayına böl" : "Təzyiq qüvvəsi çəkiyə bərabərdir: kubların sayını müqayisə et"}. ${c.map((k, i) => { const n = k.reduce((x, y) => x + y, 0); return `${i + 1}-ci cisim: ${n} kub` + (t ? `, oturacaqda ${k.length}` : ""); }).join("; ")}. ${siraYaz(S, v)}. Tələ: ${t ? "yalnız kubların sayına baxmaq" : "oturacağın sahəsini də hesaba qatmaq"}.` }); };
+
+    // 11. a prism cut into two pieces
+    const kesmek = () => { const saq = Math.random() < .5, bir = Math.random() < .5, f = fig(saq ? "Düzbucaqlı prizma şaquli müstəvi ilə iki hissəyə kəsilib" : "Düzbucaqlı prizma üfüqi müstəvi ilə iki hissəyə kəsilib"), R = (x, y, w, hh, t) => f.poly([[x, y], [x + w, y], [x + w, y - hh], [x, y - hh]], { fill: FC.wat, close: true }).text(x + w / 2, y - hh / 2 + 5, t);
+      if (saq) { const w = bir ? 60 : 30; R(0, 90, 90, 60, ""); f.dash(w, 26, w, 94); f.arrow(104, 60, 134, 60, FC.mut); R(150, 90, w, 60, "1"); R(150 + w + 22, 90, 90 - w, 60, "2"); masa(f, -8, 270, 91.5); }
+      else { const t = bir ? 54 : 26; R(0, 90, 60, 80, ""); f.dash(-6, 90 - t, 66, 90 - t); f.arrow(80, 55, 110, 55, FC.mut); R(126, 90, 60, t, "1"); R(208, 90, 60, 80 - t, "2"); masa(f, -8, 276, 91.5); }
+      const al = (s, k) => `${s}₁ ${k === 0 ? "=" : k > 0 ? ">" : "<"} ${s}₂`, all = [-1, 0, 1].flatMap(a => [-1, 0, 1].map(b => al("p", a) + ", " + al("F", b))), k = bir ? 1 : -1;
+      return q(besh(al("p", saq ? 0 : k) + ", " + al("F", k), all), { svg: f.svg(), text: `Bircins düzbucaqlı prizmanı ${saq ? "şaquli" : "üfüqi"} müstəvi ilə iki hissəyə kəsib, yan-yana masaya qoyurlar (şəkil). Hissələrin masaya təzyiqlərini (p) və təzyiq qüvvələrini (F) müqayisə et.`,
+        solution: `Bircins prizmanın təzyiqi p = ρgh, yalnız hündürlükdən asılıdır. ${saq ? "Hündürlüklər eynidir, ona görə təzyiqlər bərabərdir; böyük hissə daha ağırdır, onun təzyiq qüvvəsi böyükdür." : "Oturacaqlar eynidir, hündür hissənin həm çəkisi, həm də təzyiqi böyükdür."} Tələ: ${saq ? "ağır hissənin təzyiqini də böyük saymaq" : "eyni oturacağa görə təzyiqləri bərabər saymaq"}.` }); };
+
+    // 12. hydraulic press: true statements
+    const press = () => { const f = fig("Hidravlik pres: ensiz sol porşen, enli sağ porşen, porşenlər eyni səviyyədədir");
+      f.poly([[0, 60], [34, 60], [34, 118], [84, 118], [84, 60], [184, 60], [184, 140], [0, 140]], { fill: FC.wat, w: 0, close: true }).poly([[0, 35], [0, 140], [184, 140], [184, 35]]).poly([[34, 35], [34, 118], [84, 118], [84, 35]]).poly([[1, 52], [33, 52], [33, 60], [1, 60]], { fill: FC.pap, close: true }).poly([[85, 52], [183, 52], [183, 60], [85, 60]], { fill: FC.pap, close: true }).poly([[112, 22], [156, 22], [156, 52], [112, 52]], { fill: FC.pap, close: true })
+        .text(134, 42, "yük", "middle", FC.ink, 12).arrow(17, 12, 17, 48).text(26, 24, "F", "start", FC.vec);
+      const o = hokm([["Porşenlərin altında mayenin təzyiqi eynidir.", true, "Paskal qanununa görə təzyiq hər tərəfə eyni ötürülür."], ["Mayenin böyük porşenə təsir qüvvəsi kiçik porşenə təsir qüvvəsindən böyükdür.", true, "təzyiq eynidir, sahə böyükdür."], ["Kiçik porşen böyük porşendən çox yol gedir.", true, "maye sıxılmır: S₁l₁ = S₂l₂."], ["F qüvvəsinin işi yükü qaldıran qüvvənin işinə bərabərdir.", true, "qüvvədə nə qədər qazanılırsa, yolda o qədər itirilir."],
+        ["Pres işdə qazanc verir.", false, "yalnız qüvvədə qazanc var, işdə yoxdur."], ["Böyük porşenin altında mayenin təzyiqi daha böyükdür.", false, "təzyiqlər eynidir."], ["Böyük porşen kiçik porşendən çox yol gedir.", false, "böyük porşen daha az yol gedir."], ["Kiçik porşenin sahəsini kiçiltsək, eyni yükü saxlamaq üçün daha böyük F lazımdır.", false, "F = P·S₁/S₂: S₁ kiçiləndə F də kiçilir."]]);
+      return q(o, { svg: f.svg(), text: bendli("Hidravlik presdə kiçik porşenə F qüvvəsi ilə basıb böyük porşenin üstündəki yükü yavaş-yavaş qaldırırlar. Sürtünmə, porşenlərin kütləsi və maye sütununun çəkisi nəzərə alınmır.", o.bend, "Bu fikirlərdən hansılar doğrudur?"), solution: o.niye }); };
+
+    return [ters, tersQab, ucQab, ucQab, kran, qazQol, torr, qarisiq, qrafik, kublar, kesmek, press];
+  })();
+  IMT.anlama = ANLAMA;
+  // ==anlama-end==
   levels.push(Oyun.imtLevel(IMT));
   window.__imtahan = IMT;
 

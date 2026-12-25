@@ -120,10 +120,71 @@
   const answerText = (q, v) => v == null ? "(vaxt bitdi, cavab yoxdur)" : q.choices ? (q.choices[v] || "")
     : q.sec ? v.map(i => q.sec.soz[i]).join(", ") : q.bol ? v.map((g, i) => q.bol.soz[i] + " → " + (q.bol.qrup[g] || "?")).join("; ") : String(v);
   function again(make, n = 400) { for (let i = 0; i < n; i++) { const q = make(); if (q) return q; } throw new Error("again: no valid problem after " + n + " tries"); }
+  // ==anlama-begin==
+  // ---- "anlama" questions (father, 25 Dec 2026): no arithmetic, "what happens if…" with a figure. A topic file puts its
+  // generators into IMT.anlama; the exam level then draws from them half of the time (the 10-question test is unchanged).
+  const pickOf = a => a[Math.floor(Math.random() * a.length)];
+  const mixed = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const FC = { ink: "var(--ink,#1c2433)", acc: "var(--accent,#2c4a8a)", mut: "var(--muted,#5b6578)", pap: "var(--sheet,#fff)", vec: "var(--vec,#b4561b)", wat: "var(--accent-soft,#e6ecf7)" };
+  // exact ink box of a label (canvas); the self-test in node has no canvas, there an estimate is enough
+  let olcu = null;
+  function inkBox(t, a, sz) {
+    if (olcu === null) { try { olcu = document.createElement("canvas").getContext("2d"); } catch (e) { olcu = false; } }
+    if (!olcu) { const w = t.length * sz * .58, l = a === "middle" ? w / 2 : a === "end" ? w : 0; return [l, w - l, sz * .72, 0]; }
+    olcu.font = `700 ${sz}px ${getComputedStyle(document.body).fontFamily}`; olcu.textAlign = a === "middle" ? "center" : a === "end" ? "right" : "left";
+    const m = olcu.measureText(t); return [m.actualBoundingBoxLeft, m.actualBoundingBoxRight, m.actualBoundingBoxAscent, m.actualBoundingBoxDescent];
+  }
+  // drawing that measures itself: the viewBox is the content plus the same 12-unit margin on every side
+  function fig(aria) {
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, s = "";
+    const r = n => +(+n).toFixed(1), see = (x, y, p = 1) => { x0 = Math.min(x0, x - p); x1 = Math.max(x1, x + p); y0 = Math.min(y0, y - p); y1 = Math.max(y1, y + p); };
+    const o = {
+      line(a, b, c, d, col = FC.ink, w = 2, ex = "") { const e = /marker/.test(ex) ? 4 : w / 2; see(a, b, /start/.test(ex) ? e : w / 2); see(c, d, e); s += `<line x1="${r(a)}" y1="${r(b)}" x2="${r(c)}" y2="${r(d)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"${ex}/>`; return o; },
+      dash(a, b, c, d) { return o.line(a, b, c, d, FC.mut, 1.2, ' stroke-dasharray="4 3"'); },
+      arrow(a, b, c, d, col = FC.vec) { return o.line(a, b, c, d, col, 2.5, ' marker-end="url(#oyf-ar)"'); },
+      dim(a, b, c, d) { return o.line(a, b, c, d, FC.mut, 1.5, ' marker-start="url(#oyf-ar)" marker-end="url(#oyf-ar)"'); },
+      poly(pts, { fill = "none", col = FC.ink, w = 2, close = false, op = 1 } = {}) { pts.forEach(p => see(p[0], p[1], w / 2));
+        s += `<path d="M${pts.map(p => r(p[0]) + " " + r(p[1])).join("L")}${close ? "Z" : ""}" fill="${fill}"${op < 1 ? ` fill-opacity="${op}"` : ""} stroke="${w ? col : "none"}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`; return o; },
+      circle(x, y, q, fill = FC.pap, col = FC.ink, w = 2) { see(x, y, q + w / 2); s += `<circle cx="${r(x)}" cy="${r(y)}" r="${q}" fill="${fill}" stroke="${w ? col : "none"}" stroke-width="${w}"/>`; return o; },
+      text(x, y, t, a = "middle", col = FC.ink, sz = 13) { const [l, rr, up, dn] = inkBox(String(t), a, sz); see(x - l, y - up, 0); see(x + rr, y + dn, 0);
+        s += `<text x="${r(x)}" y="${r(y)}" text-anchor="${a}" font-size="${sz}" font-weight="700" fill="${col}" font-family="inherit">${t}</text>`; return o; },
+      // circuit parts, drawn on top of a horizontal wire
+      maska(x, y, w, hh) { return o.poly([[x - w, y - hh], [x + w, y - hh], [x + w, y + hh], [x - w, y + hh]], { fill: "var(--paper,#fff)", w: 0, close: true }); },
+      rez(x, y, t, u = -13) { o.poly([[x - 19, y - 7], [x + 19, y - 7], [x + 19, y + 7], [x - 19, y + 7]], { fill: FC.pap, close: true }); return t ? o.text(x, y + u, t, "middle", FC.ink, 12) : o; },
+      lampa(x, y, t, u = -17) { o.circle(x, y, 11).line(x - 7.8, y - 7.8, x + 7.8, y + 7.8, FC.ink, 1.5).line(x - 7.8, y + 7.8, x + 7.8, y - 7.8, FC.ink, 1.5); return t ? o.text(x, y + u, t, "middle", FC.ink, 12) : o; },
+      cihaz(x, y, t) { return o.circle(x, y, 12.5).text(x, y + 4.5, t, "middle", FC.acc, 12); },
+      menbe(x, y, t = "U") { o.maska(x, y, 4, 12).line(x - 4, y - 11, x - 4, y + 11).line(x + 4, y - 6, x + 4, y + 6, FC.ink, 3); return t ? o.text(x + 12, y + 16, t, "start", FC.ink, 12) : o; },
+      acar(x, y, t = "K") { return o.maska(x, y, 12, 4).circle(x - 12, y, 2.5, FC.ink).circle(x + 12, y, 2.5, FC.ink).line(x - 12, y, x + 9, y - 13).text(x - 2, y - 17, t, "middle", FC.vec, 12); },
+      reostat(x, y, t = "R") { return o.rez(x, y, t, 22).poly([[x + 30, y], [x + 30, y - 24], [x, y - 24]]).arrow(x, y - 24, x, y - 8, FC.ink); },
+      svg() { const d = document.createElement("div"), m = 12;
+        d.innerHTML = `<svg viewBox="${r(x0 - m)} ${r(y0 - m)} ${r(x1 - x0 + 2 * m)} ${r(y1 - y0 + 2 * m)}" class="oy-svg" role="img" aria-label="${aria}"><defs><marker id="oyf-ar" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>${s}</svg>`;
+        return d.firstChild; },
+    };
+    return o;
+  }
+  // five options from texts: the right one and four others from the pool
+  const besh = (right, pool) => ae(right, mixed([...new Set(pool)].filter(x => x !== right)).slice(0, 4), x => x);
+  // how each quantity changes: right = ["artır", "dəyişmir"]
+  const DEY = ["artır", "azalır", "dəyişmir"];
+  const deyis = (ad, right) => { let all = [[]]; ad.forEach(() => { all = all.flatMap(p => DEY.map(d => [...p, d])); }); const f = p => p.map((d, i) => ad[i] + " " + d).join(", "); return besh(f(right), all.map(f)); };
+  // order of three values: "p₂ > p₁ = p₃"
+  const ALT = ["₁", "₂", "₃"];
+  const siraYaz = (ad, v) => { const e = (a, b) => Math.abs(a - b) < 1e-9, ix = v.map((_, i) => i).sort((a, b) => e(v[a], v[b]) ? a - b : v[b] - v[a]); return ix.map((k, i) => (i ? (e(v[k], v[ix[i - 1]]) ? " = " : " > ") : "") + ad + ALT[k]).join(""); };
+  const sira = (ad, v) => { const all = []; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) for (let c = 0; c < 3; c++) all.push(siraYaz(ad, [a, b, c])); return besh(siraYaz(ad, v), all); };
+  // three statements I–III from a pool of [text, true?, why]; the options are sets of statements
+  function hokm(pool) {
+    let t; do t = mixed(pool).slice(0, 3); while (!t.some(x => x[1]));
+    const RO = ["I", "II", "III"], ad = ix => ix.length === 1 ? "Yalnız " + RO[ix[0]] : ix.length === 3 ? "I, II və III" : ix.map(i => RO[i]).join(" və ");
+    const sets = [[0], [1], [2], [0, 1], [0, 2], [1, 2], [0, 1, 2]].map(ad);
+    return { ...besh(ad([0, 1, 2].filter(i => t[i][1])), sets), bend: t.map((x, i) => RO[i] + ". " + x[0]), niye: t.map((x, i) => RO[i] + " — " + (x[1] ? "doğrudur" : "yanlışdır") + ": " + x[2]).join(" ") };
+  }
+  const bendli = (bas, bend, son) => h("span", {}, bas, ...bend.map(b => h("span", { style: "display:block;margin-top:4px" }, b)), h("span", { style: "display:block;margin-top:8px" }, son));
+  const anl = { pick: pickOf, mixed, FC, fig, besh, deyis, sira, siraYaz, hokm, bendli };
+  // ==anlama-end==
   // the game level made of the exam-format questions: one of them at random each time (Boss comes after it)
   const imtLevel = (imt, extra) => ({ id: "imtahan", ad: "İmtahan səviyyəsi", imt: true,
     izah: "Sual imtahandakı kimidir: variantlar tipik səhvlərdən qurulub. Kağızda həll et, sonra seç və ya yaz.",
-    gen: () => { const s = imt.suallar[Math.floor(Math.random() * imt.suallar.length)]; return s.gen(); }, ...(extra || {}) });
+    gen: () => { if (imt.anlama && Math.random() < .5) return pickOf(imt.anlama)(); const s = imt.suallar[Math.floor(Math.random() * imt.suallar.length)]; return s.gen(); }, ...(extra || {}) });
   const TIP = { qapali: "Qapalı (A–E)", kod: "Kodlaşdırılan", yazili: "Yazılı" };
 
   // photos of written work (Skilly.sekil, Firestore): Fikrət adds and removes, the father only looks (as in rfo-final.js)
@@ -676,5 +737,5 @@
     return { state: st, drawTest };
   }
 
-  window.Oyun = { mount, parse, h, okForm, simpler, ae, again, num, imtLevel, isRight, answerText };
+  window.Oyun = { mount, parse, h, okForm, simpler, ae, again, num, imtLevel, isRight, answerText, anl };
 })();

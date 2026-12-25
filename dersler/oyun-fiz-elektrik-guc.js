@@ -401,6 +401,68 @@ const CK = (() => {
         solution: `Mühərrikin aldığı güc UI = ${U}·${I} = ${U * I} W. Sarğıda istiliyə gedən: I²r = ${I * I}·${F(r)} = ${F(I * I * r)} W. Mexaniki güc: ${U * I} − ${F(I * I * r)} = ${F(Pm)} W. Sabit sürətdə F = mg, P = Fv = mgv → m = P/(gv) = ${F(Pm)}/(10·${F(v)}) = ${F(right)} kq. Tələlər: istilik itkisini unutmaq (${F(w[0])} kq), g-ni unutmaq (${F(w[1])} kq), istilik gücünü faydalı saymaq (${F(w[2])} kq), I²r əvəzinə I·r (${F(w[3])} kq).` });
     }) },
   ] };
+  // ==anlama-begin==
+  // ---- "anlama" questions (father, 25 Dec 2026; ideas of the TYT question book used at FRİTL, own texts and figures)
+  const ANLAMA = (() => {
+    const { pick, FC, fig, deyis, sira, siraYaz, besh, hokm, bendli, mixed } = Oyun.anl;
+    const q = (o, rest) => ({ ...rest, choices: o.choices, correct: o.correct, show: o.choices[o.correct] });
+    // R₁ in series with (R₂ ∥ R₃)  or  R₁ ∥ (R₂ + R₃): lamps numbered by the permutation p
+    const sxemA = (f, p, ac) => { f.poly([[110, 40], [0, 40], [0, 125], [225, 125], [225, 40], [205, 40]]).poly([[110, 15], [205, 15], [205, 70], [110, 70]], { close: true }).lampa(55, 40, "L" + p[0]).lampa(ac ? 135 : 157, 15, "L" + p[1]).lampa(ac ? 135 : 157, 70, "L" + p[2]).menbe(110, 125); return f; };
+    const sxemB = (f, p) => f.poly([[0, 20], [190, 20], [190, 125], [0, 125]], { close: true }).line(0, 70, 190, 70).lampa(95, 20, "L" + p[0]).lampa(60, 70, "L" + p[1]).lampa(130, 70, "L" + p[2]).menbe(95, 125);
+    const alt = ["₁", "₂", "₃"], LAMP = "Lampaların müqaviməti sabitdir, mənbə idealdır.";
+
+    // 1. brightness order of three identical lamps
+    const parlaq = () => { const a = Math.random() < .5, o = mixed([0, 1, 2]), p = o.map(i => alt[i]), f = fig("Üç eyni lampadan qurulmuş dövrə"), v = [0, 0, 0]; (a ? sxemA : sxemB)(f, p); o.forEach((n, i) => { v[n] = i === 0 ? 4 : 1; });
+      return q(sira("P", v), { svg: f.svg(), text: `Üç eyni lampa şəkildəki kimi qoşulub. Lampaların güclərini (parlaqlığını) müqayisə et. ${LAMP}`,
+        solution: a ? `L${p[0]} lampasından bütün cərəyan keçir, qalan ikisinin hər birindən yarısı. P = I²R olduğu üçün L${p[0]} 4 dəfə güclü yanır, qalan ikisi eynidir: ${siraYaz("P", v)}. Tələ: "cərəyan birinci lampada sərf olunur" düşünmək.` : `L${p[0]} birbaşa mənbəyə qoşulub, gərginliyi U-dur. Qalan ikisi ardıcıldır, hərəsinə U/2 düşür. P = U²/R olduğu üçün L${p[0]} 4 dəfə güclüdür: ${siraYaz("P", v)}.` }); };
+
+    // 2. a switch in a lamp circuit
+    const acar = () => { const k = pick(["qol", "qısa", "ideal"]), f = fig("Açarlı lampa dövrəsi");
+      if (k === "qol") sxemA(f, alt, true).acar(178, 70); else if (k === "qısa") f.poly([[0, 40], [200, 40], [200, 120], [0, 120]], { close: true }).lampa(55, 40, "L₁").lampa(140, 40, "L₂", 27).poly([[108, 40], [108, 5], [172, 5], [172, 40]]).acar(140, 5).menbe(100, 120); else f.poly([[0, 20], [180, 20], [180, 120], [0, 120]], { close: true }).line(0, 68, 180, 68).lampa(90, 20, "L₁").lampa(120, 68, "L₂").acar(55, 68).menbe(90, 120);
+      const T = { qol: [["P₁", "P₂"], ["artır", "azalır"], "L₃ paralel qoşulur: ümumi müqavimət azalır, ümumi cərəyan və L₁-in gücü artır. L₁-də gərginlik artdığı üçün paralel hissəyə az gərginlik qalır, L₂-nin gücü azalır."], qısa: [["P₁", "P₂"], ["artır", "azalır"], "Açar L₂-ni qısa qapayır: L₂ sönür (gücü sıfır olur), mənbənin bütün gərginliyi L₁-ə düşür və L₁ daha parlaq yanır."], ideal: [["P₁", "P"], ["dəyişmir", "artır"], "Mənbə idealdır: L₁-də gərginlik açardan asılı olmayaraq U-dur, gücü dəyişmir. L₂ də yanır, mənbənin ümumi gücü artır. Tələ: cərəyanın L₁-dən \"götürüldüyünü\" düşünmək."] }[k];
+      return q(deyis(T[0], T[1]), { svg: f.svg(), text: `Lampalar eynidir. Açıq olan K açarını bağlayırlar. ${k === "ideal" ? "L₁ lampasının gücü P₁ və mənbənin verdiyi ümumi güc P" : "L₁ və L₂ lampalarının gücləri P₁ və P₂"} necə dəyişir? ${LAMP}`, solution: T[2] }); };
+
+    // 3. a lamp burns out
+    const yandi = () => { const k = pick([0, 1, 2]), f = fig("Üç eyni lampadan qurulmuş dövrə"); if (k < 2) sxemA(f, alt); else sxemB(f, alt);
+      const T = [["L₂", ["P₁", "P₃"], ["azalır", "artır"], "L₂ olan qol açılır: ümumi müqavimət artır, ümumi cərəyan azalır, L₁ zəif yanır. L₁-ə az gərginlik düşür, L₃-ə isə çox qalır: L₃ güclü yanır."], ["L₁", ["P₂", "P₃"], ["azalır", "azalır"], "L₁-dən bütün cərəyan keçir. O yananda dövrə açılır, L₂ və L₃ sönür: hər ikisinin gücü sıfıra düşür."], ["L₂", ["P₁", "P₃"], ["dəyişmir", "azalır"], "L₃ yanmış lampa ilə ardıcıl qoşulub, ona görə sönür (gücü sıfıra düşür). L₁ birbaşa ideal mənbəyə qoşulub, gərginliyi və gücü dəyişmir."]][k];
+      return q(deyis(T[1], T[2]), { svg: f.svg(), text: `Üç eyni lampa şəkildəki kimi qoşulub və işıqlanır. ${T[0]} lampasının spiralı qırılır (lampa xarab olur). ${T[1][0].replace("P", "L")} və ${T[1][1].replace("P", "L")} lampalarının gücləri ${T[1][0]} və ${T[1][1]} necə dəyişir? ${LAMP}`, solution: T[3].replace("O yananda", "O xarab olanda").replace("yanmış lampa", "xarab lampa") }); };
+
+    // 4. three different resistors, all in series or all in parallel
+    const muqavimet = () => { const r = mixed([1, 2, 3]), ard = Math.random() < .5, f = fig(ard ? "Üç rezistor ardıcıl qoşulub" : "Üç rezistor paralel qoşulub"), t = i => `${i + 1}) ${r[i] > 1 ? r[i] : ""}R`;
+      if (ard) f.poly([[0, 20], [230, 20], [230, 90], [0, 90]], { close: true }).rez(45, 20, t(0), -16).rez(115, 20, t(1), -16).rez(185, 20, t(2), -16).menbe(115, 90); else f.poly([[0, 20], [130, 20], [130, 160], [0, 160]], { close: true }).line(0, 64, 130, 64).line(0, 108, 130, 108).rez(65, 20, t(0), -16).rez(65, 64, t(1), -16).rez(65, 108, t(2), -16).menbe(65, 160);
+      const v = ard ? r : r.map(x => 1 / x);
+      return q(sira("P", v), { svg: f.svg(), text: "Rezistorların nömrələri və müqavimətləri sxemdə yazılıb. Onlarda ayrılan gücləri müqayisə et.",
+        solution: ard ? `Ardıcıl birləşmədə cərəyan eynidir, P = I²R: böyük müqavimətdə böyük güc ayrılır. ${siraYaz("P", v)}. Tələ: P = U²/R düsturuna baxıb "böyük müqavimət — kiçik güc" demək; burada gərginliklər fərqlidir.` : `Paralel birləşmədə gərginlik eynidir, P = U²/R: kiçik müqavimətdə böyük güc ayrılır. ${siraYaz("P", v)}. Tələ: P = I²R düsturuna baxıb "böyük müqavimət — böyük güc" demək; burada cərəyanlar fərqlidir.` }); };
+
+    // 5. two lamps with different nominal power
+    const nominal = () => { const [a, b] = pick([[40, 100], [25, 60], [60, 100], [25, 100]]), ard = Math.random() < .5, f = fig(ard ? "İki lampa şəbəkəyə ardıcıl qoşulub" : "İki lampa şəbəkəyə paralel qoşulub");
+      if (ard) f.poly([[0, 70], [0, 20], [200, 20], [200, 70]]).lampa(55, 20, `${a} W`).lampa(145, 20, `${b} W`); else f.poly([[0, 100], [0, 20], [200, 20], [200, 100]]).line(0, 66, 200, 66).lampa(100, 20, `${a} W`).lampa(100, 66, `${b} W`); const y = ard ? 72 : 102; f.circle(0, y, 3).circle(200, y, 3).text(100, y + 5, "220 V", "middle", FC.mut);
+      const o = hokm([[`${a} W-lıq lampanın müqaviməti daha böyükdür.`, true, "R = U²/P, nominal gərginlik eynidir."], ard ? [`${a} W-lıq lampa daha parlaq yanır.`, true, "cərəyan eynidir, P = I²R, müqaviməti böyük olan güclü yanır."] : [`${b} W-lıq lampa daha parlaq yanır.`, true, "hər ikisi nominal gərginlikdədir."], ard ? [`${b} W-lıq lampa daha parlaq yanır.`, false, "bu, yalnız paralel qoşulanda belədir."] : [`${a} W-lıq lampa daha parlaq yanır.`, false, "bu, ardıcıl qoşulanda belə olardı."],
+        ard ? ["Hər iki lampa nominal gücündən zəif yanır.", true, "hər birinə 220 V-dan az gərginlik düşür."] : ["Hər iki lampa nominal gücü ilə yanır.", true, "hər birinə 220 V düşür."], ard ? ["Lampalardan eyni cərəyan keçir.", true, "ardıcıl birləşmədir."] : ["Lampalardan eyni cərəyan keçir.", false, "gərginlik eynidir, müqavimətlər fərqlidir."], ard ? ["Lampaların gərginlikləri eynidir.", false, "müqaviməti böyük olana böyük gərginlik düşür."] : [`${b} W-lıq lampadan daha böyük cərəyan keçir.`, true, "I = P/U."], ard ? [`Ümumi güc ${a + b} W-dır.`, false, "lampalar nominal rejimdə deyil, ümumi güc xeyli kiçikdir."] : [`Ümumi güc ${a + b} W-dır.`, true, "nominal güclər toplanır."]]);
+      return q(o, { svg: f.svg(), text: bendli(`Üzərində "220 V, ${a} W" və "220 V, ${b} W" yazılmış iki lampa 220 V-luq şəbəkəyə ${ard ? "ardıcıl" : "paralel"} qoşulub. Lampalar eyni tiplidir (güclü olan daha parlaq yanır), müqavimətləri sabit sayılır.`, o.bend, "Bu fikirlərdən hansılar doğrudur?"), solution: o.niye }); };
+
+    // 6. kettle: power and heating time
+    const caydan = () => { const T = pick([["Spiralın yarısını kəsib atırlar və qalanını həmin şəbəkəyə qoşurlar", ["artır", "azalır"], "Müqavimət 2 dəfə azalır, U sabitdir: P = U²/R artır, su tez qaynayır. Tələ: qısa spiralın zəif qızdırdığını düşünmək."], ["Çaydandakı spirala onunla eyni olan ikinci spiral ardıcıl qoşurlar (hər ikisi suyun içindədir)", ["azalır", "artır"], "Ümumi müqavimət artır, U sabitdir: P = U²/R azalır, su gec qaynayır."], ["Çaydandakı spirala onunla eyni olan ikinci spiral paralel qoşurlar (hər ikisi suyun içindədir)", ["artır", "azalır"], "Ümumi müqavimət azalır, U sabitdir: güc 2 dəfə artır, su tez qaynayır."], ["Şəbəkənin gərginliyi azalır", ["azalır", "artır"], "R sabitdir, P = U²/R azalır, eyni istilik üçün çox vaxt lazımdır."], ["Çaydana daha çox su tökürlər", ["dəyişmir", "artır"], "Güc U və R ilə müəyyən olunur, sudan asılı deyil. Qızdırmaq üçün lazım olan istilik Q = cmΔT artır, vaxt da artır."]]);
+      const f = fig("Elektrik çaydanı: suyun içində spiral, şəbəkəyə qoşulub"); f.poly([[10, 30], [110, 30], [110, 100], [10, 100]], { fill: FC.wat, w: 0, close: true }).line(10, 30, 110, 30, FC.acc).poly([[10, 5], [10, 100], [110, 100], [110, 5]]); f.poly([[140, 82], [90, 82], [82, 72], [74, 90], [66, 72], [58, 90], [50, 72], [42, 90], [34, 72], [28, 92], [140, 92]], { col: FC.vec, w: 2.5 }).circle(143, 82, 3).circle(143, 92, 3).text(152, 92, "U", "start").text(60, 54, "su");
+      return q(deyis(["P", "t"], T[1]), { svg: f.svg(), text: `Elektrik çaydanı sabit gərginlikli şəbəkəyə qoşulub. ${T[0]}. Çaydanın gücü P və suyun qaynama temperaturuna qədər qızma vaxtı t necə dəyişir? (İtki yoxdur, spiralın müqaviməti temperaturdan asılı deyil, suyun başlanğıc temperaturu eynidir.)`.replace("sabit gərginlikli şəbəkəyə", T[0].startsWith("Şəbəkənin") ? "şəbəkəyə" : "sabit gərginlikli şəbəkəyə"), solution: T[2] }); };
+
+    // 7. lamp and rheostat
+    const reostat = () => { const ard = Math.random() < .5, art = Math.random() < .5, f = fig(ard ? "Lampa və reostat ardıcıl qoşulub" : "Lampa və reostat ideal mənbəyə paralel qoşulub");
+      if (ard) f.poly([[0, 40], [190, 40], [190, 110], [0, 110]], { close: true }).lampa(50, 40, "L").reostat(125, 40, "R").menbe(95, 110); else f.poly([[0, 20], [180, 20], [180, 145], [0, 145]], { close: true }).line(0, 80, 180, 80).lampa(90, 20, "L").reostat(90, 80, "R").menbe(90, 145);
+      const d = art ? "azalır" : "artır";
+      return q(deyis(["P_L", "P"].map(x => x.replace("P_L", "Pʟ")), [ard ? d : "dəyişmir", d]), { svg: f.svg(), text: `Reostatın müqavimətini ${art ? "artırırlar" : "azaldırlar"}. Lampanın gücü Pʟ və mənbənin verdiyi ümumi güc P necə dəyişir? ${LAMP}`.replace("Lampaların", "Lampanın"),
+        solution: `Ümumi müqavimət ${art ? "artır" : "azalır"}, mənbənin gücü P = U²/R_üm ${d}. ${ard ? `Lampadan keçən cərəyan ${d}, onun gücü I²R də ${d}.` : "Lampa isə birbaşa ideal mənbəyə qoşulub: gərginliyi U qalır, gücü dəyişmir. Tələ: reostatın həmişə lampanın parlaqlığını dəyişdiyini düşünmək."}` }); };
+
+    // 8. heat in wires of the same material
+    const mefil = () => { let w, r; do { w = [0, 0, 0].map(() => [pick([1, 2, 3]), pick([1, 2, 4])]); r = w.map(([l, s]) => l / s); } while (new Set(w.map(String)).size < 3 || new Set(r).size === 1); const ard = Math.random() < .5, v = ard ? r : r.map(x => 1 / x), f = fig("Eyni materialdan üç naqil, uzunluqları və en kəsikləri yazılıb"), k = n => n > 1 ? n : "";
+      w.forEach(([l, s], i) => { const y = 20 + i * 48, h = 5 * Math.sqrt(s); f.text(-14, y + 5, String(i + 1)).poly([[0, y - h], [l * 34, y - h], [l * 34, y + h], [0, y + h]], { fill: FC.wat, close: true }).text(l * 34 + 12, y + 5, `${k(l)}L, ${k(s)}S`, "start", FC.ink, 12); });
+      return q(sira("Q", v), { svg: f.svg(), text: `Eyni materialdan üç naqilin uzunluğu və en kəsiyinin sahəsi şəkildə yazılıb. Naqilləri mənbəyə ${ard ? "ardıcıl" : "paralel"} qoşurlar. Eyni müddətdə naqillərdə ayrılan istilik miqdarlarını müqayisə et. (Müqavimətin temperaturdan asılılığı nəzərə alınmır.)`,
+        solution: `R = ρL/S, nisbətlər L/S: ${w.map(([l, s], i) => `${i + 1}) ${l}/${s}`).join(", ")}. ${ard ? "Ardıcıl birləşmədə cərəyan eynidir, Q = I²Rt: böyük müqavimətdə çox istilik ayrılır." : "Paralel birləşmədə gərginlik eynidir, Q = U²t/R: kiçik müqavimətdə çox istilik ayrılır."} ${siraYaz("Q", v)}. Tələ: düsturu birləşmənin növünə baxmadan seçmək.` }); };
+
+    return [parlaq, acar, yandi, muqavimet, nominal, caydan, reostat, mefil];
+  })();
+  IMT.anlama = ANLAMA;
+  // ==anlama-end==
   levels.push(Oyun.imtLevel(IMT));
   window.__imtahan = IMT;
 
