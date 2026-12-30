@@ -88,10 +88,15 @@ ISL_NEED = closure([k + ":" + t["ad"] for k in d for t in d[k] if t["status"] ==
 # those two come first in the math track, Ehtimal does not start before the week after the exam
 SINAQ_FIRST = {"Çoxluqlar, Eyler-Venn diaqramı", "Viyet teoremi"}
 NOT_BEFORE = {"riyaziyyat:Ehtimal: toplama və vurma prinsipləri, hadisənin ehtimalı": dt.date(2026, 12, 21)}
+# the olympiad-math topics taken in physics hours wait until after the RFO district round (~mid-January 2027), so that
+# heat and electricity, about half of its questions, get those hours (father, 30 Dec 2026)
+# So do the physics topics that are not on the round's list. Heat and charge need "Tam üstlü qüvvət": first in math.
+NOT_BEFORE.update({key: dt.date(2027, 1, 18) for key in FR_KEYS | {"fizika:" + t["ad"] for t in d["fizika"] if t["ad"] not in RAYON_FIRST}})
+MATH_FIRST = ["Tam üstlü qüvvət, ədədin standart şəkli", "Kvadrat tənlik, diskriminant"]
 def prio(k, i, t):  # lower = earlier
     urgent = -2 if t["status"] == "isl" else -1 if k + ":" + t["ad"] in ISL_NEED else 0
     if k == "olimpiada": return (urgent, 0 if (t["bolme"] in OLY_CORE or t["ad"] in OLY_CORE_TOPICS or t["status"] == "isl") else 1, i)
-    if k == "riyaziyyat": return (urgent, -1 if t["ad"] in SINAQ_FIRST else PHYS_NEED.get(k + ":" + t["ad"], 99), i)
+    if k == "riyaziyyat": return (urgent, MATH_FIRST.index(t["ad"]) - 5 if t["ad"] in MATH_FIRST else -1 if t["ad"] in SINAQ_FIRST else PHYS_NEED.get(k + ":" + t["ad"], 99), i)
     if k == "azdili": return (urgent, i)
     return (urgent, 0 if t["ad"] in RAYON_FIRST else 1, i)
 # continuous time per track (in weeks). A topic starts when its track is free and all its prerequisites are FINISHED
