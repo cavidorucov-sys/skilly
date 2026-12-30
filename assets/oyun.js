@@ -395,6 +395,8 @@
       if (!testRoot) return;
       if (imtBusy) { testRoot.replaceChildren(imtRoot); return; } // an exam-format test is running: keep it on screen
       drawTestOld(); drawImt();
+      const chk = check();
+      if (chk && !chk.ok) testRoot.prepend(checkBox(chk));
       // the topic's state on top, so a passed old test plus a passed exam-format test read as "fully closed" (father, 18 Nov 2026)
       if (inBag()) {
         const tam = (() => { try { return JSON.parse(localStorage.getItem("skilly-tam") || "[]").includes(cfg.link); } catch (e) { return false; } })();
@@ -420,14 +422,6 @@
         return;
       }
       const last = st.test;
-      const due = window.Skilly ? Skilly.dueReviews(cfg.key) : [];
-      if (due.length && last && last.passed) {
-        const r = due[0];
-        testRoot.replaceChildren(h("div", { class: "oy-intro" }, h("h2", {}, "Yaddaş yoxlaması"),
-          h("p", {}, r.n + " sual. İlk cəhddə hamısı düz olmalıdır" + (r.n > 3 ? " (ən çox 1 səhv)" : "") + "; səhv olan sual qalır, düzünü tapana qədər. Çox səhv olarsa, həmin səviyyələr yenidən açılır və mövzu təkrar “İşlənir” olur."),
-          h("button", { type: "button", class: "btn", on: { click: () => runReview(r) } }, "Başla")));
-        return;
-      }
       // closed by the old test and the topic has an exam-format test: the old one is done, only the new one is the next step
       // (a "Start again" button here led to retaking the old test instead of the new one — father, 18 Nov 2026)
       if (IMT && inBag()) {
@@ -460,43 +454,56 @@
       if (cfg.onPass) cfg.onPass();
       // closed now, on this page too (the sync would add it only on the next load)
       if (!(window.Skilly && Skilly.viewer && Skilly.viewer())) try { const b = JSON.parse(localStorage.getItem("skilly-bag") || "[]"); if (!b.includes(cfg.link)) { b.push(cfg.link); localStorage.setItem("skilly-bag", JSON.stringify(b)); } } catch (e) {}
-      if (window.Skilly) Skilly.planReview(cfg.key, cfg.link, cfg.title);
       const part = IMT && !(st.imt && st.imt.passed);
       testRoot.replaceChildren(h("div", { class: "oy-done" }, h("b", {}, part ? "Sınaq bitdi — mövzu qismən bağlandı. Tam bağlanması üçün imtahan formatlı sınaq qalıb." : "Sınaq bitdi — mövzu bağlandı ✓"),
         part ? h("button", { type: "button", class: "btn", on: { click: () => drawTest() } }, "İmtahan formatlı sınağa keç →") : null,
         h("p", {}, "İlk cəhddə düz: " + bal + " / " + cfg.test.n + "."),
         h("ol", { class: "oy-review" }, ...qs.map((x, i) => h("li", { class: res[i].wrong ? "no" : "ok" }, (res[i].wrong ? "↻ " : "✓ ") + (typeof x.q.text === "string" ? x.q.text : x.q.text.textContent) + (res[i].wrong ? " — " + res[i].wrong + " səhv cəhddən sonra düz" : "")))),
-        h("p", {}, "Bir həftə sonra 3 suallıq yaddaş yoxlaması gələcək.")));
+        h("p", {}, "Mövzunun 3 suallıq yaddaş yoxlaması “Təkrar” bölməsindədir.")));
     }
 
-    // spaced review: n random levels, same rules as the test, stricter pass mark
-    async function runReview(r) {
-      if (!st.reviewRun || st.reviewRun.id !== r.id) {
-        const ids = cfg.levels.filter(l => !l.noReview).map(l => l.id).sort(() => Math.random() - .5).slice(0, r.n);
-        while (ids.length < r.n) ids.push(cfg.levels[Math.floor(Math.random() * cfg.levels.length)].id);
-        st.reviewRun = { id: r.id, ids, seeds: ids.map(newSeed), res: [] }; save();
+    // memory check (father, 30 Dec 2026): 3 questions from random levels, all right at the first try. A failed one stays
+    // open on the Təkrar page and is started again with new questions; the topic and its levels are not reopened.
+    const CHECK_N = 3;
+    const check = () => window.Skilly && Skilly.checks ? Skilly.checks()[cfg.link] : null;
+    function checkBox(c) {
+      return h("div", { class: "oy-intro oy-check" }, h("h2", {}, "Yaddaş yoxlaması"),
+        h("p", {}, CHECK_N + " sual. Bağlanması üçün hamısı ilk cəhddə düz olmalıdır; səhv olan sual qalır, düzünü tapana qədər."),
+        c.last ? h("p", { class: "oy-fmt" }, "Son cəhd: " + c.last.bal + " / " + c.last.max) : null,
+        h("button", { type: "button", class: "btn", on: { click: runReview } }, c.last ? "Yenidən başla" : "Başla"));
+    }
+    async function runReview() {
+      if (!st.reviewRun || !st.reviewRun.res || st.reviewRun.ids.length !== CHECK_N) {
+        const ids = cfg.levels.filter(l => !l.noReview).map(l => l.id).sort(() => Math.random() - .5).slice(0, CHECK_N);
+        while (ids.length < CHECK_N) ids.push(cfg.levels[Math.floor(Math.random() * cfg.levels.length)].id);
+        st.reviewRun = { ids, seeds: ids.map(newSeed), res: [] }; save();
       }
-      if (!st.reviewRun.res) { st.reviewRun.res = []; delete st.reviewRun.vals; }
       const run = st.reviewRun, ids = run.ids;
       const box = h("div"); testRoot.replaceChildren(box);
       for (let i = run.res.length; i < ids.length; i++) {
         run.res.push(await ask(genS(L(ids[i]), run.seeds[i]), box, { label: "Yaddaş yoxlaması · " + (i + 1) + " / " + ids.length })); save();
       }
       const res = ids.map((id, i) => ({ id, q: genS(L(id), run.seeds[i]), ok: !run.res[i].wrong, first: run.res[i].first }));
-      delete st.reviewRun;
-      const bal = res.filter(x => x.ok).length, ok = bal >= r.n - (r.n > 3 ? 1 : 0);
-      Skilly.reviewDone(r.id, ok);
+      delete st.reviewRun; save();
+      const bal = res.filter(x => x.ok).length, ok = bal === CHECK_N;
       const at = Date.now(); res.forEach((x, i) => { if (!x.ok) logWrong("yaddaş yoxlaması", "yoxla@" + at + "#" + (i + 1), x.q, x.first); });
-      if (!ok) {
-        res.filter(x => !x.ok).forEach(x => Object.assign(st.lv[x.id], { streak: 0, done: false }));
-        st.boss.passed = false; st.test = { ...st.test, passed: false };
-        try { const b = JSON.parse(localStorage.getItem("skilly-bag") || "[]").filter(x => x !== cfg.link); localStorage.setItem("skilly-bag", JSON.stringify(b)); } catch (e) {}
-        save(); drawMap();
-      }
-      report("yoxla", { bal, max: r.n, qeyd: (ok ? "keçdi" : "keçmədi; yenidən açılan: " + res.filter(x => !x.ok).map(x => x.id).join(", ")) + " (" + r.id + ")" });
-      testRoot.replaceChildren(h("div", { class: "oy-done" + (ok ? "" : " no") }, h("b", {}, "Yaddaş yoxlaması: " + bal + " / " + r.n + (ok ? " ✓" : " — mövzu yenidən açıldı")),
+      report("yoxla", { bal, max: CHECK_N, qeyd: ok ? "keçdi" : "keçmədi; səhv: " + res.filter(x => !x.ok).map(x => x.id).join(", ") });
+      testRoot.replaceChildren(h("div", { class: "oy-done" + (ok ? "" : " no") }, h("b", {}, "Yaddaş yoxlaması: " + bal + " / " + CHECK_N + (ok ? " — bağlandı ✓" : " — bağlanmadı")),
         h("ol", { class: "oy-review" }, ...res.map(x => h("li", { class: x.ok ? "ok" : "no" }, (x.ok ? "✓ " : "↻ ") + (typeof x.q.text === "string" ? x.q.text : x.q.text.textContent) + (x.ok ? "" : " — ilk cəhddə səhv")))),
-        ok ? null : h("button", { type: "button", class: "btn", on: { click: () => cfg.goGame && cfg.goGame() } }, "Oyuna qayıt →")));
+        ok ? null : h("button", { type: "button", class: "btn", on: { click: runReview } }, "Yenidən başla")));
+    }
+    // Until 30 Dec 2026 a failed check reopened the topic and the levels it was wrong in. Such a topic, if nothing else
+    // changed it since, gets back what it had: those levels, the Boss and the final test.
+    function heal() {
+      if (!st.test || st.test.passed || !window.Skilly) return false;
+      const rows = get("skilly-netice", []).map(x => [String(x.id).match(/^(.+)-(test|yoxla|acildi|baglandi)@(\d+)$/), x])
+        .filter(([m]) => m && m[1] === cfg.key).sort((p, q) => p[0][3] - q[0][3]);
+      const [m, x] = rows[rows.length - 1] || [], lv = m && m[2] === "yoxla" && /yenidən açılan: ([^(]+)/.exec(x.qeyd || "");
+      if (!lv) return false;
+      lv[1].split(",").map(s => s.trim()).forEach(id => { if (st.lv[id]) Object.assign(st.lv[id], { done: true, streak: STREAK }); });
+      st.boss.passed = true; st.test = { ...st.test, passed: true };
+      if (!(Skilly.viewer && Skilly.viewer())) save();
+      return true;
     }
 
     // test question: takes an answer without saying whether it is right
@@ -581,9 +588,10 @@
       for (let i = 0; i < list.length; i++) await ask(fixQuestion(list[i]), box, { label: "Düzəliş · " + (i + 1) + " / " + list.length });
       st.test.fixed = Date.now(); save(); settle();
       testRoot.replaceChildren(h("div", { class: "oy-done" }, h("b", {}, "Səhv düzəldildi — mövzu bağlandı ✓"),
-        h("p", {}, "Bir həftə sonra 3 suallıq yaddaş yoxlaması gələcək.")));
+        h("p", {}, "Mövzunun 3 suallıq yaddaş yoxlaması “Təkrar” bölməsindədir.")));
     }
     function settle() {
+      if (heal()) { drawMap(); drawTest(); drawEntry(); }
       // only Fikrət's device decides: a change here always goes with a result in the cloud, else sync would undo it
       if (!st.test || !st.test.passed || (window.Skilly && Skilly.viewer && Skilly.viewer())) return;
       // the exam level came later (15 Nov 2026): a topic closed before it is "partly closed", not reopened
@@ -726,7 +734,7 @@
       imtBusy = false;
     }
 
-    drawMap(); drawTest(); drawEntry();
+    heal(); drawMap(); drawTest(); drawEntry();
     if (st.imtRun && IMT && imtOpen()) runImt();
     // after this device has the other devices' progress (a newer copy reloads the page before this runs)
     (window.Skilly && Skilly.synced ? Skilly.synced : Promise.resolve()).then(settle);

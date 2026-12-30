@@ -330,6 +330,7 @@ sub{font-size:.72em;line-height:0;vertical-align:-.3em}
 
 /* ---- exam format (15 Nov 2026): "İmtahanda necə gəlir" worked examples and the exam-format test */
 .oy-imt{margin-top:22px}
+.oy-check{margin:22px 0}
 .oy-photos{display:grid;gap:8px;justify-items:start}
 .oy-thumbs{display:flex;flex-wrap:wrap;gap:10px}
 .oy-thumb{margin:0;display:grid;gap:4px;font-size:13px;color:var(--muted)}

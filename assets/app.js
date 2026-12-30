@@ -265,7 +265,7 @@ async function pageIndex() {
     // what is really done: a lesson item when its topic is closed, the review item when nothing is waiting there;
     // other items (FRİTL, cüdo, esse) are not tracked here, so a past one only says its time is over
     if (window.Skilly) await Skilly.ready;
-    const left = window.Skilly ? Skilly.dueReviews().reduce((n, r) => n + r.n, 0) + (Skilly.sehvOn ? Skilly.all().filter(e => e.status !== "baglandi").length : 0) : 0;
+    const left = window.Skilly ? openChecks() + (Skilly.sehvOn ? Skilly.all().filter(e => e.status !== "baglandi").length : 0) : 0;
     const doneOf = t => /^dersler\//.test(t.link || "") ? (passedHere().includes(t.link) ? (fullDone(t.link) ? true : "qis") : false) : t.link === "temrar.html" ? left === 0 : null;
     day.isler.forEach(t => {
       const [from, to] = span(t.saat), k = KAT[t.kat] || KAT.misc, done = doneOf(t);
@@ -276,7 +276,7 @@ async function pageIndex() {
       const row = el(t.link ? "a" : "div", { class: "ag " + state + (state === "past" && done === false ? " miss" : ""), ...(t.link ? { href: t.link } : {}) },
         el("span", { class: "ag-time" }, from, el("small", {}, to)),
         el("span", { class: "ag-ic " + k.cls }, icon(iconFor(t.kat, t.is), k.ink)),
-        el("span", { class: "ag-tx" }, el("b", {}, t.is + (t.link === "temrar.html" && window.Skilly ? ` · ${reviewQueue().nowQ} sual` : "")), el("small", {}, note)),
+        el("span", { class: "ag-tx" }, el("b", {}, t.is + (t.link === "temrar.html" && window.Skilly && openChecks() ? ` · ${openChecks()} yoxlama` : "")), el("small", {}, note)),
         t.link ? el("span", { class: "ag-go" }, "Aç →") : null);
       list.append(row);
     });
@@ -508,12 +508,11 @@ function pickWeek(w) {
 }
 const CLOSED_EV = /^((Qismən b|B)ağlandı|İmtahan formatlı sınaq keçildi)/;
 const AYLAR = ["Yanvar", "Fevral", "Mart", "Aprel", "May", "İyun", "İyul", "Avqust", "Sentyabr", "Oktyabr", "Noyabr", "Dekabr"];
-const slot = d => { const x = new Date(d + "T00:00"); while (x.getDay() !== 0 && x.getDay() !== 3) x.setDate(x.getDate() + 1); return iso(x.getFullYear(), x.getMonth(), x.getDate()); };
 const iso = (y, m, d) => y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
 
 async function pageCalendar() {
   const content = el("div", { style: "margin-top:30px" }, el("h1", {}, "Təqvim"),
-    el("p", { class: "lead" }, "Sınaqlar, bu həftənin dərsləri, mövzuların bağlandığı günlər və yaddaş yoxlamaları. Günə toxun — o günün işləri aşağıda açılır."));
+    el("p", { class: "lead" }, "Sınaqlar, bu həftənin dərsləri və mövzuların bağlandığı günlər. Günə toxun — o günün işləri aşağıda açılır."));
   const { w, term } = await shell(content);
   // date → events: deadlines from terminler.json, lessons from the current week
   const ev = {};
@@ -523,8 +522,9 @@ async function pageCalendar() {
   // a week's new topics are not listed separately (father, 11 Nov 2026): they reach the days through the week plan
   (w ? w.butun || w.gunler : []).forEach(g => g.isler.forEach(t => add(g.tarix, { kat: t.kat, is: t.is, saat: t.saat, link: t.link })));
   const today = isoToday();
-  // Fikrət's record (the father sees it through the cloud): the day each topic was closed, and every memory check
-  // on its date with its result — a missed one is marked on the grid
+  // Fikrət's record (the father sees it through the cloud): the day each topic was closed. Memory checks are not shown
+  // here (father, 30 Dec 2026): they live on the Təkrar page. A topic closed once and opened again later (failed check,
+  // level added afterwards) stays on its day as partly closed, and opens at the Game, where the work left is
   if (w && mm && window.Skilly) {
     await Skilly.ready;
     const byLink = {}; for (const k in mm) mm[k].forEach(t => { if (t.ders) byLink[t.ders] = { ...t, kat: LIST_KAT[k] }; });
@@ -533,36 +533,20 @@ async function pageCalendar() {
     const closedOn = {}, fullOn = {};
     res.forEach(x => { const m = String(x.id).match(/^(.+)-(test|baglandi|imtahan)@\d+$/);
       if (m && x.tarix && (m[2] === "baglandi" || /^keçdi/.test(x.qeyd || ""))) { const l = "dersler/" + m[1] + ".html", o = m[2] === "imtahan" ? fullOn : closedOn; if (!o[l] || x.tarix > o[l]) o[l] = x.tarix; } });
-    const full = t => isClosed(t) && fullDone(t.ders);
-    for (const l in closedOn) { const t = byLink[l]; if (!t || !isClosed(t)) continue;
+    const full = t => isClosed(t) && fullDone(t.ders), again = t => !isClosed(t) && !!closedOn[t.ders];
+    const AC = ["Qismən bağlanıb — Oyunda səviyyə və sınaqlar qalıb", ST.qis[1], ST.qis[2]];
+    for (const l in closedOn) { const t = byLink[l]; if (!t) continue;
+      if (again(t)) { add(closedOn[l], { kat: t.kat, is: "Qismən bağlandı: " + t.ad, link: l + "#oyun", st: AC, qeyd: "sınaq keçilmişdi — Oyunda açıq səviyyə və sınaqlar qalıb" }); continue; }
       if (!IMT_LINKS.has(l)) add(closedOn[l], { kat: t.kat, is: "Bağlandı: " + t.ad, link: l, st: ST.bag, qeyd: "mövzu bağlandı" });
       else if (full(t)) add(closedOn[l], { kat: t.kat, is: "Bağlandı: " + t.ad, link: l, st: ST.bag, qeyd: "köhnə sınaq" + (fullOn[l] ? "; imtahan formatlı sınaq " + t2(fullOn[l]) : "") + " — mövzu tam bağlanıb" });
-      else add(closedOn[l], { kat: t.kat, is: "Qismən bağlandı: " + t.ad, link: l, st: ST.qis, qeyd: "köhnə sınaq keçildi — imtahan formatlı sınaq qalıb" }); }
+      else add(closedOn[l], { kat: t.kat, is: "Qismən bağlandı: " + t.ad, link: l + "#oyun", st: ST.qis, qeyd: "köhnə sınaq keçildi — imtahan formatlı sınaq qalıb" }); }
     for (const l in fullOn) { const t = byLink[l]; if (t && full(t) && fullOn[l] !== closedOn[l]) add(fullOn[l], { kat: t.kat, is: (closedOn[l] ? "İmtahan formatlı sınaq keçildi: " : "Bağlandı: ") + t.ad, link: l, st: ST.bag, qeyd: "mövzu tam bağlandı" + (closedOn[l] ? " (köhnə sınaq " + t2(closedOn[l]) + ")" : "") }); }
     // a topic counts as started once any of its results exists (entry test, game, test)
     const started = new Set(res.map(x => (String(x.id).match(/^(.+)-[a-z]+@/) || [])[1]).filter(Boolean).map(k => "dersler/" + k + ".html"));
     for (const k in ev) ev[k].forEach(e => { const t = e.link && byLink[e.link]; if (t && !CLOSED_EV.test(e.is)) {
-      e.st = ST[full(t) ? "bag" : isClosed(t) ? "qis" : started.has(t.ders) || t.status === "isl" ? "isl" : "yox"];
+      e.st = again(t) ? AC : ST[full(t) ? "bag" : isClosed(t) ? "qis" : started.has(t.ders) || t.status === "isl" ? "isl" : "yox"];
       if (full(t) && (fullOn[t.ders] || closedOn[t.ders])) e.qeyd = (e.saat ? e.saat + " · " : "") + "bağlanıb " + t2(fullOn[t.ders] || closedOn[t.ders]);
-      else if (isClosed(t) && closedOn[t.ders]) e.qeyd = (e.saat ? e.saat + " · " : "") + "qismən bağlanıb " + t2(closedOn[t.ders]); } });
-    // checks are done in the Wednesday and Sunday review windows (Tuesday and Friday are FRİTL days), at most CAP questions each (as on the Təkrar page):
-    // a waiting one goes to the first window on or after its date that still has room, a done one to the day it was
-    // done, a missed one stays on the window it was due in
-    const used = {}, next = d => { const x = new Date(d + "T00:00"); x.setDate(x.getDate() + 1); return slot(iso(x.getFullYear(), x.getMonth(), x.getDate())); };
-    Skilly.reviews().slice().sort((a, b) => a.due.localeCompare(b.due)).forEach(r => {
-      let at = r.done || slot(r.due);
-      if (!r.done && at >= today) { if (at < slot(today)) at = slot(today); while (used[at] && used[at] + r.n > CAP) at = next(at); used[at] = (used[at] || 0) + r.n; }
-      const t = byLink[r.link], late = !r.done && at < today;
-      // a failed check reopens the topic; once the topic is closed again it is settled, not open
-      const reclosed = r.done && !r.ok && t && isClosed(t) && closedOn[r.link] >= r.done;
-      const st = r.done ? (r.ok ? ["Edilib " + t2(r.done), "st-bag", "CircleCheck"]
-          : reclosed ? ["Keçmədi " + t2(r.done) + " · mövzu yenidən bağlandı " + t2(closedOn[r.link]), "st-bag", "CircleCheck"]
-          : ["Keçmədi " + t2(r.done) + " · mövzu açıqdır", "st-err", "CircleAlert"])
-        : late ? ["Edilməyib", "st-err", "CircleAlert"] : ["Gözləyir", "st-yox", "CircleDashed"];
-      // the check itself runs in the lesson's test tab, so the item opens it there (as on the Təkrar page)
-      add(at, { kat: t ? t.kat : "misc", is: "Yaddaş yoxlaması: " + r.title + " (" + r.n + " sual)", st, qeyd: st[0], gecikir: late,
-        link: r.done ? r.link : "ders.html?p=" + r.link.replace(/^dersler\/|\.html$/g, "") + "#sinaq" });
-    });
+      else if (closedOn[t.ders]) e.link += "#oyun", e.qeyd = (e.saat ? e.saat + " · " : "") + "qismən bağlanıb " + t2(closedOn[t.ders]); } });
   }
   let y = +today.slice(0, 4), mo = +today.slice(5, 7) - 1, sel = today;
   // day counter: closed/done, missed, waiting. Only items with a status count (exam dates and FRİTL/cüdo-type items do not);
@@ -589,9 +573,8 @@ async function pageCalendar() {
       const b = el("button", { type: "button", class: "cal-c" + (k === today ? " today" : "") + (k === sel ? " sel" : "") + (k < today ? " past" : ""), "aria-label": d + " " + AYLAR[mo] + (list.length ? ", " + list.length + " iş" : "") },
         el("span", { class: "num" }, String(d)),
         counter(list, k),
-        el("span", { class: "evs" }, ...list.filter(e => e.son).map(e => el("span", { class: "cal-tag " + (KAT[e.kat] || KAT.misc).cls }, e.is)),
-          ...(list.some(e => e.gecikir) ? [el("span", { class: "cal-tag late" }, "Yaddaş yoxlaması edilməyib")] : [])),
-        el("span", { class: "dots" }, ...[...new Set(list.filter(e => !e.son && !e.gecikir).map(e => e.kat))].map(kt => el("i", { class: (KAT[kt] || KAT.misc).cls }))));
+        el("span", { class: "evs" }, ...list.filter(e => e.son).map(e => el("span", { class: "cal-tag " + (KAT[e.kat] || KAT.misc).cls }, e.is))),
+        el("span", { class: "dots" }, ...[...new Set(list.filter(e => !e.son).map(e => e.kat))].map(kt => el("i", { class: (KAT[kt] || KAT.misc).cls }))));
       b.addEventListener("click", () => { sel = k; draw(); });
       cells.push(b);
     }
@@ -609,17 +592,8 @@ async function pageCalendar() {
   draw();
 }
 
-/* ---------- təkrar: topic reviews for the two weekly windows (mistakes are offered at once, outside them) ---------- */
-const CAP = 10;
-function reviewQueue() {
-  const t = Skilly.today();
-  const items = [
-    ...Skilly.dueReviews().map(r => ({ type: "movzu", due: r.due, n: r.n, r })),
-  ].sort((a, b) => a.due.localeCompare(b.due));
-  const now = [], later = []; let used = 0;
-  items.forEach(x => { if (used + x.n <= CAP || !now.length) { now.push(x); used += x.n; } else later.push(x); });
-  return { now, later, nowQ: used, laterQ: later.reduce((n, x) => n + x.n, 0) };
-}
+/* ---------- təkrar: one 3-question memory check per closed topic, no dates (father, 30 Dec 2026) ---------- */
+const openChecks = () => Object.values(Skilly.checks()).filter(c => !c.ok).length;
 
 /* ---------- səhv jurnalı ---------- */
 const FENN = { riyaziyyat: ["math", "Riyaziyyat"], olimpiada: ["olym", "Olimpiada"], fizika: ["phys", "Fizika"], azdili: ["lang", "Azərbaycan dili"] };
@@ -701,25 +675,34 @@ async function pageSehv() {
   const jurnal = !!(window.Skilly && Skilly.sehvOn);
   const body = el("div"), sync = el("p", { class: "lead" });
   const content = el("div", { style: "margin-top:30px" }, el("h1", {}, "Təkrar"),
-    el("p", { class: "lead" }, "Bağlanmış mövzuların yaddaş yoxlaması (7 və 30 gün sonra) — həftədə iki dəfə, Çərşənbə və Bazar." +
+    el("p", { class: "lead" }, "Keçdiyin hər mövzudan 3 suallıq yaddaş yoxlaması. İstədiyin vaxt et." +
       (jurnal ? " Səhv cavab verilən suallar da burada dərhal yenidən gəlir: düz həll edənə qədər qalır." : "")),
     sync, body);
-  const { w } = await shell(content);
+  const { w, m } = await shell(content);
   if (!w) { content.replaceChildren(el("h1", {}, "Təkrar"), el("p", { class: "lead" }, "Bu bölmə yalnız hesabla daxil olanda açılır.")); return; }
+  const byLink = {}; for (const t of Object.values(m ? topicIndex(m) : {})) if (t.ders && !byLink[t.ders]) byLink[t.ders] = t;
+  let tab = "all";
+  // open checks first (failed, then never done), then the closed ones, the newest on top
+  function checkSec() {
+    const rank = c => c.ok ? 2 : c.last ? 0 : 1;
+    const rows = Object.entries(Skilly.checks()).filter(([l]) => byLink[l]).map(([l, c]) => ({ ...c, l, t: byLink[l] })).sort((a, b) => rank(a) - rank(b) || b.at - a.at || a.t.ad.localeCompare(b.t.ad, "az"));
+    const no = rows.filter(c => !c.ok), shown = { all: rows, ok: rows.filter(c => c.ok), no }, box = el("div", { class: "list" });
+    const row = c => { const k = KAT[LIST_KAT[c.t.list]] || KAT.misc;
+      return el(c.ok ? "div" : "a", { class: "row", ...(c.ok ? {} : { href: "ders.html?p=" + c.key + "#sinaq", style: "text-decoration:none" }) },
+        el("span", { class: "ic " + k.cls }, icon(topicIcon({ ...c.t, kat: LIST_KAT[c.t.list] }), k.ink)),
+        el("div", { class: "tx" }, el("b", { title: c.t.ad }, c.t.ad), el("span", {}, k.ad + " · " + (c.ok ? "edilib " + dmy(c.last.tarix) : c.last ? "keçmədi " + dmy(c.last.tarix) + ", nəticə " + c.last.bal + " / " + c.last.max : "hələ edilməyib"))),
+        c.ok ? stMark(["Bağlanıb", "st-bag", "CircleCheck"]) : el("span", { class: "go" }, c.last ? "Yenidən başla →" : "Başla →")); };
+    const fill = () => box.replaceChildren(...(shown[tab].length ? shown[tab].map(row) : [el("p", { class: "empty" }, tab === "no" ? "Bütün yoxlamalar bağlanıb." : "Hələ yoxlama yoxdur.")]));
+    fill();
+    return el("section", { class: "e-sec" }, seg({ all: "Hamısı · " + rows.length, ok: "Bağlanan · " + shown.ok.length, no: "Bağlanmayan · " + no.length }, k => { tab = k; fill(); }, tab), box);
+  }
   function draw() {
     const all = jurnal ? Skilly.all() : [], open = all.filter(e => e.status !== "baglandi");
-    const Q = reviewQueue(), topics = Q.now;
-    const metric = (label, v) => el("div", { class: "metric" }, el("small", {}, label), el("b", {}, String(v)));
     const sec = (title, kids, more) => el("section", { class: "e-sec" }, el("div", { class: "head" }, el("h2", {}, title), more ? el("span", { class: "more" }, more) : null), ...kids);
     body.replaceChildren(
-      el("div", { class: "metrics" }, ...(jurnal ? [metric("Səhv — həll gözləyir", open.length)] : []), metric("Yaddaş yoxlaması", Q.nowQ + " sual")),
-      ...(jurnal ? [sec("Səhvlər — yenidən həll et", open.length ? [el("div", { class: "e-list" }, ...open.map(e => redoCard(e, draw)))] : [el("p", { class: "empty" }, "Həll gözləyən səhv yoxdur.")])] : []),
-      sec("Yaddaş yoxlaması", [
-        ...topics.map(x => el("a", { class: "attn rv", href: "ders.html?p=" + x.r.link.replace(/^dersler\/|\.html$/g, "") + "#sinaq" },
-          el("span", { class: "ag-ic k-math" }, icon("Repeat")), el("span", { class: "ag-tx" }, el("b", {}, x.r.title + " — yaddaş yoxlaması"), el("small", {}, x.r.n + " sual · tarixi " + dmy(x.r.due))), el("span", { class: "ag-go" }, "Başla →"))),
-        ...(!topics.length ? [el("p", { class: "empty" }, "Bu gün yaddaş yoxlaması yoxdur.")] : []),
-        ...(Q.laterQ ? [el("p", { class: Q.laterQ > CAP ? "warnline" : "count" }, `Növbəti pəncərəyə ${Q.laterQ} sual qaldı.` + (Q.laterQ > CAP ? " Növbə böyüyür — yeni mövzuların tempini azaltmaq lazımdır." : ""))] : [])]),
-      ...(jurnal && all.length ? [sec("Hamısı", [el("div", { class: "tbl" }, el("table", {},
+      checkSec(),
+      ...(jurnal ? [sec("Səhvlər — yenidən həll et", open.length ? [el("div", { class: "e-list" }, ...open.map(e => redoCard(e, draw)))] : [el("p", { class: "empty" }, "Həll gözləyən səhv yoxdur.")], open.length ? String(open.length) : "")] : []),
+      ...(jurnal && all.length ? [sec("Bütün səhvlər", [el("div", { class: "tbl" }, el("table", {},
         el("thead", {}, el("tr", {}, ...["Tarix", "Fənn", "Mənbə", "Cəhd", "Vəziyyət"].map(h => el("th", {}, h)))),
         el("tbody", {}, ...all.slice().sort((a, b) => (b.tarix || "").localeCompare(a.tarix || "")).map(e => el("tr", {},
           el("td", {}, dmy(e.tarix)), el("td", {}, (FENN[e.fenn] || [0, e.fenn])[1]), el("td", {}, e.link ? el("a", { href: e.link }, e.menbe) : e.menbe),

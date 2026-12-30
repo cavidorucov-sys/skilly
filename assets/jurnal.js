@@ -74,10 +74,10 @@
   function save(list) { put(LS, list); }
   function enqueue(item) { const q = get(QUEUE, []).filter(x => x.id !== item.id); q.push(item); put(QUEUE, q); flush(); }
   const RES = "skilly-netice";
-  // Fikrət's progress kept in this browser and mirrored to the cloud ("hal"): game levels, lesson step, review plan.
+  // Fikrət's progress kept in this browser and mirrored to the cloud ("hal"): game levels, lesson step.
   // HAL_UPD = when each key was last changed here; the newest change wins on every device.
   const HAL_UPD = "skilly-hal";
-  const isHal = k => /^(oyun:|step:)/.test(k) || k === "skilly-yoxla";
+  const isHal = k => /^(oyun:|step:)/.test(k);
   const FIKRET = OK[0];
 
   let flushing = false;
@@ -129,17 +129,16 @@
     put(RES, list); done();
   }
   // Closed topics from all results (this device's list now includes the cloud's), in time order: a passed final
-  // test closes a topic, a failed review reopens it. Rewrites "skilly-bag"; returns true when it changed.
+  // test closes a topic; a failed memory check does not reopen it (father, 30 Dec 2026). Rewrites "skilly-bag"; returns true when it changed.
   // "skilly-tam": topics whose exam-format test ("imtahan") was passed too. A topic closed by the old final test only is
   // "partly closed" until then (father, 15 Nov 2026); fully closed = in both lists.
   function deriveBag() {
     const state = {}, tam = new Set();
-    get(RES, []).map(x => [String(x.id).match(/^(.+)-(test|yoxla|acildi|baglandi|imtahan)@(\d+)$/), x]).filter(([m]) => m)
+    get(RES, []).map(x => [String(x.id).match(/^(.+)-(test|acildi|baglandi|imtahan)@(\d+)$/), x]).filter(([m]) => m)
       .sort((p, q) => p[0][3] - q[0][3])
       .forEach(([m, x]) => {
         const link = "dersler/" + m[1] + ".html", ok = /^keçdi/.test(x.qeyd || "");
         if (m[2] === "test" && ok) state[link] = true;
-        if (m[2] === "yoxla" && !ok) state[link] = false;
         if (m[2] === "acildi") state[link] = false; // a level left open: the topic waits for it
         if (m[2] === "baglandi") state[link] = true;
         if (m[2] === "imtahan" && ok) tam.add(link);
@@ -177,23 +176,17 @@
       const item = { tarix: today(), ...r, _t: "netice", upd: Date.now() };
       list.push(item); put(RES, list); enqueue(item); return item;
     },
-    // Topic reviews ("yaddaş yoxlaması"): planned when a final test is passed; done inside the lesson page.
-    planReview(key, link, title) {
-      if (viewer()) return;
-      const list = get("skilly-yoxla", []).filter(r => r.key !== key || r.done);
-      list.push({ id: key + "@" + plus(today(), 7), key, link, title, due: plus(today(), 7), n: 3 },
-                { id: key + "@" + plus(today(), 30), key, link, title, due: plus(today(), 30), n: 5 });
-      put("skilly-yoxla", list); window.Skilly.hal("skilly-yoxla");
-    },
-    reviews: () => get("skilly-yoxla", []),
-    dueReviews(key) { const t = today(); return get("skilly-yoxla", []).filter(r => !r.done && r.due <= t && (!key || r.key === key)); },
-    reviewDone(id, ok) {
-      if (viewer()) return;
-      let list = get("skilly-yoxla", []);
-      const r = list.find(x => x.id === id); if (!r) return;
-      r.done = today(); r.ok = ok;
-      if (!ok) list = list.filter(x => x.key !== r.key || x.done); // topic reopens; new reviews come after the next pass
-      put("skilly-yoxla", list); window.Skilly.hal("skilly-yoxla");
+    // Memory checks ("yaddaş yoxlaması", father, 30 Dec 2026): one per topic that was ever closed, 3 questions, no date.
+    // The state comes from the results alone (they are synced): the last check of the topic decides, older ones count too.
+    // → { "dersler/x.html": { key, ok, last: { tarix, bal, max } | null } }
+    checks() {
+      const out = {}, add = l => out[l] = out[l] || { key: l.replace(/^dersler\/|\.html$/g, ""), ok: false, last: null, at: 0 };
+      get("skilly-bag", []).forEach(add);
+      const rows = get(RES, []).map(x => [String(x.id).match(/^(.+)-(test|yoxla|baglandi)@(\d+)$/), x]).filter(([m]) => m);
+      rows.forEach(([m, x]) => { if (m[2] === "baglandi" || (m[2] === "test" && /^keçdi/.test(x.qeyd || ""))) add("dersler/" + m[1] + ".html"); });
+      rows.forEach(([m, x]) => { const c = out["dersler/" + m[1] + ".html"];
+        if (m[2] === "yoxla" && c && +m[3] > c.at) Object.assign(c, { at: +m[3], ok: /^keçdi/.test(x.qeyd || ""), last: { tarix: x.tarix, bal: x.bal, max: x.max } }); });
+      return out;
     },
     update(id, fields) { const x = all().find(x => x.id === id); return x ? upsert({ ...x, ...fields }) : null; },
     // Redo: solved right closes the mistake; a wrong try only counts (the question stays open).
