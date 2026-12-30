@@ -92,6 +92,8 @@ NOT_BEFORE = {"riyaziyyat:Ehtimal: toplama və vurma prinsipləri, hadisənin eh
 # heat and electricity, about half of its questions, get those hours (father, 30 Dec 2026)
 # So do the physics topics that are not on the round's list. Heat and charge need "Tam üstlü qüvvət": first in math.
 NOT_BEFORE.update({key: dt.date(2027, 1, 18) for key in FR_KEYS | {"fizika:" + t["ad"] for t in d["fizika"] if t["ad"] not in RAYON_FIRST}})
+# four of them wait until late February, after the unfinished physics topics (father, 31 Dec 2026)
+NOT_BEFORE.update({"olimpiada:" + ad: dt.date(2027, 2, 15) for ad in ("Toplama, ikiqat və yarım bucaq düsturları", "Cəmin hasilə çevrilməsi; a·sin x ± b·cos x", "Həndəsi silsilə", "Ardıcıllıqlar və sonlu cəmlər")})
 MATH_FIRST = ["Tam üstlü qüvvət, ədədin standart şəkli", "Kvadrat tənlik, diskriminant"]
 def prio(k, i, t):  # lower = earlier
     urgent = -2 if t["status"] == "isl" else -1 if k + ":" + t["ad"] in ISL_NEED else 0

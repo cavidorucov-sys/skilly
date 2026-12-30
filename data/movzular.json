@@ -675,58 +675,6 @@
    "hefte": "2026-11-16"
   },
   {
-   "bolme": "Triqonometriya",
-   "ad": "Toplama, ikiqat və yarım bucaq düsturları",
-   "status": "yox",
-   "menbe": "RFO riy: 9-cu sinif",
-   "ders": "dersler/ol-trig-dusturlar.html",
-   "on": [
-    "olimpiada:Vahid çevrə, radian; əsas triqonometrik eyniliklər",
-    "riyaziyyat:Kvadrat kök, hesabi kökün xassələri"
-   ],
-   "saat": "fizika",
-   "hefte": "2027-01-18"
-  },
-  {
-   "bolme": "Triqonometriya",
-   "ad": "Cəmin hasilə çevrilməsi; a·sin x ± b·cos x",
-   "status": "yox",
-   "menbe": "RFO riy: 9-cu sinif",
-   "ders": "dersler/ol-trig-cevirme.html",
-   "on": [
-    "olimpiada:Toplama, ikiqat və yarım bucaq düsturları"
-   ],
-   "saat": "fizika",
-   "hefte": "2027-01-25"
-  },
-  {
-   "bolme": "Ardıcıllıqlar və silsilələr",
-   "ad": "Həndəsi silsilə",
-   "status": "yox",
-   "menbe": "RFO riy: 9-cu sinif",
-   "ders": "dersler/ol-hendesi-silsile.html",
-   "on": [
-    "olimpiada:Ədədi silsilə",
-    "riyaziyyat:Tam üstlü qüvvət, ədədin standart şəkli"
-   ],
-   "saat": "fizika",
-   "hefte": "2027-01-25"
-  },
-  {
-   "bolme": "Ardıcıllıqlar və silsilələr",
-   "ad": "Ardıcıllıqlar və sonlu cəmlər",
-   "status": "yox",
-   "menbe": "RFO riy: 9-cu sinif",
-   "ders": "dersler/ol-ardicilliqlar.html",
-   "on": [
-    "olimpiada:Ədədi silsilə",
-    "olimpiada:Həndəsi silsilə",
-    "olimpiada:Eynilik çevirmələri, simmetrik çoxhədlilər"
-   ],
-   "saat": "fizika",
-   "hefte": "2027-01-25"
-  },
-  {
    "bolme": "Bərabərsizliklər",
    "ad": "Bərabərsizliklərin isbatı, orta qiymətlər",
    "status": "yox",
@@ -750,6 +698,58 @@
     "riyaziyyat:Tam üstlü qüvvət, ədədin standart şəkli",
     "riyaziyyat:n-ci dərəcədən kök, rasional üstlü qüvvət, irrasional ifadələr",
     "riyaziyyat:Kvadrat tənlik, diskriminant"
+   ],
+   "saat": "fizika",
+   "hefte": "2027-02-08"
+  },
+  {
+   "bolme": "Triqonometriya",
+   "ad": "Toplama, ikiqat və yarım bucaq düsturları",
+   "status": "yox",
+   "menbe": "RFO riy: 9-cu sinif",
+   "ders": "dersler/ol-trig-dusturlar.html",
+   "on": [
+    "olimpiada:Vahid çevrə, radian; əsas triqonometrik eyniliklər",
+    "riyaziyyat:Kvadrat kök, hesabi kökün xassələri"
+   ],
+   "saat": "fizika",
+   "hefte": "2027-02-15"
+  },
+  {
+   "bolme": "Triqonometriya",
+   "ad": "Cəmin hasilə çevrilməsi; a·sin x ± b·cos x",
+   "status": "yox",
+   "menbe": "RFO riy: 9-cu sinif",
+   "ders": "dersler/ol-trig-cevirme.html",
+   "on": [
+    "olimpiada:Toplama, ikiqat və yarım bucaq düsturları"
+   ],
+   "saat": "fizika",
+   "hefte": "2027-02-15"
+  },
+  {
+   "bolme": "Ardıcıllıqlar və silsilələr",
+   "ad": "Həndəsi silsilə",
+   "status": "yox",
+   "menbe": "RFO riy: 9-cu sinif",
+   "ders": "dersler/ol-hendesi-silsile.html",
+   "on": [
+    "olimpiada:Ədədi silsilə",
+    "riyaziyyat:Tam üstlü qüvvət, ədədin standart şəkli"
+   ],
+   "saat": "fizika",
+   "hefte": "2027-02-15"
+  },
+  {
+   "bolme": "Ardıcıllıqlar və silsilələr",
+   "ad": "Ardıcıllıqlar və sonlu cəmlər",
+   "status": "yox",
+   "menbe": "RFO riy: 9-cu sinif",
+   "ders": "dersler/ol-ardicilliqlar.html",
+   "on": [
+    "olimpiada:Ədədi silsilə",
+    "olimpiada:Həndəsi silsilə",
+    "olimpiada:Eynilik çevirmələri, simmetrik çoxhədlilər"
    ],
    "saat": "fizika",
    "hefte": "2027-02-15"
@@ -1366,6 +1366,19 @@
    "imt": true
   },
   {
+   "bolme": "Kinematika",
+   "ad": "Nisbi hərəkət: sürətlərin və təcillərin toplanması",
+   "status": "yox",
+   "menbe": "RFO fiz (aşağı): 1.1 Kinematika",
+   "ders": "dersler/fiz-nisbi-herekat.html",
+   "imt": true,
+   "on": [
+    "fizika:Vektorlar: proyeksiya və toplanma",
+    "fizika:Bərabərsürətli və bərabərtəcilli hərəkət, qrafiklər"
+   ],
+   "hefte": "2027-01-18"
+  },
+  {
    "bolme": "Hidrostatika",
    "ad": "Təzyiq, hidrostatik təzyiq, Paskal qanunu",
    "status": "yox",
@@ -1406,19 +1419,6 @@
    "imt": true
   },
   {
-   "bolme": "Kinematika",
-   "ad": "Nisbi hərəkət: sürətlərin və təcillərin toplanması",
-   "status": "yox",
-   "menbe": "RFO fiz (aşağı): 1.1 Kinematika",
-   "ders": "dersler/fiz-nisbi-herekat.html",
-   "imt": true,
-   "on": [
-    "fizika:Vektorlar: proyeksiya və toplanma",
-    "fizika:Bərabərsürətli və bərabərtəcilli hərəkət, qrafiklər"
-   ],
-   "hefte": "2027-01-25"
-  },
-  {
    "bolme": "Hidrostatika",
    "ad": "Qazların təzyiqi və qaz qanunu",
    "status": "yox",
@@ -1429,7 +1429,7 @@
     "fizika:Temperatur, istidən genişlənmə, istilik miqdarı",
     "riyaziyyat:Tam üstlü qüvvət, ədədin standart şəkli"
    ],
-   "hefte": "2027-02-01",
+   "hefte": "2027-01-25",
    "imt": true
   },
   {
@@ -1443,7 +1443,7 @@
     "fizika:Nyuton qanunları, bağlı cisimlər",
     "fizika:Nisbi hərəkət: sürətlərin və təcillərin toplanması"
    ],
-   "hefte": "2027-02-01"
+   "hefte": "2027-01-25"
   },
   {
    "bolme": "Təcrübi tur",
@@ -1454,7 +1454,7 @@
     "riyaziyyat:Ölçü vahidləri və statistika: median, moda, diaqramlar",
     "riyaziyyat:Faiz"
    ],
-   "hefte": "2027-02-01",
+   "hefte": "2027-01-25",
    "ders": "dersler/fiz-olcme.html",
    "imt": true
   },
@@ -1469,7 +1469,7 @@
     "riyaziyyat:Faiz",
     "riyaziyyat:Ölçü vahidləri və statistika: median, moda, diaqramlar"
    ],
-   "hefte": "2027-02-01",
+   "hefte": "2027-01-25",
    "ders": "dersler/fiz-xetalar.html",
    "imt": true
   },
@@ -1483,7 +1483,7 @@
     "olimpiada:Vahid çevrə, radian; əsas triqonometrik eyniliklər",
     "fizika:Enerjinin saxlanması"
    ],
-   "hefte": "2027-02-08",
+   "hefte": "2027-02-01",
    "ders": "dersler/fiz-reqsler.html",
    "imt": true
   },
@@ -1495,7 +1495,7 @@
    "on": [
     "fizika:Harmonik rəqslər; riyazi və yaylı rəqqas"
    ],
-   "hefte": "2027-02-08",
+   "hefte": "2027-02-01",
    "ders": "dersler/fiz-dalgalar.html",
    "imt": true
   },
@@ -1508,7 +1508,7 @@
     "fizika:Elektrik yükü, Kulon qanunu, elektrik sahəsi",
     "fizika:Kinetik və potensial enerji"
    ],
-   "hefte": "2027-02-08",
+   "hefte": "2027-02-01",
    "ders": "dersler/fiz-kondensator.html",
    "imt": true
   },
@@ -1521,7 +1521,7 @@
     "fizika:Elektrik işi və gücü, Coul-Lens qanunu",
     "riyaziyyat:İkidəyişənli xətti tənliklər sistemi"
    ],
-   "hefte": "2027-02-15",
+   "hefte": "2027-02-01",
    "ders": "dersler/fiz-ehq-kirxhof.html",
    "imt": true
   },
@@ -1536,7 +1536,7 @@
     "fizika:Çevrə üzrə hərəkət",
     "fizika:Nyuton qanunları, bağlı cisimlər"
    ],
-   "hefte": "2027-02-15",
+   "hefte": "2027-02-08",
    "ders": "dersler/fiz-maqnit.html",
    "imt": true
   },
@@ -1549,7 +1549,7 @@
     "fizika:Om qanunu, ardıcıl və paralel birləşmə",
     "fizika:Elektrik yükü, Kulon qanunu, elektrik sahəsi"
    ],
-   "hefte": "2027-02-15",
+   "hefte": "2027-02-08",
    "ders": "dersler/fiz-muhitlerde-cereyan.html",
    "imt": true
   },
