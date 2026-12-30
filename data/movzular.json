@@ -274,6 +274,18 @@
    "imt": true
   },
   {
+   "bolme": "Köklər və qüvvətlər",
+   "ad": "Tam üstlü qüvvət, ədədin standart şəkli",
+   "status": "yox",
+   "menbe": "DİM: n-ci dərəcədən kök…",
+   "ders": "dersler/tam-uslu-quvvet.html",
+   "on": [
+    "riyaziyyat:Tam və rasional ədədlər, ədəd oxu, modul"
+   ],
+   "hefte": "2027-01-04",
+   "imt": true
+  },
+  {
    "bolme": "Tənliklər",
    "ad": "Kvadrat tənlik, diskriminant",
    "status": "yox",
@@ -288,18 +300,6 @@
    "imt": true
   },
   {
-   "bolme": "Köklər və qüvvətlər",
-   "ad": "Tam üstlü qüvvət, ədədin standart şəkli",
-   "status": "yox",
-   "menbe": "DİM: n-ci dərəcədən kök…",
-   "ders": "dersler/tam-uslu-quvvet.html",
-   "on": [
-    "riyaziyyat:Tam və rasional ədədlər, ədəd oxu, modul"
-   ],
-   "hefte": "2027-01-04",
-   "imt": true
-  },
-  {
    "bolme": "Statistika, çoxluqlar, ehtimal",
    "ad": "Çoxluqlar, Eyler-Venn diaqramı",
    "status": "yox",
@@ -308,7 +308,7 @@
    "on": [
     "riyaziyyat:Tam və rasional ədədlər, ədəd oxu, modul"
    ],
-   "hefte": "2027-01-04",
+   "hefte": "2027-01-11",
    "imt": true
   },
   {
@@ -333,7 +333,7 @@
     "riyaziyyat:Adi və onluq kəsrlər, dövri kəsrlər",
     "riyaziyyat:Faiz"
    ],
-   "hefte": "2027-01-11",
+   "hefte": "2027-01-18",
    "imt": true
   },
   {
@@ -346,7 +346,7 @@
     "riyaziyyat:Vuruqlara ayırma",
     "riyaziyyat:Adi və onluq kəsrlər, dövri kəsrlər"
    ],
-   "hefte": "2027-01-11",
+   "hefte": "2027-01-18",
    "imt": true
   },
   {
@@ -373,7 +373,7 @@
    "on": [
     "riyaziyyat:Xətti tənliklər"
    ],
-   "hefte": "2027-01-18",
+   "hefte": "2027-01-25",
    "imt": true
   },
   {
@@ -399,7 +399,7 @@
     "riyaziyyat:Kvadrat kök, hesabi kökün xassələri",
     "riyaziyyat:Tam üstlü qüvvət, ədədin standart şəkli"
    ],
-   "hefte": "2027-01-25",
+   "hefte": "2027-02-01",
    "imt": true
   },
   {
@@ -425,7 +425,7 @@
     "riyaziyyat:Kvadrat tənlik, diskriminant",
     "riyaziyyat:Kvadrat kök, hesabi kökün xassələri"
    ],
-   "hefte": "2027-02-01",
+   "hefte": "2027-02-08",
    "imt": true
   },
   {
@@ -439,7 +439,7 @@
     "riyaziyyat:Faiz",
     "riyaziyyat:Nisbət, tənasüb, düz və tərs mütənasiblik"
    ],
-   "hefte": "2027-02-01",
+   "hefte": "2027-02-08",
    "imt": true
   },
   {
@@ -452,7 +452,7 @@
     "riyaziyyat:İkidəyişənli xətti tənliklər sistemi",
     "riyaziyyat:Kvadrat tənlik, diskriminant"
    ],
-   "hefte": "2027-02-08",
+   "hefte": "2027-02-15",
    "imt": true
   },
   {
@@ -465,7 +465,7 @@
     "riyaziyyat:Kvadrat funksiya, parabola",
     "riyaziyyat:y = k/x, y = √x, y = |x|, y = x³ funksiyaları"
    ],
-   "hefte": "2027-02-08",
+   "hefte": "2027-02-15",
    "imt": true
   },
   {
@@ -492,7 +492,7 @@
     "riyaziyyat:Xətti bərabərsizliklər",
     "riyaziyyat:Kvadrat tənlik, diskriminant"
    ],
-   "hefte": "2027-02-15",
+   "hefte": "2027-02-22",
    "imt": true
   },
   {
@@ -519,7 +519,7 @@
     "riyaziyyat:Çoxbucaqlılar, bucaqların cəmi, düzgün çoxbucaqlılar",
     "riyaziyyat:Üçbucaqlar, bərabərlik əlamətləri"
    ],
-   "hefte": "2027-02-22",
+   "hefte": "2027-03-01",
    "imt": true
   },
   {
@@ -547,7 +547,7 @@
     "riyaziyyat:İrrasional və həqiqi ədədlər; tam və kəsr hissə; ədədi və həndəsi orta",
     "riyaziyyat:Bucaqlar, paralel və perpendikulyar düz xətlər"
    ],
-   "hefte": "2027-03-01",
+   "hefte": "2027-03-08",
    "imt": true
   },
   {
@@ -561,7 +561,7 @@
     "riyaziyyat:Üçbucağın elementləri, tərəf-bucaq münasibətləri",
     "riyaziyyat:Üçbucaqlar, bərabərlik əlamətləri"
    ],
-   "hefte": "2027-03-01",
+   "hefte": "2027-03-08",
    "imt": true
   },
   {
@@ -575,7 +575,7 @@
     "riyaziyyat:Dördbucaqlılar: paraleloqram, romb, düzbucaqlı",
     "riyaziyyat:Pifaqor teoremi"
    ],
-   "hefte": "2027-03-08",
+   "hefte": "2027-03-15",
    "imt": true
   },
   {
@@ -590,7 +590,7 @@
     "riyaziyyat:Pifaqor teoremi",
     "riyaziyyat:Düzbucaqlı üçbucaqda sin, cos, tg"
    ],
-   "hefte": "2027-03-08",
+   "hefte": "2027-03-15",
    "imt": true
   },
   {
@@ -618,7 +618,7 @@
     "riyaziyyat:Koordinatlar üsulu: məsafə, orta nöqtə, düz xətt və çevrə tənliyi",
     "riyaziyyat:Dördbucaqlılar: paraleloqram, romb, düzbucaqlı"
    ],
-   "hefte": "2027-03-15",
+   "hefte": "2027-03-22",
    "imt": true
   },
   {
@@ -697,7 +697,7 @@
     "olimpiada:Toplama, ikiqat və yarım bucaq düsturları"
    ],
    "saat": "fizika",
-   "hefte": "2027-01-18"
+   "hefte": "2027-01-25"
   },
   {
    "bolme": "Ardıcıllıqlar və silsilələr",
@@ -710,7 +710,7 @@
     "riyaziyyat:Tam üstlü qüvvət, ədədin standart şəkli"
    ],
    "saat": "fizika",
-   "hefte": "2027-01-18"
+   "hefte": "2027-01-25"
   },
   {
    "bolme": "Ardıcıllıqlar və silsilələr",
@@ -724,7 +724,7 @@
     "olimpiada:Eynilik çevirmələri, simmetrik çoxhədlilər"
    ],
    "saat": "fizika",
-   "hefte": "2027-01-18"
+   "hefte": "2027-01-25"
   },
   {
    "bolme": "Bərabərsizliklər",
@@ -738,7 +738,7 @@
     "riyaziyyat:Xətti bərabərsizliklər"
    ],
    "saat": "fizika",
-   "hefte": "2027-02-01"
+   "hefte": "2027-02-08"
   },
   {
    "bolme": "Tənliklər",
@@ -1239,48 +1239,7 @@
     "fizika:Nyuton qanunları, bağlı cisimlər",
     "riyaziyyat:Düzbucaqlı üçbucaqda sin, cos, tg"
    ],
-   "hefte": "2027-01-04",
-   "imt": true
-  },
-  {
-   "bolme": "Statika",
-   "ad": "Sadə mexanizmlər: ling, bloklar, FİƏ",
-   "status": "yox",
-   "menbe": "RFO fiz (aşağı): 1.2 Statika",
-   "ders": "dersler/fiz-mexanizmler.html",
-   "imt": true,
-   "on": [
-    "fizika:Qüvvə momenti, tarazlıq",
-    "riyaziyyat:Nisbət, tənasüb, düz və tərs mütənasiblik"
-   ],
-   "hefte": "2027-01-04"
-  },
-  {
-   "bolme": "İmpuls",
-   "ad": "İmpuls və onun saxlanması, toqquşmalar",
-   "status": "yox",
-   "menbe": "RFO fiz (aşağı): 1.3",
-   "ders": "dersler/fiz-impuls.html",
-   "on": [
-    "fizika:Vektorlar: proyeksiya və toplanma",
-    "fizika:Nyuton qanunları, bağlı cisimlər",
-    "fizika:Enerjinin saxlanması"
-   ],
-   "hefte": "2027-01-04",
-   "imt": true
-  },
-  {
-   "bolme": "Kinematika",
-   "ad": "Üfüqi və bucaq altında atılan cismin hərəkəti",
-   "status": "yox",
-   "menbe": "RFO fiz (aşağı): 1.1 Kinematika",
-   "ders": "dersler/fiz-atilan-cisim.html",
-   "on": [
-    "fizika:Vektorlar: proyeksiya və toplanma",
-    "fizika:Sərbəst düşmə",
-    "riyaziyyat:Kvadrat tənlik, diskriminant"
-   ],
-   "hefte": "2027-01-04",
+   "hefte": "2026-12-28",
    "imt": true
   },
   {
@@ -1307,7 +1266,7 @@
     "fizika:Enerjinin saxlanması",
     "riyaziyyat:Faiz"
    ],
-   "hefte": "2027-01-11",
+   "hefte": "2027-01-04",
    "ders": "dersler/fiz-istilik-balansi.html",
    "imt": true
   },
@@ -1321,7 +1280,7 @@
     "fizika:Vektorlar: proyeksiya və toplanma",
     "riyaziyyat:Tam üstlü qüvvət, ədədin standart şəkli"
    ],
-   "hefte": "2027-01-11",
+   "hefte": "2027-01-04",
    "ders": "dersler/fiz-kulon.html",
    "imt": true
   },
@@ -1334,7 +1293,7 @@
     "fizika:Elektrik yükü, Kulon qanunu, elektrik sahəsi",
     "riyaziyyat:Nisbət, tənasüb, düz və tərs mütənasiblik"
    ],
-   "hefte": "2027-01-11",
+   "hefte": "2027-01-04",
    "ders": "dersler/fiz-cereyan.html",
    "imt": true
   },
@@ -1350,6 +1309,47 @@
    ],
    "hefte": "2027-01-11",
    "ders": "dersler/fiz-om.html",
+   "imt": true
+  },
+  {
+   "bolme": "Statika",
+   "ad": "Sadə mexanizmlər: ling, bloklar, FİƏ",
+   "status": "yox",
+   "menbe": "RFO fiz (aşağı): 1.2 Statika",
+   "ders": "dersler/fiz-mexanizmler.html",
+   "imt": true,
+   "on": [
+    "fizika:Qüvvə momenti, tarazlıq",
+    "riyaziyyat:Nisbət, tənasüb, düz və tərs mütənasiblik"
+   ],
+   "hefte": "2027-01-11"
+  },
+  {
+   "bolme": "İmpuls",
+   "ad": "İmpuls və onun saxlanması, toqquşmalar",
+   "status": "yox",
+   "menbe": "RFO fiz (aşağı): 1.3",
+   "ders": "dersler/fiz-impuls.html",
+   "on": [
+    "fizika:Vektorlar: proyeksiya və toplanma",
+    "fizika:Nyuton qanunları, bağlı cisimlər",
+    "fizika:Enerjinin saxlanması"
+   ],
+   "hefte": "2027-01-11",
+   "imt": true
+  },
+  {
+   "bolme": "Kinematika",
+   "ad": "Üfüqi və bucaq altında atılan cismin hərəkəti",
+   "status": "yox",
+   "menbe": "RFO fiz (aşağı): 1.1 Kinematika",
+   "ders": "dersler/fiz-atilan-cisim.html",
+   "on": [
+    "fizika:Vektorlar: proyeksiya və toplanma",
+    "fizika:Sərbəst düşmə",
+    "riyaziyyat:Kvadrat tənlik, diskriminant"
+   ],
+   "hefte": "2027-01-11",
    "imt": true
   },
   {
@@ -1374,7 +1374,7 @@
     "fizika:Nyuton qanunları, bağlı cisimlər",
     "riyaziyyat:Ölçü vahidləri və statistika: median, moda, diaqramlar"
    ],
-   "hefte": "2027-01-25",
+   "hefte": "2027-01-18",
    "ders": "dersler/fiz-tezyiq.html",
    "imt": true
   },
@@ -1387,7 +1387,7 @@
     "fizika:Təzyiq, hidrostatik təzyiq, Paskal qanunu",
     "fizika:Nyuton qanunları, bağlı cisimlər"
    ],
-   "hefte": "2027-01-25",
+   "hefte": "2027-01-18",
    "ders": "dersler/fiz-arximed.html",
    "imt": true
   },
@@ -1521,7 +1521,7 @@
     "fizika:Elektrik işi və gücü, Coul-Lens qanunu",
     "riyaziyyat:İkidəyişənli xətti tənliklər sistemi"
    ],
-   "hefte": "2027-02-08",
+   "hefte": "2027-02-15",
    "ders": "dersler/fiz-ehq-kirxhof.html",
    "imt": true
   },
