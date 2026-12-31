@@ -54,10 +54,24 @@
       const [A, U, S] = await Promise.all(["firebase-app.js", "firebase-auth.js", "firebase-firestore.js"].map(f => import(FB + f)));
       const app = A.initializeApp(c.firebase), auth = U.getAuth(app), db = S.getFirestore(app);
       await new Promise(r => { const off = U.onAuthStateChanged(auth, () => { off(); r(); }); });
-      return { U, S, auth, db };
+      return { U, S, auth, db, gid: c.googleClientId || "" };
     })().catch(() => null);
     return fbP;
   }
+  // iPhone/iPad: Firebase's own sign-in page (firebaseapp.com) loses its state between opening Google and coming back
+  // ("missing initial state"), so there the token comes straight from Google's sign-in script and goes to Firebase.
+  // The site's address must be an allowed JavaScript origin of the OAuth client (Google Cloud → Credentials).
+  const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let gisP = null;
+  const gis = () => gisP = gisP || new Promise(r => {
+    const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+    s.onload = () => r(true); s.onerror = () => { gisP = null; r(false); }; document.head.append(s);
+  });
+  const googleToken = gid => new Promise((res, rej) => window.google.accounts.oauth2.initTokenClient({
+    client_id: gid, scope: "openid email profile", prompt: "select_account",
+    callback: t => t.access_token ? res(t.access_token) : rej(new Error("Giriş alınmadı: " + (t.error || ""))),
+    error_callback: e => rej(new Error(e.type === "popup_failed_to_open" ? "Brauzer giriş pəncərəsini açmadı" : "Giriş pəncərəsi bağlandı")),
+  }).requestAccessToken());
   async function api() {
     const f = await fb(), email = f && f.auth.currentUser && OK.includes(f.auth.currentUser.email) ? f.auth.currentUser.email : "";
     if (f) put("skilly-user", email); // remembered for the synchronous viewer check below
@@ -226,7 +240,11 @@
     },
     configured: async () => !!(await api()),
     // Google sign-in: only Fikrət's and his father's accounts are kept signed in
-    async user() { const a = await api(); return a ? a.auth.currentUser.email : null; },
+    async user() {
+      const a = await api(); if (a) return a.auth.currentUser.email;
+      if (IOS) { const f = await fb(); if (f && f.gid) await gis(); } // ready before the tap: the window must open inside it
+      return null;
+    },
     // Private data (week plan, work from before the portal) is published encrypted (tools/sifrele.js). The key is in
     // Firestore gizli/acar, readable only by the two accounts, and cached on their devices for offline use.
     async gizli(name) {
@@ -283,7 +301,9 @@
     },
     async signIn() {
       const f = await fb(); if (!f) throw new Error("İnternet yoxdur");
-      const r = await f.U.signInWithPopup(f.auth, new f.U.GoogleAuthProvider());
+      const r = IOS && f.gid && window.google?.accounts?.oauth2
+        ? await f.U.signInWithCredential(f.auth, f.U.GoogleAuthProvider.credential(null, await googleToken(f.gid)))
+        : await f.U.signInWithPopup(f.auth, new f.U.GoogleAuthProvider());
       if (!OK.includes(r.user.email)) { await f.U.signOut(f.auth); throw new Error("Bu hesaba icazə yoxdur: " + r.user.email); }
       await flush(); return r.user.email;
     },
